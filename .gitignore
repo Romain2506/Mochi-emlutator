@@ -1,0 +1,68 @@
+# Gradle
+.gradle/
+build/
+*/build/
+*/.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+
+# Local configuration
+local.properties
+*.local.properties
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Android
+*.apk
+*.ap_
+*.aab
+*.aar
+output/
+*.hprof
+
+# Native build outputs
+**/.cxx/
+**/.externalNativeBuild/
+**/build/intermediates/cmake/
+**/build/intermediates/ndkBuild/
+**/obj/
+
+# Downloaded emulation core sources (downloaded at build time on CI)
+emulation/*/src/main/cpp/gambatte/
+emulation/*/src/main/cpp/mgba/
+emulation/*/src/main/cpp/melonds/
+
+# Keystores
+*.keystore
+*.jks
+!debug.keystore
+
+# Logs
+*.log
+*.out
+
+# Test reports
+**/build/reports/
+**/build/test-results/
+
+# Dependency check
+reports/
+
+# Coverage
+**/build/outputs/code_coverage/
+*.ec
+
+# Temporary files
+*.tmp
+*.temp

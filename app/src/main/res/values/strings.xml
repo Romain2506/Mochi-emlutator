@@ -1,0 +1,312 @@
+<resources>
+    <!-- App info -->
+    <string name="app_name">Mochi Emulator</string>
+    <string name="app_version">1.0.0</string>
+    <string name="build_type">release</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_library">Library</string>
+    <string name="nav_themes">Themes</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Home -->
+    <string name="home_continue_playing">Continue Playing</string>
+    <string name="home_recently_played">Recently Played</string>
+    <string name="home_favorites">Favorites</string>
+    <string name="home_quick_access">Quick Access</string>
+    <string name="home_statistics">Statistics</string>
+    <string name="home_total_games">Total Games</string>
+    <string name="home_total_play_time">Total Play Time</string>
+    <string name="home_last_session">Last Session</string>
+    <string name="home_no_games_yet">No games found</string>
+    <string name="home_add_games">Add games to get started</string>
+    <string name="home_scan_folders">Scan Folders</string>
+
+    <!-- Library -->
+    <string name="library_title">Game Library</string>
+    <string name="library_search_hint">Search games…</string>
+    <string name="library_filter_all">All</string>
+    <string name="library_filter_gb">Game Boy</string>
+    <string name="library_filter_gbc">Game Boy Color</string>
+    <string name="library_filter_gba">Game Boy Advance</string>
+    <string name="library_filter_nds">Nintendo DS</string>
+    <string name="library_sort_alpha">A-Z</string>
+    <string name="library_sort_recent">Recently Played</string>
+    <string name="library_sort_playtime">Most Played</string>
+    <string name="library_sort_date">Date Added</string>
+    <string name="library_view_grid">Grid</string>
+    <string name="library_view_list">List</string>
+    <string name="library_empty">No games found</string>
+    <string name="library_empty_search">No games match your search</string>
+    <string name="library_add_folder">Add Folder</string>
+    <string name="library_manage_folders">Manage Folders</string>
+    <string name="library_scan_complete">Scan complete: %1$d games found</string>
+    <string name="library_scanning">Scanning…</string>
+
+    <!-- Game Details -->
+    <string name="game_details_play">Play</string>
+    <string name="game_details_resume">Resume</string>
+    <string name="game_details_save_states">Save States</string>
+    <string name="game_details_saves">Saves</string>
+    <string name="game_details_settings">Game Settings</string>
+    <string name="game_details_favorite">Add to Favorites</string>
+    <string name="game_details_unfavorite">Remove from Favorites</string>
+    <string name="game_details_delete">Delete</string>
+    <string name="game_details_info">Information</string>
+    <string name="game_details_region">Region</string>
+    <string name="game_details_developer">Developer</string>
+    <string name="game_details_publisher">Publisher</string>
+    <string name="game_details_release_date">Release Date</string>
+    <string name="game_details_genre">Genre</string>
+    <string name="game_details_players">Players</string>
+    <string name="game_details_serial">Serial</string>
+    <string name="game_details_file_size">File Size</string>
+    <string name="game_details_play_time">Play Time</string>
+    <string name="game_details_last_played">Last Played</string>
+    <string name="game_details_change_cover">Change Cover</string>
+    <string name="game_details_remove_cover">Remove Cover</string>
+
+    <!-- Themes -->
+    <string name="themes_title">Themes</string>
+    <string name="themes_interface">Interface Themes</string>
+    <string name="themes_controller">Controller Skins</string>
+    <string name="themes_interface_dark">Dark</string>
+    <string name="themes_interface_light">Light</string>
+    <string name="themes_interface_amoled">AMOLED</string>
+    <string name="themes_interface_gameboy">Game Boy</string>
+    <string name="themes_interface_gba">Game Boy Advance</string>
+    <string name="themes_interface_nds">Nintendo DS</string>
+    <string name="themes_accent_color">Accent Color</string>
+    <string name="themes_background">Background</string>
+    <string name="themes_card_style">Card Style</string>
+    <string name="themes_library_style">Library Style</string>
+    <string name="themes_animations">Animations</string>
+    <string name="themes_reduce_motion">Reduce Motion</string>
+    <string name="themes_density">Display Density</string>
+    <string name="themes_controller_gb">Game Boy</string>
+    <string name="themes_controller_gbc">Game Boy Color</string>
+    <string name="themes_controller_gba">Game Boy Advance</string>
+    <string name="themes_controller_nds">Nintendo DS</string>
+    <string name="themes_preview">Preview</string>
+    <string name="themes_apply">Apply</string>
+    <string name="themes_customize">Customize</string>
+    <string name="themes_import">Import</string>
+    <string name="themes_export">Export</string>
+    <string name="themes_create_new">Create New Theme</string>
+    <string name="themes_edit">Edit</string>
+    <string name="themes_delete">Delete</string>
+    <string name="themes_button_size">Button Size</string>
+    <string name="themes_button_position">Button Position</string>
+    <string name="themes_button_transparency">Transparency</string>
+    <string name="themes_button_layout">Layout</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_general">General</string>
+    <string name="settings_emulation">Emulation</string>
+    <string name="settings_graphics">Graphics</string>
+    <string name="settings_audio">Audio</string>
+    <string name="settings_controls">Controls</string>
+    <string name="settings_saves">Saves</string>
+    <string name="settings_multiplayer">Multiplayer</string>
+    <string name="settings_storage">Storage</string>
+    <string name="settings_about">About</string>
+
+    <!-- General Settings -->
+    <string name="settings_language">Language</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_startup">Startup Behavior</string>
+    <string name="settings_navigation">Navigation</string>
+    <string name="settings_confirm_exit">Confirm Exit</string>
+    <string name="settings_keep_screen_on">Keep Screen On</string>
+    <string name="settings_show_clock">Show Clock</string>
+    <string name="settings_animations">Animations</string>
+    <string name="settings_reduce_motion">Reduce Motion</string>
+    <string name="settings_biometric_lock">Biometric Lock</string>
+    <string name="settings_auto_hide_controls">Auto-hide Touch Controls</string>
+    <string name="settings_controls_hide_delay">Hide Delay</string>
+
+    <!-- Emulation Settings -->
+    <string name="settings_emulation_speed">Emulation Speed</string>
+    <string name="settings_fast_forward">Fast Forward</string>
+    <string name="settings_fast_forward_speed">Fast Forward Speed</string>
+    <string name="settings_rewind">Rewind</string>
+    <string name="settings_rewind_buffer">Rewind Buffer</string>
+    <string name="settings_auto_save">Auto Save</string>
+    <string name="settings_auto_save_interval">Auto Save Interval</string>
+    <string name="settings_core_options">Core Options</string>
+    <string name="settings_per_console">Per-Console Settings</string>
+
+    <!-- Graphics Settings -->
+    <string name="settings_resolution">Resolution</string>
+    <string name="settings_aspect_ratio">Aspect Ratio</string>
+    <string name="settings_filter">Filter</string>
+    <string name="settings_shader">Shader</string>
+    <string name="settings_vsync">V-Sync</string>
+    <string name="settings_fullscreen">Fullscreen</string>
+    <string name="settings_screen_layout">Screen Layout (DS)</string>
+    <string name="settings_swap_screens">Swap Screens (DS)</string>
+    <string name="settings_gap_size">Gap Size (DS)</string>
+    <string name="settings_show_fps">Show FPS</string>
+    <string name="settings_show_battery">Show Battery</string>
+
+    <!-- Audio Settings -->
+    <string name="settings_volume">Volume</string>
+    <string name="settings_audio_latency">Audio Latency</string>
+    <string name="settings_audio_interpolation">Audio Interpolation</string>
+    <string name="settings_audio_high_quality">High Quality Audio</string>
+
+    <!-- Controls Settings -->
+    <string name="settings_controllers">Controllers</string>
+    <string name="settings_touch_controls">Touch Controls</string>
+    <string name="settings_controller_profiles">Controller Profiles</string>
+    <string name="settings_button_mapping">Button Mapping</string>
+    <string name="settings_haptic_feedback">Haptic Feedback</string>
+    <string name="settings_analog_deadzone">Analog Deadzone</string>
+    <string name="settings_trigger_deadzone">Trigger Deadzone</string>
+
+    <!-- Saves Settings -->
+    <string name="settings_save_states">Save States</string>
+    <string name="settings_save_ram">Save RAM</string>
+    <string name="settings_auto_save_states">Auto Save States</string>
+    <string name="settings_quick_save_slot">Quick Save Slot</string>
+    <string name="settings_max_save_states">Max Save States per Game</string>
+    <string name="settings_import_saves">Import Saves</string>
+    <string name="settings_export_saves">Export Saves</string>
+    <string name="settings_cloud_sync">Cloud Sync</string>
+
+    <!-- Multiplayer Settings -->
+    <string name="settings_local_multiplayer">Local Multiplayer</string>
+    <string name="settings_link_cable">Link Cable</string>
+    <string name="settings_online_multiplayer">Online Multiplayer</string>
+    <string name="settings_multiplayer_port">Port</string>
+    <string name="settings_multiplayer_discovery">Auto Discovery</string>
+    <string name="settings_create_session">Create Session</string>
+    <string name="settings_join_session">Join Session</string>
+
+    <!-- Storage Settings -->
+    <string name="settings_rom_folders">ROM Folders</string>
+    <string name="settings_save_location">Save Location</string>
+    <string name="settings_cache_size">Cache Size</string>
+    <string name="settings_clear_cache">Clear Cache</string>
+    <string name="settings_backup">Backup Data</string>
+    <string name="settings_restore">Restore Data</string>
+
+    <!-- About -->
+    <string name="settings_version">Version</string>
+    <string name="settings_licenses">Licenses</string>
+    <string name="settings_credits">Credits</string>
+    <string name="settings_privacy_policy">Privacy Policy</string>
+    <string name="settings_github">GitHub Repository</string>
+    <string name="settings_report_issue">Report Issue</string>
+    <string name="settings_check_updates">Check for Updates</string>
+
+    <!-- Player -->
+    <string name="player_pause">Pause</string>
+    <string name="player_resume">Resume</string>
+    <string name="player_save_state">Save State</string>
+    <string name="player_load_state">Load State</string>
+    <string name="player_quick_save">Quick Save</string>
+    <string name="player_quick_load">Quick Load</string>
+    <string name="player_rewind">Rewind</string>
+    <string name="player_fast_forward">Fast Forward</string>
+    <string name="player_screenshot">Screenshot</string>
+    <string name="player_settings">Settings</string>
+    <string name="player_controller">Controller</string>
+    <string name="player_touch_controls">Touch Controls</string>
+    <string name="player_cheats">Cheats</string>
+    <string name="player_core_options">Core Options</string>
+    <string name="player_graphics">Graphics</string>
+    <string name="player_audio">Audio</string>
+    <string name="player_reset">Reset</string>
+    <string name="player_close">Close Game</string>
+    <string name="player_slot">Slot %1$d</string>
+    <string name="player_autosave">Auto Save</string>
+    <string name="player_quicksave">Quick Save</string>
+    <string name="player_no_save_states">No save states</string>
+    <string name="player_confirm_close">Close game? Unsaved progress will be lost.</string>
+    <string name="player_confirm_reset">Reset game?</string>
+
+    <!-- Common -->
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="apply">Apply</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="create">Create</string>
+    <string name="import">Import</string>
+    <string name="export">Export</string>
+    <string name="select">Select</string>
+    <string name="select_all">Select All</string>
+    <string name="deselect_all">Deselect All</string>
+    <string name="search">Search</string>
+    <string name="filter">Filter</string>
+    <string name="sort">Sort</string>
+    <string name="view">View</string>
+    <string name="refresh">Refresh</string>
+    <string name="loading">Loading…</string>
+    <string name="error">Error</string>
+    <string name="success">Success</string>
+    <string name="warning">Warning</string>
+    <string name="info">Information</string>
+    <string name="retry">Retry</string>
+    <string name="close">Close</string>
+    <string name="back">Back</string>
+    <string name="next">Next</string>
+    <string name="previous">Previous</string>
+    <string name="done">Done</string>
+    <string name="clear">Clear</string>
+    <string name="reset">Reset</string>
+    <string name="default">Default</string>
+    <string name="custom">Custom</string>
+    <string name="none">None</string>
+    <string name="enabled">Enabled</string>
+    <string name="disabled">Disabled</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+
+    <!-- Errors -->
+    <string name="error_generic">An error occurred</string>
+    <string name="error_file_not_found">File not found</string>
+    <string name="error_permission_denied">Permission denied</string>
+    <string name="error_out_of_memory">Out of memory</string>
+    <string name="error_rom_not_supported">ROM format not supported</string>
+    <string name="error_core_not_found">Emulator core not found</string>
+    <string name="error_save_failed">Failed to save</string>
+    <string name="error_load_failed">Failed to load</string>
+    <string name="error_import_failed">Failed to import</string>
+    <string name="error_export_failed">Failed to export</string>
+    <string name="error_network">Network error</string>
+    <string name="error_multiplayer">Multiplayer error</string>
+
+    <!-- Time formatting -->
+    <string name="time_seconds">%1$d sec</string>
+    <string name="time_minutes">%1$d min</string>
+    <string name="time_hours">%1$d hr</string>
+    <string name="time_hours_minutes">%1$d hr %2$d min</string>
+    <string name="time_format_hms">%1$02d:%2$02d:%3$02d</string>
+    <string name="time_format_ms">%1$02d:%2$02d</string>
+
+    <!-- File size formatting -->
+    <string name="size_bytes">%1$d B</string>
+    <string name="size_kb">%1$.1f KB</string>
+    <string name="size_mb">%1$.1f MB</string>
+    <string name="size_gb">%1$.1f GB</string>
+
+    <!-- Accessibility -->
+    <string name="a11y_game_cover">Game cover art</string>
+    <string name="a11y_play_button">Play game</string>
+    <string name="a11y_favorite_button">Toggle favorite</string>
+    <string name="a11y_menu_button">Open menu</string>
+    <string name="a11y_back_button">Go back</string>
+    <string name="a11y_close_button">Close</string>
+    <string name="a11y_tab_home">Home tab</string>
+    <string name="a11y_tab_library">Library tab</string>
+    <string name="a11y_tab_themes">Themes tab</string>
+    <string name="a11y_tab_settings">Settings tab</string>
+
+</resources>

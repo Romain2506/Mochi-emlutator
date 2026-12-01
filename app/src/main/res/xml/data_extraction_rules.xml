@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules xmlns:android="http://schemas.android.com/apk/res/android">
+    <cloud-backup>
+        <include domain="sharedpref" path="." />
+        <include domain="database" path="." />
+        <include domain="file" path="saves" />
+        <include domain="file" path="states" />
+        <include domain="file" path="ram" />
+        <include domain="file" path="covers" />
+        <include domain="file" path="themes" />
+        <include domain="file" path="shaders" />
+        <exclude domain="file" path="cache" />
+        <exclude domain="file" path="temp" />
+        <exclude domain="file" path="downloads" />
+        <exclude domain="file" path="logs" />
+        <exclude domain="file" path="bios" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="." />
+        <include domain="database" path="." />
+        <include domain="file" path="saves" />
+        <include domain="file" path="states" />
+        <include domain="file" path="ram" />
+        <include domain="file" path="covers" />
+        <include domain="file" path="themes" />
+        <include domain="file" path="shaders" />
+        <exclude domain="file" path="cache" />
+        <exclude domain="file" path="temp" />
+        <exclude domain="file" path="downloads" />
+        <exclude domain="file" path="logs" />
+        <exclude domain="file" path="bios" />
+    </device-transfer>
+</data-extraction-rules>

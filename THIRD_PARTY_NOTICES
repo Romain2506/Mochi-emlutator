@@ -1,0 +1,149 @@
+Mochi Emulator - Third Party Notices
+=====================================
+
+This project incorporates the following third-party components:
+
+## Gambatte (Game Boy / Game Boy Color Emulator)
+- **Source**: https://github.com/libretro/gambatte
+- **License**: GPL-2.0-or-later
+- **Copyright**: (c) 2006-2020, Gambatte developers
+- **Authors**: Sinamas, contributors
+- **Used for**: Game Boy and Game Boy Color emulation core
+
+## mGBA (Game Boy Advance Emulator)
+- **Source**: https://github.com/mgba-emu/mgba
+- **License**: MPL-2.0
+- **Copyright**: (c) 2013-2024, mGBA developers
+- **Authors**: endrift, contributors
+- **Used for**: Game Boy Advance (and GB/GBC) emulation core
+
+## melonDS (Nintendo DS Emulator)
+- **Source**: https://github.com/melonDS-emu/melonDS
+- **License**: GPL-3.0-or-later
+- **Copyright**: (c) 2017-2024, melonDS developers
+- **Authors**: StapleButter, contributors
+- **Used for**: Nintendo DS emulation core
+
+## Android Jetpack Libraries
+- **Source**: https://developer.android.com/jetpack
+- **License**: Apache-2.0
+- **Copyright**: (c) 2024, The Android Open Source Project
+- **Components used**:
+  - androidx.activity, androidx.annotation, androidx.appcompat
+  - androidx.compose (BOM, UI, Material3, Runtime, Foundation, Animation)
+  - androidx.core, androidx.lifecycle, androidx.navigation
+  - androidx.room, androidx.datastore, androidx.paging
+  - androidx.window, androidx.test, androidx.hilt
+- **Used for**: Android app framework, UI, database, preferences, navigation, dependency injection
+
+## Kotlin Standard Library
+- **Source**: https://kotlinlang.org/
+- **License**: Apache-2.0
+- **Copyright**: (c) 2010-2024, JetBrains s.r.o.
+- **Used for**: Primary programming language
+
+## Kotlinx Coroutines
+- **Source**: https://github.com/Kotlin/kotlinx.coroutines
+- **License**: Apache-2.0
+- **Copyright**: (c) 2016-2024, JetBrains s.r.o.
+- **Used for**: Asynchronous programming, flows
+
+## Kotlinx Serialization
+- **Source**: https://github.com/Kotlin/kotlinx.serialization
+- **License**: Apache-2.0
+- **Copyright**: (c) 2017-2024, JetBrains s.r.o.
+- **Used for**: JSON/Protobuf serialization
+
+## Dagger Hilt
+- **Source**: https://dagger.dev/hilt/
+- **License**: Apache-2.0
+- **Copyright**: (c) 2012-2024, The Dagger Authors
+- **Used for**: Dependency injection
+
+## Coil (Image Loading)
+- **Source**: https://coil-kt.github.io/coil/
+- **License**: Apache-2.0
+- **Copyright**: (c) 2020-2024, Coil Contributors
+- **Used for**: Image loading in Compose
+
+## OkHttp / Okio
+- **Source**: https://square.github.io/okhttp/
+- **License**: Apache-2.0
+- **Copyright**: (c) 2019-2024, Square, Inc.
+- **Used for**: HTTP client and I/O
+
+## zlib
+- **Source**: https://zlib.net/
+- **License**: zlib License
+- **Copyright**: (c) 1995-2024, Jean-loup Gailly and Mark Adler
+- **Used by**: mGBA, melonDS for compression
+
+## libpng
+- **Source**: http://www.libpng.org/pub/png/libpng.html
+- **License**: libpng License
+- **Copyright**: (c) 1998-2024, Glenn Randers-Pehrson and contributors
+- **Used by**: mGBA, melonDS for PNG support
+
+## OpenSL ES / OpenSLES
+- **Source**: Khronos Group
+- **License**: Khronos IP Policy
+- **Used for**: Audio output on Android
+
+## Android NDK
+- **Source**: https://developer.android.com/ndk
+- **License**: Android NDK License
+- **Copyright**: (c) 2024, The Android Open Source Project
+- **Used for**: Native C/C++ compilation
+
+## Gradle
+- **Source**: https://gradle.org/
+- **License**: Apache-2.0
+- **Copyright**: (c) 2008-2024, Gradle Inc.
+- **Used for**: Build system
+
+## GitHub Actions
+- **Source**: https://github.com/features/actions
+- **License**: MIT (for workflows), proprietary (for runners)
+- **Used for**: CI/CD pipeline
+
+---
+
+### License Texts
+
+#### Apache License 2.0
+[Full text available at: https://www.apache.org/licenses/LICENSE-2.0]
+
+#### GNU General Public License v2.0 or later
+[Full text available at: https://www.gnu.org/licenses/gpl-2.0.html]
+
+#### GNU General Public License v3.0 or later
+[Full text available at: https://www.gnu.org/licenses/gpl-3.0.html]
+
+#### Mozilla Public License 2.0
+[Full text available at: https://www.mozilla.org/en-US/MPL/2.0/]
+
+#### zlib License
+[Full text available at: https://zlib.net/zlib_license.html]
+
+#### libpng License
+[Full text available at: http://www.libpng.org/pub/png/src/libpng-LICENSE.txt]
+
+---
+
+### Attribution Requirements
+
+When distributing Mochi Emulator, you must:
+1. Include this THIRD_PARTY_NOTICES file
+2. Provide access to the source code of GPL/MPL licensed components
+3. Preserve all copyright notices
+4. Include license texts for all third-party components
+5. For GPL components, provide written offer for source code or distribute source code alongside binaries
+
+### Modifications
+
+The following components have been modified for Android integration:
+- Gambatte: Added JNI wrapper, removed platform-specific code (Qt, tests)
+- mGBA: Added JNI wrapper, disabled JIT/debugger/SDL/Qt/GL platforms, Android asset loading
+- melonDS: Added JNI wrapper, disabled JIT/OpenGL/SDL/Qt platforms, ARM64 optimizations
+
+All modifications are licensed under the same license as the original component.

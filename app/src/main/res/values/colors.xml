@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mochi Emulator Color Palette -->
+    <!-- Primary Colors -->
+    <color name="mochi_primary">#6C8EBF</color>
+    <color name="mochi_primary_dark">#4A6FA5</color>
+    <color name="mochi_primary_light">#8FA3BF</color>
+    <color name="mochi_primary_container">#1E2D4A</color>
+    <color name="mochi_on_primary">#FFFFFF</color>
+    <color name="mochi_on_primary_container">#E8EFF8</color>
+
+    <!-- Secondary Colors -->
+    <color name="mochi_secondary">#8FA3BF</color>
+    <color name="mochi_secondary_container">#28384A</color>
+    <color name="mochi_on_secondary">#1A1A2E</color>
+    <color name="mochi_on_secondary_container">#E8EFF8</color>
+
+    <!-- Tertiary Colors -->
+    <color name="mochi_tertiary">#A8C0D8</color>
+    <color name="mochi_tertiary_container">#1A2A3A</color>
+    <color name="mochi_on_tertiary">#1A1A2E</color>
+    <color name="mochi_on_tertiary_container">#E8EFF8</color>
+
+    <!-- Surface Colors -->
+    <color name="mochi_surface">#121212</color>
+    <color name="mochi_surface_dim">#0A0A0A</color>
+    <color name="mochi_surface_bright">#1E1E1E</color>
+    <color name="mochi_surface_container">#1A1A1A</color>
+    <color name="mochi_surface_container_high">#222222</color>
+    <color name="mochi_surface_container_highest">#2A2A2A</color>
+    <color name="mochi_on_surface">#FFFFFF</color>
+    <color name="mochi_on_surface_variant">#B8C8E0</color>
+
+    <!-- Background -->
+    <color name="mochi_background">#0A0A0A</color>
+    <color name="mochi_on_background">#FFFFFF</color>
+
+    <!-- Outline -->
+    <color name="mochi_outline">#3A4A5A</color>
+    <color name="mochi_outline_variant">#2A3A4A</color>
+
+    <!-- Console-specific colors -->
+    <color name="mochi_gb_green">#8BAC0F</color>
+    <color name="mochi_gb_dark_green">#0F380F</color>
+    <color name="mochi_gb_light_green">#9BBC0F</color>
+    <color name="mochi_gb_pale_green">#D8E8A0</color>
+
+    <color name="mochi_gba_purple">#7A5AA3</color>
+    <color name="mochi_gba_light_purple">#9B7AD8</color>
+    <color name="mochi_gba_pale_purple">#C8A8F0</color>
+
+    <color name="mochi_nds_blue">#4A7ABC</color>
+    <color name="mochi_nds_red">#C84A4A</color>
+    <color name="mochi_nds_green">#6AA84A</color>
+
+    <!-- Semantic colors -->
+    <color name="mochi_error">#CF6679</color>
+    <color name="mochi_error_container">#49000E</color>
+    <color name="mochi_on_error">#FFFFFF</color>
+    <color name="mochi_on_error_container">#FFDAD6</color>
+
+    <color name="mochi_success">#8FD9A8</color>
+    <color name="mochi_success_container">#003A1A</color>
+    <color name="mochi_on_success">#000000</color>
+    <color name="mochi_on_success_container">#A8F8D0</color>
+
+    <color name="mochi_warning">#F5D58A</color>
+    <color name="mochi_warning_container">#3F2D00</color>
+    <color name="mochi_on_warning">#000000</color>
+    <color name="mochi_on_warning_container">#FFF0B8</color>
+
+    <color name="mochi_info">#A8D0E6</color>
+    <color name="mochi_info_container">#002B3A</color>
+    <color name="mochi_on_info">#000000</color>
+    <color name="mochi_on_info_container">#D0E8F8</color>
+
+    <!-- Scrim and shadow -->
+    <color name="mochi_scrim">#000000</color>
+    <color name="mochi_shadow">#000000</color>
+
+    <!-- Inverse colors -->
+    <color name="mochi_inverse_surface">#E8EFF8</color>
+    <color name="mochi_inverse_on_surface">#121212</color>
+    <color name="mochi_inverse_primary">#4A6FA5</color>
+
+    <!-- Fixed colors -->
+    <color name="mochi_primary_fixed">#D8E8F8</color>
+    <color name="mochi_primary_fixed_dim">#B8D0F0</color>
+    <color name="mochi_on_primary_fixed">#0A1A2A</color>
+    <color name="mochi_on_primary_fixed_variant">#2A4A7A</color>
+
+    <color name="mochi_secondary_fixed">#E0E8F8</color>
+    <color name="mochi_secondary_fixed_dim">#C8D8F0</color>
+    <color name="mochi_on_secondary_fixed">#0A1A2A</color>
+    <color name="mochi_on_secondary_fixed_variant">#2A3A5A</color>
+
+    <color name="mochi_tertiary_fixed">#F0F8FF</color>
+    <color name="mochi_tertiary_fixed_dim">#D8E8F8</color>
+    <color name="mochi_on_tertiary_fixed">#0A1A2A</color>
+    <color name="mochi_on_tertiary_fixed_variant">#2A3A5A</color>
+
+    <!-- Transparent -->
+    <color name="transparent">#00000000</color>
+
+    <!-- Divider -->
+    <color name="mochi_divider">#2A3A4A</color>
+
+    <!-- Selection -->
+    <color name="mochi_selection">#3A5A8C</color>
+
+    <!-- Ripple -->
+    <color name="mochi_ripple">#3A5A8C</color>
+
+</resources>

@@ -1,0 +1,232 @@
+cmake_minimum_required(VERSION 3.22.1)
+
+project(mgba_core LANGUAGES C CXX)
+
+# mGBA core configuration
+set(MGBA_VERSION "0.10.3")
+set(MGBA_SO_VERSION "1")
+
+# Build type
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Release)
+endif()
+
+# C++ standard
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# C standard
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+
+# Compiler flags
+set(COMMON_FLAGS "-Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wno-sign-compare")
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${COMMON_FLAGS}")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${COMMON_FLAGS} -frtti -fexceptions")
+
+# Release optimizations
+if(CMAKE_BUILD_TYPE STREQUAL "Release")
+    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O3 -DNDEBUG -ffast-math")
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O3 -DNDEBUG -ffast-math")
+elseif(CMAKE_BUILD_TYPE STREQUAL "Debug")
+    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O0 -g -DDEBUG")
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O0 -g -DDEBUG")
+endif()
+
+# Architecture-specific optimizations
+if(CMAKE_ANDROID_ARCH_ABI STREQUAL "arm64-v8a")
+    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -march=armv8-a+crc+crypto -mtune=cortex-a53")
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -march=armv8-a+crc+crypto -mtune=cortex-a53")
+elseif(CMAKE_ANDROID_ARCH_ABI STREQUAL "armeabi-v7a")
+    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -march=armv7-a -mfloat-abi=hard -mfpu=neon -mtune=cortex-a9")
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -march=armv7-a -mfloat-abi=hard -mfpu=neon -mtune=cortex-a9")
+endif()
+
+# Android-specific flags
+if(ANDROID)
+    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -DANDROID -D__ANDROID__ -DMGBA_ANDROID -DMINIMAL_CORE=0")
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -DANDROID -D__ANDROID__ -DMGBA_ANDROID -DMINIMAL_CORE=0")
+
+    # Link against Android libraries
+    find_library(android-lib android)
+    find_library(log-lib log)
+    find_library(EGL-lib EGL)
+    find_library(GLESv2-lib GLESv2)
+    find_library(OpenSLES-lib OpenSLES)
+endif()
+
+# mGBA requires these libraries
+find_library(zlib-lib z)
+find_library(png-lib png)
+
+# Include directories
+include_directories(
+    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/../include
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/core
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/gba
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/gb
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/util
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/third-party
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/arm
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/feature
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/debugger
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/script
+)
+
+# mGBA source files - core
+file(GLOB MGBA_CORE_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/core/*.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/core/*.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/core/**/*.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/core/**/*.cpp
+)
+
+# mGBA source files - GBA
+file(GLOB MGBA_GBA_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/gba/*.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/gba/*.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/gba/**/*.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/gba/**/*.cpp
+)
+
+# mGBA source files - GB/GBC
+file(GLOB MGBA_GB_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/gb/*.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/gb/*.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/gb/**/*.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/gb/**/*.cpp
+)
+
+# mGBA source files - util
+file(GLOB MGBA_UTIL_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/util/*.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/util/*.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/util/**/*.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/util/**/*.cpp
+)
+
+# mGBA source files - arm
+file(GLOB MGBA_ARM_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/arm/*.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/arm/*.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/arm/**/*.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/arm/**/*.cpp
+)
+
+# mGBA source files - feature
+file(GLOB MGBA_FEATURE_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/feature/*.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/feature/*.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/feature/**/*.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/feature/**/*.cpp
+)
+
+# mGBA source files - third-party
+file(GLOB MGBA_THIRD_PARTY_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/third-party/*.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/third-party/*.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/third-party/**/*.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/third-party/**/*.cpp
+)
+
+# mGBA source files - script
+file(GLOB MGBA_SCRIPT_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/script/*.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/script/*.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/script/**/*.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/script/**/*.cpp
+)
+
+# Combine all sources
+set(MGBA_ALL_SOURCES
+    ${MGBA_CORE_SOURCES}
+    ${MGBA_GBA_SOURCES}
+    ${MGBA_GB_SOURCES}
+    ${MGBA_UTIL_SOURCES}
+    ${MGBA_ARM_SOURCES}
+    ${MGBA_FEATURE_SOURCES}
+    ${MGBA_THIRD_PARTY_SOURCES}
+    ${MGBA_SCRIPT_SOURCES}
+)
+
+# Filter out test files and platform-specific files we don't need
+list(FILTER MGBA_ALL_SOURCES EXCLUDE REGEX ".*test.*")
+list(FILTER MGBA_ALL_SOURCES EXCLUDE REGEX ".*main.*")
+list(FILTER MGBA_ALL_SOURCES EXCLUDE REGEX ".*platform/.*")
+list(FILTER MGBA_ALL_SOURCES EXCLUDE REGEX ".*SDL.*")
+list(FILTER MGBA_ALL_SOURCES EXCLUDE REGEX ".*Qt.*")
+list(FILTER MGBA_ALL_SOURCES EXCLUDE REGEX ".*gl.*")
+list(FILTER MGBA_ALL_SOURCES EXCLUDE REGEX ".*vulkan.*")
+list(FILTER MGBA_ALL_SOURCES EXCLUDE REGEX ".*cli.*")
+list(FILTER MGBA_ALL_SOURCES EXCLUDE REGEX ".*debugger.*")
+
+# Create static library
+add_library(mgba_static STATIC ${MGBA_ALL_SOURCES})
+
+# Target properties
+set_target_properties(mgba_static PROPERTIES
+    C_STANDARD 11
+    C_STANDARD_REQUIRED ON
+    CXX_STANDARD 17
+    CXX_STANDARD_REQUIRED ON
+    POSITION_INDEPENDENT_CODE ON
+    COMPILE_DEFINITIONS "MGBA_CORE;MGBA_INTERNAL;HAVE_CONFIG_H;_GNU_SOURCE;MINIMAL_CORE=0;COLOR_16_BIT=0;USE_DEBUGGERS=0;USE_ELF=0;USE_GLFW=0;USE_QT=0;USE_SDL=0;USE_OPENGL=0"
+)
+
+# Include directories for the static library
+target_include_directories(mgba_static PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/core
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/gba
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/gb
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/util
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/third-party
+)
+
+# Link libraries
+target_link_libraries(mgba_static
+    ${zlib-lib}
+    ${png-lib}
+)
+
+# JNI wrapper library
+add_library(mgba_jni SHARED
+    ${CMAKE_CURRENT_SOURCE_DIR}/jni/mgba_jni.cpp
+)
+
+target_link_libraries(mgba_jni
+    mgba_static
+    ${android-lib}
+    ${log-lib}
+    ${EGL-lib}
+    ${GLESv2-lib}
+    ${OpenSLES-lib}
+)
+
+# Target properties for JNI library
+set_target_properties(mgba_jni PROPERTIES
+    OUTPUT_NAME "mgba-jni"
+    VERSION ${MGBA_SO_VERSION}
+    SOVERSION ${MGBA_SO_VERSION}
+    ANDROID_SO_UNDEFINED OFF
+)
+
+# Install targets
+install(TARGETS mgba_static mgba_jni
+    ARCHIVE DESTINATION lib
+    LIBRARY DESTINATION lib
+    RUNTIME DESTINATION bin
+)
+
+# Include JNI headers
+target_include_directories(mgba_jni PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/jni
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/include
+    ${ANDROID_NDK}/sysroot/usr/include
+    ${ANDROID_NDK}/sysroot/usr/include/jni
+)

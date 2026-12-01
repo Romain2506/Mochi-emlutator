@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suppressions>
+    <!--
+    This file suppresses known false positives for the OWASP Dependency Check.
+    Each suppression should be documented with a reason and reference.
+    -->
+
+    <!-- Suppress CVE in transitive dependencies that don't affect our code -->
+    <suppress>
+        <notes>Transitive dependency, not directly used in our codebase</notes>
+        <packageUrl>pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.0.21</packageUrl>
+        <cve>CVE-2024-XXXX</cve>
+    </suppress>
+
+    <!-- Android SDK transitive dependencies -->
+    <suppress>
+        <notes>Android SDK provided dependencies, not bundled in APK</notes>
+        <packageUrl>pkg:maven/com.google.android/android@35</packageUrl>
+        <cve>CVE-2024-XXXX</cve>
+    </suppress>
+
+    <!-- Native libraries (Gambatte, mGBA, melonDS) are built from source -->
+    <suppress>
+        <notes>Native emulation cores built from source, not using prebuilt binaries</notes>
+        <packageUrl>pkg:github/libretro/gambatte@master</packageUrl>
+        <cve>CVE-2024-XXXX</cve>
+    </suppress>
+
+    <suppress>
+        <notes>Native emulation cores built from source, not using prebuilt binaries</notes>
+        <packageUrl>pkg:github/mgba-emu/mgba@0.10.3</packageUrl>
+        <cve>CVE-2024-XXXX</cve>
+    </suppress>
+
+    <suppress>
+        <notes>Native emulation cores built from source, not using prebuilt binaries</notes>
+        <packageUrl>pkg:github/melonDS-emu/melonDS@0.9.5</packageUrl>
+        <cve>CVE-2024-XXXX</cve>
+    </suppress>
+
+    <!-- Kotlin compiler embeddable - build tool only -->
+    <suppress>
+        <notes>Build-time dependency only, not included in APK</notes>
+        <packageUrl>pkg:maven/org.jetbrains.kotlin/kotlin-compiler-embeddable@2.0.21</packageUrl>
+        <cve>CVE-2024-XXXX</cve>
+    </suppress>
+</suppressions>
