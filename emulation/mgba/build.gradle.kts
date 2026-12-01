@@ -10,6 +10,7 @@ plugins {
 android {
     namespace = "com.mochi.emulator.emulation.mgba"
     compileSdk = 35
+    ndkVersion = "26.1.10909125"
 
     defaultConfig {
         minSdk = 24

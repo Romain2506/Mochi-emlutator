@@ -9,6 +9,7 @@ plugins {
 android {
     namespace = "com.mochi.emulator"
     compileSdk = 35
+    ndkVersion = "26.1.10909125"
 
     defaultConfig {
         applicationId = "com.mochi.emulator"

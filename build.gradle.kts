@@ -7,12 +7,15 @@ plugins {
     id("org.jetbrains.kotlin.plugin.serialization") version "2.0.21" apply false
     id("com.google.devtools.ksp") version "2.0.21-1.0.28" apply false
     id("com.google.dagger.hilt.android") version "2.51" apply false
-    id("org.owasp.dependencycheck") version "9.0.1"
+    id("org.owasp.dependencycheck") version "9.0.1" apply false
     }
 
 allprojects {
     group = "com.mochi.emulator"
     version = "1.0.0-SNAPSHOT"
+
+    // Apply dependency check to all projects
+    apply(plugin = "org.owasp.dependencycheck")
 }
 
 // Dependency Check configuration
@@ -25,5 +28,5 @@ configure<org.owasp.dependencycheck.gradle.DependencyCheckExtension> {
 }
 
 tasks.register("clean", Delete::class) {
-    delete(rootProject.buildDir)
+    delete(rootProject.layout.buildDirectory.get().asFile)
 }
