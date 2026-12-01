@@ -7,11 +7,21 @@ plugins {
     id("org.jetbrains.kotlin.plugin.serialization") version "2.0.21" apply false
     id("com.google.devtools.ksp") version "2.0.21-1.0.28" apply false
     id("com.google.dagger.hilt.android") version "2.51" apply false
+    id("org.owasp.dependencycheck") version "9.0.1"
     }
 
 allprojects {
     group = "com.mochi.emulator"
     version = "1.0.0-SNAPSHOT"
+}
+
+// Dependency Check configuration
+configure<org.owasp.dependencycheck.gradle.DependencyCheckExtension> {
+    projectName = "Mochi Emulator"
+    format = "HTML"
+    failOnCVSS = 7
+    suppressionFiles = listOf(".github/dependency-check-suppressions.xml")
+    includeTestDependencies = true
 }
 
 tasks.register("clean", Delete::class) {

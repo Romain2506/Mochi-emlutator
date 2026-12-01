@@ -46,9 +46,9 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
-          api-level: ${{ env.ANDROID_SDK_VERSION }}
-          ndk-version: ${{ env.NDK_VERSION }}
-          cmake-version: ${{ env.CMAKE_VERSION }}
+          cmdline-tools-version: 'latest'
+          packages: 'platforms;android-${{ env.ANDROID_SDK_VERSION }} build-tools;${{ env.ANDROID_SDK_VERSION }}.0.0 ndk;${{ env.NDK_VERSION }} cmake;${{ env.CMAKE_VERSION }}'
+          accept-android-sdk-licenses: true
 
       - name: Cache Gradle
         uses: actions/cache@v4
@@ -92,9 +92,9 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
-          api-level: ${{ env.ANDROID_SDK_VERSION }}
-          ndk-version: ${{ env.NDK_VERSION }}
-          cmake-version: ${{ env.CMAKE_VERSION }}
+          cmdline-tools-version: 'latest'
+          packages: 'platforms;android-${{ env.ANDROID_SDK_VERSION }} build-tools;${{ env.ANDROID_SDK_VERSION }}.0.0 ndk;${{ env.NDK_VERSION }} cmake;${{ env.CMAKE_VERSION }}'
+          accept-android-sdk-licenses: true
 
       - name: Cache Gradle
         uses: actions/cache@v4
@@ -140,9 +140,9 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
-          api-level: ${{ env.ANDROID_SDK_VERSION }}
-          ndk-version: ${{ env.NDK_VERSION }}
-          cmake-version: ${{ env.CMAKE_VERSION }}
+          cmdline-tools-version: 'latest'
+          packages: 'platforms;android-${{ env.ANDROID_SDK_VERSION }} build-tools;${{ env.ANDROID_SDK_VERSION }}.0.0 ndk;${{ env.NDK_VERSION }} cmake;${{ env.CMAKE_VERSION }}'
+          accept-android-sdk-licenses: true
 
       - name: Cache Gradle
         uses: actions/cache@v4
@@ -212,9 +212,9 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
-          api-level: ${{ env.ANDROID_SDK_VERSION }}
-          ndk-version: ${{ env.NDK_VERSION }}
-          cmake-version: ${{ env.CMAKE_VERSION }}
+          cmdline-tools-version: 'latest'
+          packages: 'platforms;android-${{ env.ANDROID_SDK_VERSION }} build-tools;${{ env.ANDROID_SDK_VERSION }}.0.0 ndk;${{ env.NDK_VERSION }} cmake;${{ env.CMAKE_VERSION }}'
+          accept-android-sdk-licenses: true
 
       - name: Cache Gradle
         uses: actions/cache@v4
@@ -285,9 +285,9 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
-          api-level: ${{ env.ANDROID_SDK_VERSION }}
-          ndk-version: ${{ env.NDK_VERSION }}
-          cmake-version: ${{ env.CMAKE_VERSION }}
+          cmdline-tools-version: 'latest'
+          packages: 'platforms;android-${{ env.ANDROID_SDK_VERSION }} build-tools;${{ env.ANDROID_SDK_VERSION }}.0.0 ndk;${{ env.NDK_VERSION }} cmake;${{ env.CMAKE_VERSION }}'
+          accept-android-sdk-licenses: true
 
       - name: Cache Gradle
         uses: actions/cache@v4
@@ -359,9 +359,9 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
-          api-level: ${{ env.ANDROID_SDK_VERSION }}
-          ndk-version: ${{ env.NDK_VERSION }}
-          cmake-version: ${{ env.CMAKE_VERSION }}
+          cmdline-tools-version: 'latest'
+          packages: 'platforms;android-${{ env.ANDROID_SDK_VERSION }} build-tools;${{ env.ANDROID_SDK_VERSION }}.0.0 ndk;${{ env.NDK_VERSION }} cmake;${{ env.CMAKE_VERSION }}'
+          accept-android-sdk-licenses: true
 
       - name: Cache Gradle
         uses: actions/cache@v4
@@ -423,24 +423,39 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: ${{ env.JAVA_VERSION }}
+          cache: 'gradle'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          cmdline-tools-version: 'latest'
+          packages: 'platforms;android-${{ env.ANDROID_SDK_VERSION }} build-tools;${{ env.ANDROID_SDK_VERSION }}.0.0 ndk;${{ env.NDK_VERSION }} cmake;${{ env.CMAKE_VERSION }}'
+          accept-android-sdk-licenses: true
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x ./gradlew
 
       - name: Run Dependency Check
-        uses: dependency-check/Dependency-Check_Action@main
-        with:
-          project: 'Mochi Emulator'
-          path: '.'
-          format: 'HTML'
-          out: 'reports'
-          args: >
-            --failOnCVSS 7
-            --suppression '.github/dependency-check-suppressions.xml'
+        run: ./gradlew dependencyCheckAnalyze --no-daemon
 
       - name: Upload Dependency Check Report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: dependency-check-report
-          path: reports/
+          path: |
+            **/build/reports/dependency-check-report.html
+            **/build/reports/dependency-check-report.xml
           retention-days: 30
 
   codeql:
@@ -457,6 +472,51 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: 'gradle'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          cmdline-tools-version: 'latest'
+          packages: 'platforms;android-${{ env.ANDROID_SDK_VERSION }} build-tools;${{ env.ANDROID_SDK_VERSION }}.0.0 ndk;${{ env.NDK_VERSION }} cmake;${{ env.CMAKE_VERSION }}'
+          accept-android-sdk-licenses: true
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
+      - name: Download Emulation Core Sources
+        run: |
+          chmod +x ./download_cores.sh
+          ./download_cores.sh
+
+      - name: Cache NDK build
+        uses: actions/cache@v4
+        with:
+          path: |
+            emulation/gambatte/.cxx
+            emulation/mgba/.cxx
+            emulation/melonds/.cxx
+          key: ${{ runner.os }}-ndk-${{ hashFiles('**/CMakeLists.txt', '**/build.gradle.kts') }}
+          restore-keys: |
+            ${{ runner.os }}-ndk-
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x ./gradlew
 
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v3
@@ -464,8 +524,9 @@ jobs:
           languages: ${{ matrix.language }}
           queries: +security-and-quality
 
-      - name: Autobuild
-        uses: github/codeql-action/autobuild@v3
+      - name: Build for CodeQL Analysis
+        run: |
+          ./gradlew :emulation:gambatte:build :emulation:mgba:build :emulation:melonds:build assembleDebug --no-daemon
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v3
