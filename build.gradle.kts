@@ -16,15 +16,15 @@ allprojects {
 
     // Apply dependency check to all projects
     apply(plugin = "org.owasp.dependencycheck")
-}
 
-// Dependency Check configuration
-configure<org.owasp.dependencycheck.gradle.DependencyCheckExtension> {
-    projectName = "Mochi Emulator"
-    format = "HTML"
-    failOnCVSS = 7
-    suppressionFiles = listOf(".github/dependency-check-suppressions.xml")
-    includeTestDependencies = true
+    // Dependency Check configuration (must be after plugin application)
+    configure<org.owasp.dependencycheck.gradle.extension.DependencyCheckExtension> {
+        projectName = "Mochi Emulator"
+        format = "HTML"
+        failOnCVSS = 7
+        suppressionFiles = listOf(".github/dependency-check-suppressions.xml")
+        includeTestDependencies = true
+    }
 }
 
 tasks.register("clean", Delete::class) {

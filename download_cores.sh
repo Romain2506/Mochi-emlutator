@@ -41,7 +41,7 @@ GAMBATTE_DIR="$EMULATION_DIR/gambatte/src/main/cpp/gambatte"
 if [ ! -d "$GAMBATTE_DIR/.git" ]; then
     rm -rf "$GAMBATTE_DIR"
     mkdir -p "$GAMBATTE_DIR"
-    clone_with_retry "libretro/gambatte.git" "master" "$GAMBATTE_DIR"
+    clone_with_retry "libretro/gambatte-libretro.git" "master" "$GAMBATTE_DIR"
     # Remove unnecessary files
     cd "$GAMBATTE_DIR"
     rm -rf .git qt tests *.md *.txt *.cmake *.in 2>/dev/null || true
