@@ -4,6 +4,7 @@ plugins {
     id("com.android.application") version "8.7.2" apply false
     id("com.android.library") version "8.7.2" apply false
     id("org.jetbrains.kotlin.android") version "2.0.21" apply false
+    id("org.jetbrains.kotlin.plugin.compose") version "2.0.21" apply false
     id("org.jetbrains.kotlin.plugin.serialization") version "2.0.21" apply false
     id("com.google.devtools.ksp") version "2.0.21-1.0.28" apply false
     id("com.google.dagger.hilt.android") version "2.51" apply false
@@ -19,11 +20,10 @@ allprojects {
 
     // Dependency Check configuration (must be after plugin application)
     configure<org.owasp.dependencycheck.gradle.extension.DependencyCheckExtension> {
-        projectName = "Mochi Emulator"
-        format = "HTML"
-        failOnCVSS = 7
-        suppressionFiles = listOf(".github/dependency-check-suppressions.xml")
-        includeTestDependencies = true
+        formats = listOf("HTML")
+        failBuildOnCVSS = 7.0f
+        suppressionFiles = listOf("${rootProject.projectDir}/.github/dependency-check-suppressions.xml")
+        skipTestGroups = false
     }
 }
 
