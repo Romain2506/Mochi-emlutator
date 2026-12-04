@@ -18,7 +18,7 @@ android {
         // Room needs this for schema export
         javaCompileOptions {
             annotationProcessorOptions {
-                arguments = mapOf("room.schemaLocation" to "$projectDir/schemas")
+                arguments += mapOf("room.schemaLocation" to "$projectDir/schemas")
             }
         }
     }
@@ -35,7 +35,7 @@ android {
         )
     }
 
-    packagingOptions {
+    packaging {
         resources.excludes.add("META-INF/*.kotlin_module")
     }
 }

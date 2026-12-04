@@ -20,8 +20,8 @@ android {
 
         externalNativeBuild {
             cmake {
-                cppFlags = "-std=c++17 -frtti -fexceptions"
-                arguments = "-DANDROID_STL=c++_shared"
+                cppFlags.addAll(listOf("-std=c++17", "-frtti", "-fexceptions"))
+                arguments.addAll(listOf("-DANDROID_STL=c++_shared"))
                 abiFilters.addAll(listOf("arm64-v8a", "armeabi-v7a"))
             }
         }
@@ -39,7 +39,7 @@ android {
         )
     }
 
-    packagingOptions {
+    packaging {
         resources.excludes.add("META-INF/*.kotlin_module")
     }
 
