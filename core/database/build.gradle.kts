@@ -13,8 +13,6 @@ android {
     defaultConfig {
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
         // Room needs this for schema export
         javaCompileOptions {
             annotationProcessorOptions {
