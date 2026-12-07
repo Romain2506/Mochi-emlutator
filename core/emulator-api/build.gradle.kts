@@ -39,7 +39,6 @@ dependencies {
     implementation(project(":core:database"))
     implementation(project(":core:preferences"))
     implementation(project(":core:input"))
-    implementation(project(":core:saves"))
 
     // Coroutines & Flow
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
