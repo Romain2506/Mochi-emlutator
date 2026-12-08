@@ -18,16 +18,16 @@ data class Console(
     @PrimaryKey val type: ConsoleType = ConsoleType.GAME_BOY,
     val displayName: String = type.displayName,
     val shortName: String = type.shortName,
-    val supportedExtensions: List<String> = type.defaultExtensions,
-    val coreId: String = type.defaultCoreId,
+    val supportedExtensions: List<String> = type.defaultExtensions(),
+    val coreId: String = type.defaultCoreId(),
     val isEnabled: Boolean = true
 ) {
     companion object {
         fun createDefault(type: ConsoleType): Console {
             return Console(
                 type = type,
-                supportedExtensions = type.defaultExtensions,
-                coreId = type.defaultCoreId
+                supportedExtensions = type.defaultExtensions(),
+                coreId = type.defaultCoreId()
             )
         }
     }
@@ -92,7 +92,7 @@ enum class AspectRatio {
     FOUR_THREE("4:3", 4.0f/3.0f),
     SIXTEEN_NINE("16:9", 16.0f/9.0f),
     THREE_TWO("3:2", 3.0f/2.0f),
-    FILL("Fill Screen", -1.0f)
+    FILL("Fill Screen", -1.0f);
 
     val displayName: String
     val ratio: Float
@@ -119,7 +119,7 @@ enum class FilterType {
     LCD_DOT("LCD Dot"),
     CRT("CRT"),
     CRT_SCANLINES("CRT Scanlines"),
-    CRT_PIXEL("CRT Pixel")
+    CRT_PIXEL("CRT Pixel");
 
     val displayName: String
     constructor(displayName: String) {
@@ -136,7 +136,7 @@ enum class ScreenLayout {
     TOP_LARGE("Top Large"),
     BOTTOM_LARGE("Bottom Large"),
     SINGLE_TOP("Single Top"),
-    SINGLE_BOTTOM("Single Bottom")
+    SINGLE_BOTTOM("Single Bottom");
 
     val displayName: String
     constructor(displayName: String) {

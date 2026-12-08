@@ -6,7 +6,7 @@ enum class SortOption(val displayName: String) {
     ALPHA("A-Z"),
     RECENT("Recently Played"),
     PLAYTIME("Most Played"),
-    DATE_ADDED("Date Added"),
+    DATE_ADDED("Date Added");
 
     companion object {
         fun getDisplayName(option: SortOption): String = option.displayName
