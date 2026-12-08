@@ -60,7 +60,9 @@ fun StatisticsCard(
             ) {
                 // Icon
                 Box(
-                    modifier = Modifier.size(32.dp),
+                    modifier = Modifier
+                        .size(32.dp)
+                        .background(color.copy(alpha = 0.15f), RoundedCornerShape(16.dp)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
@@ -70,7 +72,6 @@ fun StatisticsCard(
                         modifier = Modifier.size(20.dp)
                     )
                 }
-                    .background(color.copy(alpha = 0.15f), RoundedCornerShape(16.dp))
 
                 androidx.compose.foundation.layout.Spacer(modifier = Modifier.height(6.dp))
 

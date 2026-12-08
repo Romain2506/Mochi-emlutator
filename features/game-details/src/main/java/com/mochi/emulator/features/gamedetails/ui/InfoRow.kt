@@ -56,7 +56,9 @@ fun InfoRow(
                 verticalArrangement = Arrangement.Center,
             ) {
                 Box(
-                    modifier = Modifier.size(28.dp),
+                    modifier = Modifier
+                        .size(28.dp)
+                        .background(color.copy(alpha = 0.15f), RoundedCornerShape(14.dp)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
@@ -66,7 +68,6 @@ fun InfoRow(
                         modifier = Modifier.size(18.dp)
                     )
                 }
-                    .background(color.copy(alpha = 0.15f), RoundedCornerShape(14.dp))
 
                 androidx.compose.foundation.layout.Spacer(modifier = Modifier.height(4.dp))
 

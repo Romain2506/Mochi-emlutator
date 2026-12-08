@@ -59,7 +59,17 @@ fun AccentColorPicker(
                 Box(
                     modifier = Modifier
                         .size(48.dp)
-                        .clip(RoundedCornerShape(24.dp)),
+                        .clip(RoundedCornerShape(24.dp))
+                        .background(color, RoundedCornerShape(24.dp))
+                        .border(
+                            if (isSelected) androidx.compose.ui.graphics.Outline.BorderStroke(3.dp, color)
+                            else androidx.compose.ui.graphics.Outline.BorderStroke(1.dp, colors.outlineVariant),
+                            RoundedCornerShape(24.dp)
+                        )
+                        .padding(4.dp)
+                        .pointerInput(Unit) {
+                            androidx.compose.foundation.gestures.detectTapGestures(onTap = { onColorChange(colorInt) })
+                        },
                     contentAlignment = Alignment.Center
                 ) {
                     if (colorInt == null) {
@@ -72,18 +82,6 @@ fun AccentColorPicker(
                         )
                     }
                 }
-                    .background(color, RoundedCornerShape(24.dp))
-                    .border(
-                        if (isSelected) androidx.compose.ui.graphics.Outline.BorderStroke(3.dp, color)
-                        else androidx.compose.ui.graphics.Outline.BorderStroke(1.dp, colors.outlineVariant),
-                        RoundedCornerShape(24.dp)
-                    )
-                    .padding(4.dp)
-                    .fillMaxSize()
-                    .clip(RoundedCornerShape(24.dp))
-                    .pointerInput(Unit) {
-                        androidx.compose.foundation.gestures.detectTapGestures(onTap = { onColorChange(colorInt) })
-                    }
             }
         }
 

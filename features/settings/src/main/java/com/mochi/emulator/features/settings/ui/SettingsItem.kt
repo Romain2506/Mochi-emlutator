@@ -55,7 +55,9 @@ fun SettingsItemRow(
     ) {
         // Icon
         Box(
-            modifier = Modifier.size(40.dp),
+            modifier = Modifier
+                .size(40.dp)
+                .background(colors.surfaceContainerHigh, RoundedCornerShape(20.dp)),
             contentAlignment = Alignment.Center
         ) {
             Icon(
@@ -65,7 +67,6 @@ fun SettingsItemRow(
                 modifier = Modifier.size(20.dp)
             )
         }
-            .background(colors.surfaceContainerHigh, RoundedCornerShape(20.dp))
 
         // Title and subtitle
         Column(

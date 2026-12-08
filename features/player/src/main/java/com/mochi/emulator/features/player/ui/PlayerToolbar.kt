@@ -68,7 +68,9 @@ fun PlayerToolbar(
                 ) {
                     // Console indicator
                     Box(
-                        modifier = Modifier.size(36.dp),
+                        modifier = Modifier
+                            .size(36.dp)
+                            .background(consoleColor.copy(alpha = 0.15f), RoundedCornerShape(18.dp)),
                         contentAlignment = Alignment.Center
                     ) {
                         androidx.compose.material3.Icon(
@@ -78,7 +80,6 @@ fun PlayerToolbar(
                             modifier = Modifier.size(20.dp)
                         )
                     }
-                        .background(consoleColor.copy(alpha = 0.15f), RoundedCornerShape(18.dp))
 
                     Column(
                         verticalArrangement = Arrangement.spacedBy(2.dp),

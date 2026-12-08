@@ -78,7 +78,8 @@ fun CardStyleSelector(
                             modifier = Modifier
                                 .width(60.dp)
                                 .height(40.dp)
-                                .clip(getShapeForStyle(id)),
+                                .clip(getShapeForStyle(id))
+                                .background(getBackgroundForStyle(id, colors), getShapeForStyle(id)),
                             contentAlignment = Alignment.Center
                         ) {
                             if (id == 3) { // Outlined
@@ -88,7 +89,6 @@ fun CardStyleSelector(
                                 )
                             }
                         }
-                            .background(getBackgroundForStyle(id, colors), getShapeForStyle(id))
 
                         androidx.compose.foundation.layout.Spacer(modifier = Modifier.height(8.dp))
 

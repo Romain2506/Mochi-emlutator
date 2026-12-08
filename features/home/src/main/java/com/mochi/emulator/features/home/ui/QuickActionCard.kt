@@ -57,7 +57,9 @@ fun QuickActionCard(
             ) {
                 // Icon with colored background
                 Box(
-                    modifier = Modifier.size(48.dp),
+                    modifier = Modifier
+                        .size(48.dp)
+                        .background(action.color.copy(alpha = 0.15f), RoundedCornerShape(24.dp)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
@@ -67,7 +69,6 @@ fun QuickActionCard(
                         modifier = Modifier.size(24.dp)
                     )
                 }
-                    .background(action.color.copy(alpha = 0.15f), RoundedCornerShape(24.dp))
 
                 androidx.compose.foundation.layout.Spacer(modifier = Modifier.height(8.dp))
 

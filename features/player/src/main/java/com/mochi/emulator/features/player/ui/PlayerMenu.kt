@@ -352,7 +352,12 @@ fun MenuItem(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
-            modifier = Modifier.size(48.dp),
+            modifier = Modifier
+                .size(48.dp)
+                .background(
+                    if (isDestructive) colors.error.copy(alpha = 0.15f) else color.copy(alpha = 0.15f),
+                    RoundedCornerShape(24.dp)
+                ),
             contentAlignment = Alignment.Center
         ) {
             Icon(
@@ -362,10 +367,6 @@ fun MenuItem(
                 modifier = Modifier.size(24.dp)
             )
         }
-            .background(
-                if (isDestructive) colors.error.copy(alpha = 0.15f) else color.copy(alpha = 0.15f),
-                RoundedCornerShape(24.dp)
-            )
 
         Column(
             modifier = Modifier.weight(1f),

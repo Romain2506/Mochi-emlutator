@@ -53,7 +53,9 @@ fun SettingsSection(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(
-                    modifier = Modifier.size(40.dp),
+                    modifier = Modifier
+                        .size(40.dp)
+                        .background(color.copy(alpha = 0.15f), RoundedCornerShape(20.dp)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
@@ -63,7 +65,6 @@ fun SettingsSection(
                         modifier = Modifier.size(20.dp)
                     )
                 }
-                    .background(color.copy(alpha = 0.15f), RoundedCornerShape(20.dp))
 
                 Text(
                     text = title,

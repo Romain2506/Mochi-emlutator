@@ -65,7 +65,9 @@ fun SaveStatesSection(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Box(
-                        modifier = Modifier.size(40.dp),
+                        modifier = Modifier
+                            .size(40.dp)
+                            .background(colors.primaryContainer, RoundedCornerShape(20.dp)),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
@@ -75,7 +77,6 @@ fun SaveStatesSection(
                             modifier = Modifier.size(20.dp)
                         )
                     }
-                        .background(colors.primaryContainer, RoundedCornerShape(20.dp))
 
                     Text(
                         text = stringResource(R.string.game_details_save_states),
@@ -91,14 +92,14 @@ fun SaveStatesSection(
                     fontSize = 13.sp,
                     fontWeight = FontWeight.W500,
                     color = colors.primary,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(colors.primaryContainer, RoundedCornerShape(16.dp))
+                        .pointerInput(Unit) {
+                            androidx.compose.foundation.gestures.detectTapGestures(onTap = onClick)
+                        }
+                        .padding(horizontal = 12.dp, vertical = 4.dp),
                 )
-                    .padding(horizontal = 12.dp, vertical = 4.dp)
-                    .background(colors.primaryContainer, RoundedCornerShape(16.dp))
-                    .fillMaxSize()
-                    .clip(RoundedCornerShape(16.dp))
-                    .pointerInput(Unit) {
-                        androidx.compose.foundation.gestures.detectTapGestures(onTap = onClick)
-                    }
             }
 
             // Save state list
@@ -183,7 +184,13 @@ fun SaveStateRow(
         Box(
             modifier = Modifier
                 .width(48.dp)
-                .height(48.dp),
+                .height(48.dp)
+                .background(
+                    if (save.isQuickSave) colors.tertiary
+                    else if (save.isAutoSave) colors.secondary
+                    else colors.primary,
+                    RoundedCornerShape(24.dp)
+                ),
             contentAlignment = Alignment.Center
         ) {
             Text(
@@ -193,12 +200,6 @@ fun SaveStateRow(
                 color = colors.onPrimary,
             )
         }
-            .background(
-                if (save.isQuickSave) colors.tertiary
-                else if (save.isAutoSave) colors.secondary
-                else colors.primary,
-                RoundedCornerShape(24.dp)
-            )
 
         // Save info
         Column(
@@ -229,9 +230,11 @@ fun SaveStateRow(
                             fontSize = 8.sp,
                             fontWeight = FontWeight.W600,
                             color = colors.onSecondary,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(4.dp))
+                                .background(colors.secondary, RoundedCornerShape(4.dp))
+                                .padding(horizontal = 4.dp, vertical = 1.dp),
                         )
-                            .padding(horizontal = 4.dp, vertical = 1.dp)
-                            .background(colors.secondary, RoundedCornerShape(4.dp))
                     }
                     if (save.isQuickSave) {
                         Text(
@@ -239,9 +242,11 @@ fun SaveStateRow(
                             fontSize = 8.sp,
                             fontWeight = FontWeight.W600,
                             color = colors.onTertiary,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(4.dp))
+                                .background(colors.tertiary, RoundedCornerShape(4.dp))
+                                .padding(horizontal = 4.dp, vertical = 1.dp),
                         )
-                            .padding(horizontal = 4.dp, vertical = 1.dp)
-                            .background(colors.tertiary, RoundedCornerShape(4.dp))
                     }
                 }
             }

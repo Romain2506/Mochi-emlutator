@@ -36,6 +36,7 @@ import coil3.compose.AsyncImage
 import coil3.compose.ContentScale
 import coil3.request.ImageRequest
 import coil3.transform.RoundedCornersTransformation
+import androidx.compose.ui.platform.LocalContext
 
 @Composable
 fun GameGridItem(
@@ -254,5 +255,3 @@ fun formatPlayTime(millis: Long): String {
         return "${minutes}m"
     }
 }
-
-import androidx.compose.ui.platform.LocalContext

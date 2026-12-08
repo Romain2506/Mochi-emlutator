@@ -176,7 +176,11 @@ fun LibraryScreen(
                     }
 
                     // Sort dropdown
-                    ExposedDropdownMenuBox(expanded = expandedDropdown, onExpandedChange = { expandedDropdown = it }) {
+                    ExposedDropdownMenuBox(
+                        expanded = expandedDropdown,
+                        onExpandedChange = { expandedDropdown = it },
+                        modifier = Modifier.width(160.dp),
+                    ) {
                         val sortText = sortOption.displayName
                         Text(
                             text = sortText,
@@ -209,7 +213,6 @@ fun LibraryScreen(
                             }
                         }
                     }
-                        .width(160.dp)
 
                     // Filter toggle
                     IconButton(onClick = { showFilters = !showFilters }) {

@@ -310,7 +310,9 @@ fun ControllerButton(
     Box(
         modifier = Modifier
             .size(size)
-            .clip(if (isRound) RoundedCornerShape(size / 2) else RoundedCornerShape(8.dp)),
+            .clip(if (isRound) RoundedCornerShape(size / 2) else RoundedCornerShape(8.dp))
+            .background(color)
+            .border(1.dp, color.copy(alpha = 0.8f), if (isRound) RoundedCornerShape(size / 2) else RoundedCornerShape(8.dp)),
         contentAlignment = Alignment.Center
     ) {
         if (label.isNotBlank()) {
@@ -322,8 +324,6 @@ fun ControllerButton(
             )
         }
     }
-        .background(color)
-        .border(1.dp, color.copy(alpha = 0.8f), if (isRound) RoundedCornerShape(size / 2) else RoundedCornerShape(8.dp))
 }
 
 fun getConsoleDisplayName(consoleType: String): String = when (consoleType) {

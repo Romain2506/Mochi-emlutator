@@ -36,6 +36,7 @@ import coil3.compose.AsyncImage
 import coil3.compose.ContentScale
 import coil3.request.ImageRequest
 import coil3.transform.RoundedCornersTransformation
+import androidx.compose.ui.platform.LocalContext
 
 @Composable
 fun GameListItem(
@@ -167,9 +168,11 @@ fun GameListItem(
                         fontSize = 11.sp,
                         fontWeight = FontWeight.W500,
                         color = consoleColor,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(4.dp))
+                            .background(consoleColor.copy(alpha = 0.15f), RoundedCornerShape(4.dp))
+                            .padding(horizontal = 6.dp, vertical = 2.dp),
                     )
-                    .padding(horizontal = 6.dp, vertical = 2.dp)
-                    .background(consoleColor.copy(alpha = 0.15f), RoundedCornerShape(4.dp))
 
                     // Play time
                     if (game.playTime > 0) {
@@ -195,7 +198,9 @@ fun GameListItem(
 
             // Play button
             Box(
-                modifier = Modifier.size(40.dp),
+                modifier = Modifier
+                    .size(40.dp)
+                    .background(colors.primaryContainer, RoundedCornerShape(20.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
@@ -205,7 +210,6 @@ fun GameListItem(
                     modifier = Modifier.size(24.dp)
                 )
             }
-                .background(colors.primaryContainer, RoundedCornerShape(20.dp))
         }
     }
 }
@@ -281,5 +285,3 @@ fun formatRelativeTime(timestamp: Long): String {
         else -> "${days / 7}w ago"
     }
 }
-
-import androidx.compose.ui.platform.LocalContext

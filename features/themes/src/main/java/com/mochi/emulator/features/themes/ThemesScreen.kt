@@ -101,7 +101,11 @@ fun ThemesScreen(
                 },
                 actions = {
                     // Category dropdown
-                    ExposedDropdownMenuBox(expanded = expandedDropdown, onExpandedChange = { expandedDropdown = it }) {
+                    ExposedDropdownMenuBox(
+                        expanded = expandedDropdown,
+                        onExpandedChange = { expandedDropdown = it },
+                        modifier = Modifier.width(180.dp),
+                    ) {
                         val categoryText = selectedCategory.displayName
                         Text(
                             text = categoryText,
@@ -134,7 +138,6 @@ fun ThemesScreen(
                             }
                         }
                     }
-                        .width(180.dp)
 
                     // Import/Export actions
                     IconButton(onClick = { /* Import theme */ }) {

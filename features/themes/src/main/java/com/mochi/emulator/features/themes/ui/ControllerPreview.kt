@@ -149,7 +149,6 @@ fun GameBoyControllerPreview(
             }
         }
     }
-}
 
 @Composable
 fun GBAControllerPreview(
@@ -242,7 +241,6 @@ fun GBAControllerPreview(
             }
         }
     }
-}
 
 @Composable
 fun NDSControllerPreview(
@@ -384,7 +382,9 @@ fun ButtonPreview(
     Box(
         modifier = Modifier
             .size(size)
-            .clip(if (isRound) RoundedCornerShape(size / 2) else RoundedCornerShape(4.dp)),
+            .clip(if (isRound) RoundedCornerShape(size / 2) else RoundedCornerShape(4.dp))
+            .background(color)
+            .border(1.dp, color.copy(alpha = 0.8f), if (isRound) RoundedCornerShape(size / 2) else RoundedCornerShape(4.dp)),
         contentAlignment = Alignment.Center
     ) {
         if (label.isNotBlank()) {
@@ -396,8 +396,6 @@ fun ButtonPreview(
             )
         }
     }
-        .background(color)
-        .border(1.dp, color.copy(alpha = 0.8f), if (isRound) RoundedCornerShape(size / 2) else RoundedCornerShape(4.dp))
 }
 
 fun getConsoleColor(consoleType: ConsoleType, colors: MochiColors): Color = when (consoleType) {

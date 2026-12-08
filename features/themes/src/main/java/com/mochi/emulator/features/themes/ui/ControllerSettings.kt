@@ -149,7 +149,9 @@ fun SettingRow(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
-                modifier = Modifier.size(40.dp),
+                modifier = Modifier
+                    .size(40.dp)
+                    .background(colors.primaryContainer, RoundedCornerShape(20.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
@@ -159,7 +161,6 @@ fun SettingRow(
                     modifier = Modifier.size(20.dp)
                 )
             }
-                .background(colors.primaryContainer, RoundedCornerShape(20.dp))
 
             Column(
                 modifier = Modifier.weight(1f),

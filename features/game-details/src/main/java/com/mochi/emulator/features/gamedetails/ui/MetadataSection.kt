@@ -52,7 +52,9 @@ fun MetadataSection(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(
-                    modifier = Modifier.size(40.dp),
+                    modifier = Modifier
+                        .size(40.dp)
+                        .background(consoleColor.copy(alpha = 0.15f), RoundedCornerShape(20.dp)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
@@ -62,7 +64,6 @@ fun MetadataSection(
                         modifier = Modifier.size(20.dp)
                     )
                 }
-                    .background(consoleColor.copy(alpha = 0.15f), RoundedCornerShape(20.dp))
 
                 Text(
                     text = stringResource(R.string.game_details_info),
@@ -195,7 +196,9 @@ fun MetadataRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
-            modifier = Modifier.size(40.dp),
+            modifier = Modifier
+                .size(40.dp)
+                .background(colors.surfaceContainerHigh, RoundedCornerShape(20.dp)),
             contentAlignment = Alignment.Center
         ) {
             Icon(
@@ -205,7 +208,6 @@ fun MetadataRow(
                 modifier = Modifier.size(20.dp)
             )
         }
-            .background(colors.surfaceContainerHigh, RoundedCornerShape(20.dp))
 
         Column(
             modifier = Modifier.weight(1f),

@@ -8,6 +8,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.material3.Typography
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import androidx.compose.material3.Shapes
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.unit.dp
 
 // Mochi Emulator Color Palette
 // Premium, modern, minimalist, elegant, gaming, fluid, cohesive
@@ -236,8 +245,6 @@ fun MochiTheme(
 }
 
 // CompositionLocals for theme access
-import androidx.compose.runtime.staticCompositionLocalOf
-import androidx.compose.ui.graphics.Color
 
 val LocalMochiColors = staticCompositionLocalOf { MochiColors(
     primary = Color.Unspecified,
@@ -258,11 +265,6 @@ val LocalThemeMode = staticCompositionLocalOf { ThemeMode.SYSTEM }
 val LocalAccentColor = staticCompositionLocalOf { null as Color? }
 
 // Typography
-import androidx.compose.material3.Typography
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
 
 val MochiTypography = Typography(
     displayLarge = TextStyle(
@@ -373,9 +375,6 @@ val MochiTypography = Typography(
 )
 
 // Shapes
-import androidx.compose.material3.Shapes
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.unit.dp
 
 val MochiShapes = Shapes(
     extraSmall = RoundedCornerShape(4.dp),

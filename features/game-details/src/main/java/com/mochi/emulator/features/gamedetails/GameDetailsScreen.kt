@@ -241,7 +241,9 @@ fun GameHeader(
             // Play/Resume button
             androidx.compose.material3.FilledButton(
                 onClick = onPlayClick,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(56.dp),
                 colors = androidx.compose.material3.ButtonDefaults.filledButtonColors(
                     containerColor = consoleColor,
                     contentColor = colors.onPrimary,
@@ -264,7 +266,6 @@ fun GameHeader(
                     )
                 }
             }
-                .height(56.dp)
 
             // Quick stats
             Row(
@@ -518,7 +519,12 @@ fun ActionRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
-            modifier = Modifier.size(40.dp),
+            modifier = Modifier
+                .size(40.dp)
+                .background(
+                    if (isDestructive) colors.error.copy(alpha = 0.15f) else colors.surfaceContainerHigh,
+                    RoundedCornerShape(20.dp)
+                ),
             contentAlignment = Alignment.Center
         ) {
             Icon(
@@ -528,10 +534,6 @@ fun ActionRow(
                 modifier = Modifier.size(20.dp)
             )
         }
-            .background(
-                if (isDestructive) colors.error.copy(alpha = 0.15f) else colors.surfaceContainerHigh,
-                RoundedCornerShape(20.dp)
-            )
 
         Column(
             modifier = Modifier.weight(1f),

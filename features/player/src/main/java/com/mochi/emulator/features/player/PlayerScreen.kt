@@ -167,7 +167,9 @@ fun GameScreenView(
         ) {
             // Console logo
             Box(
-                modifier = Modifier.size(120.dp),
+                modifier = Modifier
+                    .size(120.dp)
+                    .background(consoleColor.copy(alpha = 0.1f), androidx.compose.foundation.shape.RoundedCornerShape(60.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 androidx.compose.material3.Icon(
@@ -177,7 +179,6 @@ fun GameScreenView(
                     modifier = Modifier.size(80.dp)
                 )
             }
-                .background(consoleColor.copy(alpha = 0.1f), androidx.compose.foundation.shape.RoundedCornerShape(60.dp))
 
             // Game title
             Text(

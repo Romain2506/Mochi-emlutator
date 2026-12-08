@@ -233,7 +233,9 @@ fun ButtonEditorRow(
     ) {
         // Button icon
         Box(
-            modifier = Modifier.size(40.dp),
+            modifier = Modifier
+                .size(40.dp)
+                .background(consoleColor, RoundedCornerShape(8.dp)),
             contentAlignment = Alignment.Center
         ) {
             androidx.compose.material3.Text(
@@ -243,7 +245,6 @@ fun ButtonEditorRow(
                 color = Color.White,
             )
         }
-            .background(consoleColor, RoundedCornerShape(8.dp))
 
         // Button info
         Column(
