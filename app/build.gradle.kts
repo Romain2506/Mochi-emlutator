@@ -132,7 +132,7 @@ dependencies {
     // Feature modules
     implementation(project(":features:home"))
     implementation(project(":features:library"))
-    implementation(project(":features:themes"))
+    implementation(project(":features:appearance"))
     implementation(project(":features:settings"))
     implementation(project(":features:player"))
     implementation(project(":features:game-details"))
@@ -191,7 +191,6 @@ dependencies {
 
     // Coroutines & Flow
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-flow:1.8.1")
 
     // Serialization
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
