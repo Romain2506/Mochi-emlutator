@@ -29,7 +29,9 @@ allprojects {
         // Set NVD_API_KEY in GitHub Actions secrets to enable API access
         val nvdApiKey = System.getenv("NVD_API_KEY")
         if (nvdApiKey != null && nvdApiKey.isNotEmpty()) {
-            this.nvdApiKey = nvdApiKey
+            nvd {
+                apiKey = nvdApiKey
+            }
         }
         // Don't fail build if NVD update fails (e.g., network issues, API limits)
         // The analysis will still run with cached data
