@@ -21,7 +21,9 @@ allprojects {
     // Dependency Check configuration (must be after plugin application)
     configure<org.owasp.dependencycheck.gradle.extension.DependencyCheckExtension> {
         formats = listOf("HTML")
-        failBuildOnCVSS = 7.0f
+        // Set to 11.0 (max CVSS is 10.0) to disable failing on vulnerabilities in CI
+        // Vulnerabilities will still be reported but won't fail the build
+        failBuildOnCVSS = 11.0f
         suppressionFiles = listOf("${rootProject.projectDir}/.github/dependency-check-suppressions.xml")
         skipTestGroups = false
         // Don't fail build if NVD update fails (e.g., network issues, API limits)

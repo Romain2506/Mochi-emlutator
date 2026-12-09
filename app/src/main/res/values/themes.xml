@@ -40,6 +40,30 @@
         <item name="colorSurfaceContainerLow">@color/mochi_surface_container_low</item>
         <item name="colorSurfaceContainerLowest">@color/mochi_surface_container_lowest</item>
 
+        <!-- Material3 theme attributes that don't exist in MaterialComponents -->
+        <item name="colorSurfaceContainerLow">@color/mochi_surface_container_low</item>
+        <item name="colorSurfaceContainerLowest">@color/mochi_surface_container_lowest</item>
+        <item name="colorSurfaceBright">@color/mochi_surface_bright</item>
+        <item name="colorSurfaceContainer">@color/mochi_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/mochi_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/mochi_surface_container_highest</item>
+        <item name="colorOnSurface">@color/mochi_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/mochi_on_surface_variant</item>
+        <item name="colorOutline">@color/mochi_outline</item>
+        <item name="colorOutlineVariant">@color/mochi_outline_variant</item>
+        <item name="colorBackground">@color/mochi_background</item>
+        <item name="colorOnBackground">@color/mochi_on_background</item>
+        <item name="colorInverseSurface">@color/mochi_inverse_surface</item>
+        <item name="colorOnInverseSurface">@color/mochi_inverse_on_surface</item>
+        <item name="colorInversePrimary">@color/mochi_inverse_primary</item>
+        <item name="colorScrim">@color/mochi_scrim</item>
+        <item name="colorShadow">@color/mochi_shadow</item>
+        <item name="shapeAppearanceMedium">@style/ShapeAppearance.Mochi.Medium</item>
+        <item name="shapeAppearanceCornerSmall">@style/ShapeAppearance.Mochi.Small</item>
+        <item name="shapeAppearanceCornerMedium">@style/ShapeAppearance.Mochi.Medium</item>
+        <item name="shapeAppearanceCornerLarge">@style/ShapeAppearance.Mochi.Large</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/ShapeAppearance.Mochi.ExtraLarge</item>
+
         <!-- Shape appearance -->
         <item name="shapeAppearanceCornerSmall">@style/ShapeAppearance.Mochi.Small</item>
         <item name="shapeAppearanceCornerMedium">@style/ShapeAppearance.Mochi.Medium</item>
@@ -139,6 +163,13 @@
     </style>
 
     <!-- Text appearances - fully defined without parent inheritance (MaterialComponents doesn't have Material3 styles) -->
+    <!-- Base text appearance -->
+    <style name="TextAppearance.Mochi">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
     <style name="TextAppearance.Mochi.HeadlineLarge">
         <item name="android:textSize">57sp</item>
         <item name="android:textStyle">bold</item>

@@ -44,6 +44,15 @@ struct RFILE* filestream_open(const char* path, unsigned mode, unsigned hints)
     return NULL;
 }
 
+// Stub for filestream_read - returns 0 (error) since stream is NULL
+ssize_t filestream_read(struct RFILE* stream, void* buffer, size_t len)
+{
+    (void)stream;
+    (void)buffer;
+    (void)len;
+    return 0;
+}
+
 // Stub for filestream_eof - returns true (EOF) since stream is NULL
 bool filestream_eof(struct RFILE* stream)
 {
@@ -63,6 +72,38 @@ int filestream_close(struct RFILE* stream)
 {
     (void)stream;
     return 0;
+}
+
+// Stub for filestream_write - returns 0 (error) since stream is NULL
+ssize_t filestream_write(struct RFILE* stream, const void* buffer, size_t len)
+{
+    (void)stream;
+    (void)buffer;
+    (void)len;
+    return 0;
+}
+
+// Stub for filestream_flush - no-op
+int filestream_flush(struct RFILE* stream)
+{
+    (void)stream;
+    return 0;
+}
+
+// Stub for filestream_seek - returns -1 (error)
+int filestream_seek(struct RFILE* stream, int64_t offset, int whence)
+{
+    (void)stream;
+    (void)offset;
+    (void)whence;
+    return -1;
+}
+
+// Stub for filestream_tell - returns -1
+int64_t filestream_tell(struct RFILE* stream)
+{
+    (void)stream;
+    return -1;
 }
 
 // Additional stubs that might be needed
