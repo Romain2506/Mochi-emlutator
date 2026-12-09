@@ -26,20 +26,6 @@ bool path_is_valid(const char* path)
 
 // filestream stubs - return error since we don't use libretro VFS on Android
 // These are called by libretro.cpp for loading custom palettes
-struct retro_vfs_file_handle;
-
-typedef struct retro_vfs_file_handle* (*retro_vfs_open_t)(const char* path, unsigned mode, unsigned hints);
-typedef int64_t (*retro_vfs_read_t)(struct retro_vfs_file_handle* stream, void* s, uint64_t len);
-typedef int64_t (*retro_vfs_write_t)(struct retro_vfs_file_handle* stream, const void* s, uint64_t len);
-typedef int (*retro_vfs_close_t)(struct retro_vfs_file_handle* stream);
-typedef int64_t (*retro_vfs_size_t)(struct retro_vfs_file_handle* stream);
-typedef int64_t (*retro_vfs_tell_t)(struct retro_vfs_file_handle* stream);
-typedef int (*retro_vfs_seek_t)(struct retro_vfs_file_handle* stream, int64_t offset, int seek_position);
-typedef int (*retro_vfs_flush_t)(struct retro_vfs_file_handle* stream);
-typedef int (*retro_vfs_remove_t)(const char* path);
-typedef int (*retro_vfs_rename_t)(const char* old_path, const char* new_path);
-typedef bool (*retro_vfs_eof_t)(struct retro_vfs_file_handle* stream);
-typedef const char* (*retro_vfs_get_path_t)(struct retro_vfs_file_handle* stream);
 
 // Minimal RFILE structure for filestream functions
 struct RFILE
