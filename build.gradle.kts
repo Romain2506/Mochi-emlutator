@@ -18,8 +18,8 @@ allprojects {
     // Apply dependency check to all projects
     apply(plugin = "org.owasp.dependencycheck")
 
-    // Dependency Check configuration (must be after plugin application)
-    configure<org.owasp.dependencycheck.gradle.extension.DependencyCheckExtension> {
+    // Dependency Check configuration - configure the task directly
+    tasks.withType<org.owasp.dependencycheck.gradle.tasks.Analyze>().configureEach {
         formats = listOf("HTML")
         // Set to 11.0 (max CVSS is 10.0) to disable failing on vulnerabilities in CI
         // Vulnerabilities will still be reported but won't fail the build
@@ -31,14 +31,9 @@ allprojects {
         failOnError = false
         // Disable auto-update to prevent NVD API failures in CI
         autoUpdate = false
-        // Skip NVD if not available (use local cache only)
-        nvd {
-            // Don't fail if NVD is unreachable
-            // Note: This uses cached data if available
-        }
-        // Ignore analysis failures (e.g., network issues, NVD API limits)
-        // This makes the task never fail the build
-        ignoreFailures = true
+        // NVD configuration - use local cache only, don't fail if NVD unreachable
+        nvd.validForHours = 168 // 1 week
+        nvd.maxRetryCount = 3
     }
 }
 
