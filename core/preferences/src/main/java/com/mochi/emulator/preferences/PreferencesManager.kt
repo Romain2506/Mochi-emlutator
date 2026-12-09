@@ -8,15 +8,10 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.floatPreferencesKey
-import androidx.datastore.preferences.rxjava3.RxPreferenceDataStoreBuilder
-import androidx.datastore.rxjava3.RxDataStore
+import androidx.datastore.preferences.preferencesDataStore
 import com.mochi.emulator.designsystem.theme.ThemeMode
-import io.reactivex.rxjava3.core.Completable
-import io.reactivex.rxjava3.core.Flowable
-import io.reactivex.rxjava3.core.Single
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.rx3.asFlow
 import kotlinx.serialization.json.Json
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -25,7 +20,8 @@ import javax.inject.Singleton
 class PreferencesManager @Inject constructor(
     private val context: Context
 ) {
-    private val dataStore: RxDataStore<Preferences> = RxPreferenceDataStoreBuilder(context, "mochi_preferences").build()
+    private val Context.dataStore by preferencesDataStore("mochi_preferences")
+    private val dataStore = context.dataStore
 
     // Keys
     private val KEY_THEME_MODE = stringPreferencesKey("theme_mode")
@@ -70,448 +66,395 @@ class PreferencesManager @Inject constructor(
 
     // Theme
     val themeMode: Flow<ThemeMode> = dataStore.data
-        .asFlow()
         .map { prefs ->
             val modeString = prefs[KEY_THEME_MODE] ?: ThemeMode.SYSTEM.name
             ThemeMode.valueOf(modeString)
         }
 
     suspend fun setThemeMode(mode: ThemeMode) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_THEME_MODE] = mode.name }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_THEME_MODE] = mode.name
+        }
     }
 
     // Accent color
     val accentColor: Flow<Int?> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_ACCENT_COLOR] }
 
     suspend fun setAccentColor(color: Int?) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit {
-                if (color != null) it[KEY_ACCENT_COLOR] = color
-                else it.remove(KEY_ACCENT_COLOR)
-            }
-        }.await()
+        dataStore.edit { prefs ->
+            if (color != null) prefs[KEY_ACCENT_COLOR] = color
+            else prefs.remove(KEY_ACCENT_COLOR)
+        }
     }
 
     // Language
     val language: Flow<String> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_LANGUAGE] ?: "system" }
 
     suspend fun setLanguage(lang: String) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_LANGUAGE] = lang }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_LANGUAGE] = lang
+        }
     }
 
     // Auto-save
     val autoSave: Flow<Boolean> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_AUTO_SAVE] ?: true }
 
     suspend fun setAutoSave(enabled: Boolean) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_AUTO_SAVE] = enabled }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_AUTO_SAVE] = enabled
+        }
     }
 
     val autoSaveInterval: Flow<Long> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_AUTO_SAVE_INTERVAL] ?: 300000L } // 5 minutes
 
     suspend fun setAutoSaveInterval(interval: Long) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_AUTO_SAVE_INTERVAL] = interval }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_AUTO_SAVE_INTERVAL] = interval
+        }
     }
 
     // Fast forward
     val fastForwardSpeed: Flow<Float> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_FAST_FORWARD_SPEED] ?: 2.0f }
 
     suspend fun setFastForwardSpeed(speed: Float) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_FAST_FORWARD_SPEED] = speed }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_FAST_FORWARD_SPEED] = speed
+        }
     }
 
     // Rewind
     val rewindEnabled: Flow<Boolean> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_REWIND_ENABLED] ?: false }
 
     suspend fun setRewindEnabled(enabled: Boolean) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_REWIND_ENABLED] = enabled }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_REWIND_ENABLED] = enabled
+        }
     }
 
     val rewindBufferSize: Flow<Int> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_REWIND_BUFFER_SIZE] ?: 60 } // 60 seconds
 
     suspend fun setRewindBufferSize(size: Int) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_REWIND_BUFFER_SIZE] = size }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_REWIND_BUFFER_SIZE] = size
+        }
     }
 
     // Haptic feedback
     val hapticFeedback: Flow<Boolean> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_HAPTIC_FEEDBACK] ?: true }
 
     suspend fun setHapticFeedback(enabled: Boolean) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_HAPTIC_FEEDBACK] = enabled }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_HAPTIC_FEEDBACK] = enabled
+        }
     }
 
     // Screen orientation
     val screenOrientation: Flow<String> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_SCREEN_ORIENTATION] ?: "sensor" }
 
     suspend fun setScreenOrientation(orientation: String) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_SCREEN_ORIENTATION] = orientation }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_SCREEN_ORIENTATION] = orientation
+        }
     }
 
     // Keep screen on
     val keepScreenOn: Flow<Boolean> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_KEEP_SCREEN_ON] ?: true }
 
     suspend fun setKeepScreenOn(enabled: Boolean) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_KEEP_SCREEN_ON] = enabled }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_KEEP_SCREEN_ON] = enabled
+        }
     }
 
     // Volume
     val volume: Flow<Float> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_VOLUME] ?: 1.0f }
 
     suspend fun setVolume(vol: Float) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_VOLUME] = vol.coerceIn(0.0f, 1.0f) }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_VOLUME] = vol.coerceIn(0.0f, 1.0f)
+        }
     }
 
     // Audio latency
     val audioLatency: Flow<Int> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_AUDIO_LATENCY] ?: 100 }
 
     suspend fun setAudioLatency(latency: Int) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_AUDIO_LATENCY] = latency.coerceIn(10, 500) }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_AUDIO_LATENCY] = latency.coerceIn(10, 500)
+        }
     }
 
     // Show FPS
     val showFps: Flow<Boolean> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_SHOW_FPS] ?: false }
 
     suspend fun setShowFps(show: Boolean) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_SHOW_FPS] = show }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_SHOW_FPS] = show
+        }
     }
 
     // Show battery
     val showBattery: Flow<Boolean> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_SHOW_BATTERY] ?: true }
 
     suspend fun setShowBattery(show: Boolean) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_SHOW_BATTERY] = show }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_SHOW_BATTERY] = show
+        }
     }
 
     // Confirm exit
     val confirmExit: Flow<Boolean> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_CONFIRM_EXIT] ?: true }
 
     suspend fun setConfirmExit(confirm: Boolean) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_CONFIRM_EXIT] = confirm }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_CONFIRM_EXIT] = confirm
+        }
     }
 
     // Auto-hide controls
     val autoHideControls: Flow<Boolean> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_AUTO_HIDE_CONTROLS] ?: true }
 
     suspend fun setAutoHideControls(enabled: Boolean) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_AUTO_HIDE_CONTROLS] = enabled }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_AUTO_HIDE_CONTROLS] = enabled
+        }
     }
 
     val controlsHideDelay: Flow<Int> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_CONTROLS_HIDE_DELAY] ?: 3000 }
 
     suspend fun setControlsHideDelay(delay: Int) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_CONTROLS_HIDE_DELAY] = delay.coerceIn(1000, 30000) }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_CONTROLS_HIDE_DELAY] = delay.coerceIn(1000, 30000)
+        }
     }
 
     // Filters
     val gameBoyFilter: Flow<String> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_GAME_BOY_FILTER] ?: "LCD_GRID" }
 
     suspend fun setGameBoyFilter(filter: String) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_GAME_BOY_FILTER] = filter }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_GAME_BOY_FILTER] = filter
+        }
     }
 
     val gbaFilter: Flow<String> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_GBA_FILTER] ?: "BILINEAR" }
 
     suspend fun setGbaFilter(filter: String) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_GBA_FILTER] = filter }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_GBA_FILTER] = filter
+        }
     }
 
     val dsFilter: Flow<String> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_DS_FILTER] ?: "BILINEAR" }
 
     suspend fun setDsFilter(filter: String) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_DS_FILTER] = filter }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_DS_FILTER] = filter
+        }
     }
 
     // DS Screen layout
     val dsScreenLayout: Flow<String> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_DS_SCREEN_LAYOUT] ?: "AUTO" }
 
     suspend fun setDsScreenLayout(layout: String) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_DS_SCREEN_LAYOUT] = layout }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_DS_SCREEN_LAYOUT] = layout
+        }
     }
 
     val dsSwapScreens: Flow<Boolean> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_DS_SWAP_SCREENS] ?: false }
 
     suspend fun setDsSwapScreens(swap: Boolean) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_DS_SWAP_SCREENS] = swap }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_DS_SWAP_SCREENS] = swap
+        }
     }
 
     val dsGapSize: Flow<Int> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_DS_GAP_SIZE] ?: 0 }
 
     suspend fun setDsGapSize(gap: Int) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_DS_GAP_SIZE] = gap.coerceIn(0, 100) }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_DS_GAP_SIZE] = gap.coerceIn(0, 100)
+        }
     }
 
     // Controller profiles
     val controllerProfileGb: Flow<String?> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_CONTROLLER_PROFILE_GB] }
 
     suspend fun setControllerProfileGb(profile: String?) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit {
-                if (profile != null) it[KEY_CONTROLLER_PROFILE_GB] = profile
-                else it.remove(KEY_CONTROLLER_PROFILE_GB)
-            }
-        }.await()
+        dataStore.edit { prefs ->
+            if (profile != null) prefs[KEY_CONTROLLER_PROFILE_GB] = profile
+            else prefs.remove(KEY_CONTROLLER_PROFILE_GB)
+        }
     }
 
     val controllerProfileGbc: Flow<String?> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_CONTROLLER_PROFILE_GBC] }
 
     suspend fun setControllerProfileGbc(profile: String?) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit {
-                if (profile != null) it[KEY_CONTROLLER_PROFILE_GBC] = profile
-                else it.remove(KEY_CONTROLLER_PROFILE_GBC)
-            }
-        }.await()
+        dataStore.edit { prefs ->
+            if (profile != null) prefs[KEY_CONTROLLER_PROFILE_GBC] = profile
+            else prefs.remove(KEY_CONTROLLER_PROFILE_GBC)
+        }
     }
 
     val controllerProfileGba: Flow<String?> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_CONTROLLER_PROFILE_GBA] }
 
     suspend fun setControllerProfileGba(profile: String?) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit {
-                if (profile != null) it[KEY_CONTROLLER_PROFILE_GBA] = profile
-                else it.remove(KEY_CONTROLLER_PROFILE_GBA)
-            }
-        }.await()
+        dataStore.edit { prefs ->
+            if (profile != null) prefs[KEY_CONTROLLER_PROFILE_GBA] = profile
+            else prefs.remove(KEY_CONTROLLER_PROFILE_GBA)
+        }
     }
 
     val controllerProfileNds: Flow<String?> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_CONTROLLER_PROFILE_NDS] }
 
     suspend fun setControllerProfileNds(profile: String?) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit {
-                if (profile != null) it[KEY_CONTROLLER_PROFILE_NDS] = profile
-                else it.remove(KEY_CONTROLLER_PROFILE_NDS)
-            }
-        }.await()
+        dataStore.edit { prefs ->
+            if (profile != null) prefs[KEY_CONTROLLER_PROFILE_NDS] = profile
+            else prefs.remove(KEY_CONTROLLER_PROFILE_NDS)
+        }
     }
 
     // Last opened folder
     val lastOpenedFolder: Flow<String?> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_LAST_OPENED_FOLDER] }
 
     suspend fun setLastOpenedFolder(folder: String?) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit {
-                if (folder != null) it[KEY_LAST_OPENED_FOLDER] = folder
-                else it.remove(KEY_LAST_OPENED_FOLDER)
-            }
-        }.await()
+        dataStore.edit { prefs ->
+            if (folder != null) prefs[KEY_LAST_OPENED_FOLDER] = folder
+            else prefs.remove(KEY_LAST_OPENED_FOLDER)
+        }
     }
 
     // Grid view
     val gridView: Flow<Boolean> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_GRID_VIEW] ?: true }
 
     suspend fun setGridView(grid: Boolean) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_GRID_VIEW] = grid }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_GRID_VIEW] = grid
+        }
     }
 
     // Sort order
     val sortOrder: Flow<String> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_SORT_ORDER] ?: "alpha" }
 
     suspend fun setSortOrder(order: String) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_SORT_ORDER] = order }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_SORT_ORDER] = order
+        }
     }
 
     // Show clock
     val showClock: Flow<Boolean> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_SHOW_CLOCK] ?: true }
 
     suspend fun setShowClock(show: Boolean) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_SHOW_CLOCK] = show }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_SHOW_CLOCK] = show
+        }
     }
 
     // Animations
     val animationsEnabled: Flow<Boolean> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_ANIMATIONS_ENABLED] ?: true }
 
     suspend fun setAnimationsEnabled(enabled: Boolean) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_ANIMATIONS_ENABLED] = enabled }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_ANIMATIONS_ENABLED] = enabled
+        }
     }
 
     val reduceMotion: Flow<Boolean> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_REDUCE_MOTION] ?: false }
 
     suspend fun setReduceMotion(reduce: Boolean) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_REDUCE_MOTION] = reduce }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_REDUCE_MOTION] = reduce
+        }
     }
 
     // Biometric lock
     val biometricLock: Flow<Boolean> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_BIOMETRIC_LOCK] ?: false }
 
     suspend fun setBiometricLock(enabled: Boolean) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_BIOMETRIC_LOCK] = enabled }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_BIOMETRIC_LOCK] = enabled
+        }
     }
 
     // Cloud sync
     val cloudSyncEnabled: Flow<Boolean> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_CLOUD_SYNC_ENABLED] ?: false }
 
     suspend fun setCloudSyncEnabled(enabled: Boolean) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_CLOUD_SYNC_ENABLED] = enabled }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_CLOUD_SYNC_ENABLED] = enabled
+        }
     }
 
     val cloudProvider: Flow<String?> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_CLOUD_PROVIDER] }
 
     suspend fun setCloudProvider(provider: String?) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit {
-                if (provider != null) it[KEY_CLOUD_PROVIDER] = provider
-                else it.remove(KEY_CLOUD_PROVIDER)
-            }
-        }.await()
+        dataStore.edit { prefs ->
+            if (provider != null) prefs[KEY_CLOUD_PROVIDER] = provider
+            else prefs.remove(KEY_CLOUD_PROVIDER)
+        }
     }
 
     // Multiplayer
     val multiplayerPort: Flow<Int> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_MULTIPLAYER_PORT] ?: 6502 }
 
     suspend fun setMultiplayerPort(port: Int) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_MULTIPLAYER_PORT] = port.coerceIn(1024, 65535) }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_MULTIPLAYER_PORT] = port.coerceIn(1024, 65535)
+        }
     }
 
     val multiplayerDiscovery: Flow<Boolean> = dataStore.data
-        .asFlow()
         .map { prefs -> prefs[KEY_MULTIPLAYER_DISCOVERY] ?: true }
 
     suspend fun setMultiplayerDiscovery(enabled: Boolean) {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it[KEY_MULTIPLAYER_DISCOVERY] = enabled }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs[KEY_MULTIPLAYER_DISCOVERY] = enabled
+        }
     }
 
     // Reset all preferences
     suspend fun resetAll() {
-        dataStore.updateDataAsync { prefs ->
-            prefs.edit { it.clear() }
-        }.await()
+        dataStore.edit { prefs ->
+            prefs.clear()
+        }
     }
 }
