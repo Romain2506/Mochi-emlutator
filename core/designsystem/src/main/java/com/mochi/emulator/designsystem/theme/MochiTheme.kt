@@ -113,8 +113,6 @@ private val AmoledColorPalette = darkColorScheme(
     inverseOnSurface = Color(0xFF000000),
     inversePrimary = Color(0xFF4A6FA5),
 )
-    onTertiaryFixedVariant = Color(0xFF2A3A5A),
-)
 
 enum class ThemeMode {
     SYSTEM,

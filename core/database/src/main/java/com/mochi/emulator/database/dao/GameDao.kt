@@ -7,8 +7,8 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Update
-import com.mochi.emulator.database.entity.Game
 import com.mochi.emulator.database.entity.Folder
+import com.mochi.emulator.database.entity.Game
 import com.mochi.emulator.database.entity.PlaySession
 import kotlinx.coroutines.flow.Flow
 

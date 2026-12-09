@@ -7,9 +7,9 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Update
-import com.mochi.emulator.database.entity.SaveState
-import com.mochi.emulator.database.entity.SaveRam
 import com.mochi.emulator.database.entity.ControllerProfile
+import com.mochi.emulator.database.entity.SaveRam
+import com.mochi.emulator.database.entity.SaveState
 import com.mochi.emulator.database.entity.ThemeEntity
 import kotlinx.coroutines.flow.Flow
 

@@ -10,6 +10,7 @@ import com.mochi.emulator.database.dao.GameDao
 import com.mochi.emulator.database.dao.SaveRamDao
 import com.mochi.emulator.database.dao.SaveStateDao
 import com.mochi.emulator.database.dao.ThemeDao
+import com.mochi.emulator.database.entity.ConsoleEntity
 import com.mochi.emulator.database.entity.ControllerProfile
 import com.mochi.emulator.database.entity.Folder
 import com.mochi.emulator.database.entity.Game
@@ -18,20 +19,21 @@ import com.mochi.emulator.database.entity.SaveRam
 import com.mochi.emulator.database.entity.SaveState
 import com.mochi.emulator.database.entity.ThemeEntity
 import com.mochi.emulator.database.converter.Converters
+import kotlinx.coroutines.flow.Flow
 
 @Database(
     entities = [
         Game::class,
-        Folder::class,
-        PlaySession::class,
+        ConsoleEntity::class,
         SaveState::class,
         SaveRam::class,
         ControllerProfile::class,
         ThemeEntity::class,
-        ConsoleEntity::class,
+        Folder::class,
+        PlaySession::class,
     ],
     version = 1,
-    exportSchema = true
+    exportSchema = false
 )
 @TypeConverters(Converters::class)
 abstract class AppDatabase : RoomDatabase() {
