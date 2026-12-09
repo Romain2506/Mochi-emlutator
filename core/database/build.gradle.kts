@@ -49,11 +49,11 @@ dependencies {
     implementation(composeBom)
     implementation(project(":core:common"))
 
-    // Room (2.6.2+ required for Kotlin 2.0 compatibility)
-    implementation("androidx.room:room-runtime:2.6.2")
-    implementation("androidx.room:room-ktx:2.6.2")
-    implementation("androidx.room:room-paging:2.6.2")
-    ksp("androidx.room:room-compiler:2.6.2")
+    // Room (2.7.0+ required for Kotlin 2.0 compatibility)
+    implementation("androidx.room:room-runtime:2.7.0")
+    implementation("androidx.room:room-ktx:2.7.0")
+    implementation("androidx.room:room-paging:2.7.0")
+    ksp("androidx.room:room-compiler:2.7.0")
 
     // Coroutines & Flow
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
@@ -65,5 +65,5 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.1")
     testImplementation("androidx.arch.core:core-testing:2.2.0")
-    testImplementation("androidx.room:room-testing:2.6.2")
+    testImplementation("androidx.room:room-testing:2.7.0")
 }

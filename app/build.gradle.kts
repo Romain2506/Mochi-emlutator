@@ -176,11 +176,11 @@ dependencies {
     implementation("com.google.accompanist:accompanist-systemuicontroller:0.32.0")
     implementation("com.google.accompanist:accompanist-permissions:0.32.0")
 
-    // Room (2.6.2+ required for Kotlin 2.0 compatibility)
-    implementation("androidx.room:room-runtime:2.6.2")
-    implementation("androidx.room:room-ktx:2.6.2")
-    implementation("androidx.room:room-paging:2.6.2")
-    ksp("androidx.room:room-compiler:2.6.2")
+    // Room (2.7.0+ required for Kotlin 2.0 compatibility)
+    implementation("androidx.room:room-runtime:2.7.0")
+    implementation("androidx.room:room-ktx:2.7.0")
+    implementation("androidx.room:room-paging:2.7.0")
+    ksp("androidx.room:room-compiler:2.7.0")
 
     // DataStore
     implementation("androidx.datastore:datastore-preferences:1.1.1")
