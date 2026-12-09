@@ -90,9 +90,11 @@ file(GLOB GAMBATTE_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/src/video/*.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/src/video/*.c
     # libretro directory (sibling of src/, not under it) - needed when __LIBRETRO__ is defined
-    # Only include files that provide core symbols, exclude platform-specific frontend files
+    # Include files that provide core symbols used by libretro.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro/libretro.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro/gambatte_log.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro/blipper.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro/cc_resampler.c
 )
 
 list(LENGTH GAMBATTE_SOURCES explicit_count)
@@ -105,6 +107,8 @@ file(GLOB GAMBATTE_SOURCES_RECURSIVE
     # Explicitly include only needed libretro files
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro/libretro.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro/gambatte_log.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro/blipper.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro/cc_resampler.c
 )
 list(LENGTH GAMBATTE_SOURCES_RECURSIVE recursive_count)
 message(STATUS "Recursive GLOB found ${recursive_count} files: ${GAMBATTE_SOURCES_RECURSIVE}")
