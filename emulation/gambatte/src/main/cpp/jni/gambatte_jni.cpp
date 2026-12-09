@@ -220,24 +220,24 @@ public:
     void getFrame(uint8_t* buffer, int width, int height) {
         if (!gb_ || !gb_->isLoaded() || !buffer) return;
 
-        // Gambatte uses RGB32 (32-bit) or RGB565 (16-bit) format
+        // Gambatte uses RGB565 (16-bit) format when VIDEO_RGB565 is defined
         // Convert to RGBA8888 for Android
         const int pitch = width;
-        std::vector<uint32_t> videoBuffer(width * height);
+        std::vector<uint16_t> videoBuffer(width * height);
         unsigned samples = 0;
         std::vector<uint32_t> soundBuffer(4096);
 
         gb_->runFor(videoBuffer.data(), pitch, soundBuffer.data(), soundBuffer.size(), samples);
 
-        // Convert to RGBA8888
+        // Convert RGB565 to RGBA8888
         for (int y = 0; y < height && y < 144; ++y) {
             for (int x = 0; x < width && x < 160; ++x) {
-                uint32_t pixel = videoBuffer[y * pitch + x];
+                uint16_t pixel = videoBuffer[y * pitch + x];
                 int idx = (y * width + x) * 4;
-                buffer[idx] = (pixel >> 16) & 0xFF;     // R
-                buffer[idx + 1] = (pixel >> 8) & 0xFF;  // G
-                buffer[idx + 2] = pixel & 0xFF;         // B
-                buffer[idx + 3] = 0xFF;                 // A
+                buffer[idx] = ((pixel >> 11) & 0x1F) << 3;        // R (5 bits -> 8 bits)
+                buffer[idx + 1] = ((pixel >> 5) & 0x3F) << 2;     // G (6 bits -> 8 bits)
+                buffer[idx + 2] = (pixel & 0x1F) << 3;            // B (5 bits -> 8 bits)
+                buffer[idx + 3] = 0xFF;                           // A
             }
         }
     }
