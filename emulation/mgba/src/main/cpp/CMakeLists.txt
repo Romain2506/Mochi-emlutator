@@ -60,7 +60,13 @@ endif()
 
 # mGBA requires these libraries
 find_library(zlib-lib z)
+# libpng is not available in Android NDK by default, make it optional
 find_library(png-lib png)
+if(NOT png-lib)
+    message(WARNING "libpng not found, disabling PNG support in mGBA")
+    set(MGBA_NO_PNG 1)
+    add_compile_definitions(MGBA_NO_PNG)
+endif()
 
 # Include directories
 include_directories(
@@ -193,8 +199,10 @@ target_include_directories(mgba_static PUBLIC
 # Link libraries
 target_link_libraries(mgba_static
     ${zlib-lib}
-    ${png-lib}
 )
+if(png-lib)
+    target_link_libraries(mgba_static ${png-lib})
+endif()
 
 # JNI wrapper library
 add_library(mgba_jni SHARED
