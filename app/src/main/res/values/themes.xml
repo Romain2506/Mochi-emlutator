@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Base theme -->
-    <style name="Theme.Mochi" parent="Theme.Material3.DayNight.NoActionBar">
+    <!-- Base theme - inherit from MaterialComponents (not Material3) for View-based styles -->
+    <style name="Theme.Mochi" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="colorPrimary">@color/mochi_primary</item>
         <item name="colorPrimaryContainer">@color/mochi_primary_container</item>
         <item name="colorOnPrimary">@color/mochi_on_primary</item>
@@ -35,6 +35,10 @@
         <item name="colorInversePrimary">@color/mochi_inverse_primary</item>
         <item name="colorScrim">@color/mochi_scrim</item>
         <item name="colorShadow">@color/mochi_shadow</item>
+
+        <!-- Material3 color aliases for compatibility -->
+        <item name="colorSurfaceContainerLow">@color/mochi_surface_container_low</item>
+        <item name="colorSurfaceContainerLowest">@color/mochi_surface_container_lowest</item>
 
         <!-- Shape appearance -->
         <item name="shapeAppearanceCornerSmall">@style/ShapeAppearance.Mochi.Small</item>
@@ -84,48 +88,48 @@
         <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
     </style>
 
-    <!-- Shape appearances -->
-    <style name="ShapeAppearance.Mochi.Small" parent="ShapeAppearance.Material3.SmallComponent">
+    <!-- Shape appearances - inherit from MaterialComponents -->
+    <style name="ShapeAppearance.Mochi.Small" parent="ShapeAppearance.MaterialComponents.SmallComponent">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">4dp</item>
     </style>
 
-    <style name="ShapeAppearance.Mochi.Medium" parent="ShapeAppearance.Material3.MediumComponent">
+    <style name="ShapeAppearance.Mochi.Medium" parent="ShapeAppearance.MaterialComponents.MediumComponent">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">12dp</item>
     </style>
 
-    <style name="ShapeAppearance.Mochi.Large" parent="ShapeAppearance.Material3.LargeComponent">
+    <style name="ShapeAppearance.Mochi.Large" parent="ShapeAppearance.MaterialComponents.LargeComponent">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">16dp</item>
     </style>
 
-    <style name="ShapeAppearance.Mochi.ExtraLarge" parent="ShapeAppearance.Material3.LargeComponent">
+    <style name="ShapeAppearance.Mochi.ExtraLarge" parent="ShapeAppearance.MaterialComponents.LargeComponent">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">24dp</item>
     </style>
 
-    <style name="ShapeAppearance.Mochi.Card" parent="ShapeAppearance.Material3.MediumComponent">
+    <style name="ShapeAppearance.Mochi.Card" parent="ShapeAppearance.MaterialComponents.MediumComponent">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">12dp</item>
     </style>
 
-    <style name="ShapeAppearance.Mochi.Button" parent="ShapeAppearance.Material3.SmallComponent">
+    <style name="ShapeAppearance.Mochi.Button" parent="ShapeAppearance.MaterialComponents.SmallComponent">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">8dp</item>
     </style>
 
-    <style name="ShapeAppearance.Mochi.Chip" parent="ShapeAppearance.Material3.SmallComponent">
+    <style name="ShapeAppearance.Mochi.Chip" parent="ShapeAppearance.MaterialComponents.SmallComponent">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">16dp</item>
     </style>
 
-    <style name="ShapeAppearance.Mochi.Dialog" parent="ShapeAppearance.Material3.LargeComponent">
+    <style name="ShapeAppearance.Mochi.Dialog" parent="ShapeAppearance.MaterialComponents.LargeComponent">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">16dp</item>
     </style>
 
-    <style name="ShapeAppearance.Mochi.BottomSheet" parent="ShapeAppearance.Material3.LargeComponent">
+    <style name="ShapeAppearance.Mochi.BottomSheet" parent="ShapeAppearance.MaterialComponents.LargeComponent">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">24dp</item>
         <item name="cornerFamilyTopLeft">rounded</item>
@@ -134,93 +138,93 @@
         <item name="cornerSizeTopRight">24dp</item>
     </style>
 
-    <!-- Text appearances -->
-    <style name="TextAppearance.Mochi.HeadlineLarge" parent="TextAppearance.Material3.HeadlineLarge">
+    <!-- Text appearances - inherit from MaterialComponents -->
+    <style name="TextAppearance.Mochi.HeadlineLarge" parent="TextAppearance.MaterialComponents.HeadlineLarge">
         <item name="android:textSize">57sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:letterSpacing">-0.025</item>
         <item name="android:lineHeight">64sp</item>
     </style>
 
-    <style name="TextAppearance.Mochi.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
+    <style name="TextAppearance.Mochi.HeadlineMedium" parent="TextAppearance.MaterialComponents.HeadlineMedium">
         <item name="android:textSize">45sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:letterSpacing">0</item>
         <item name="android:lineHeight">52sp</item>
     </style>
 
-    <style name="TextAppearance.Mochi.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+    <style name="TextAppearance.Mochi.HeadlineSmall" parent="TextAppearance.MaterialComponents.HeadlineSmall">
         <item name="android:textSize">36sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:letterSpacing">0</item>
         <item name="android:lineHeight">44sp</item>
     </style>
 
-    <style name="TextAppearance.Mochi.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+    <style name="TextAppearance.Mochi.TitleLarge" parent="TextAppearance.MaterialComponents.TitleLarge">
         <item name="android:textSize">22sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:letterSpacing">0</item>
         <item name="android:lineHeight">28sp</item>
     </style>
 
-    <style name="TextAppearance.Mochi.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+    <style name="TextAppearance.Mochi.TitleMedium" parent="TextAppearance.MaterialComponents.TitleMedium">
         <item name="android:textSize">16sp</item>
         <item name="android:textStyle">normal</item>
         <item name="android:letterSpacing">0.015</item>
         <item name="android:lineHeight">24sp</item>
     </style>
 
-    <style name="TextAppearance.Mochi.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+    <style name="TextAppearance.Mochi.TitleSmall" parent="TextAppearance.MaterialComponents.TitleSmall">
         <item name="android:textSize">14sp</item>
-        <item name="android:textStyle">medium</item>
+        <item name="android:textStyle">normal</item>
         <item name="android:letterSpacing">0.01</item>
         <item name="android:lineHeight">20sp</item>
     </style>
 
-    <style name="TextAppearance.Mochi.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+    <style name="TextAppearance.Mochi.BodyLarge" parent="TextAppearance.MaterialComponents.BodyLarge">
         <item name="android:textSize">16sp</item>
         <item name="android:textStyle">normal</item>
         <item name="android:letterSpacing">0.005</item>
         <item name="android:lineHeight">24sp</item>
     </style>
 
-    <style name="TextAppearance.Mochi.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+    <style name="TextAppearance.Mochi.BodyMedium" parent="TextAppearance.MaterialComponents.BodyMedium">
         <item name="android:textSize">14sp</item>
         <item name="android:textStyle">normal</item>
         <item name="android:letterSpacing">0.0025</item>
         <item name="android:lineHeight">20sp</item>
     </style>
 
-    <style name="TextAppearance.Mochi.BodySmall" parent="TextAppearance.Material3.BodySmall">
+    <style name="TextAppearance.Mochi.BodySmall" parent="TextAppearance.MaterialComponents.BodySmall">
         <item name="android:textSize">12sp</item>
         <item name="android:textStyle">normal</item>
         <item name="android:letterSpacing">0.004</item>
         <item name="android:lineHeight">16sp</item>
     </style>
 
-    <style name="TextAppearance.Mochi.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+    <style name="TextAppearance.Mochi.LabelLarge" parent="TextAppearance.MaterialComponents.LabelLarge">
         <item name="android:textSize">14sp</item>
         <item name="android:textStyle">medium</item>
         <item name="android:letterSpacing">0.001</item>
         <item name="android:lineHeight">20sp</item>
     </style>
 
-    <style name="TextAppearance.Mochi.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+    <style name="TextAppearance.Mochi.LabelMedium" parent="TextAppearance.MaterialComponents.LabelMedium">
         <item name="android:textSize">12sp</item>
         <item name="android:textStyle">medium</item>
         <item name="android:letterSpacing">0.005</item>
         <item name="android:lineHeight">16sp</item>
     </style>
 
-    <style name="TextAppearance.Mochi.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+    <style name="TextAppearance.Mochi.LabelSmall" parent="TextAppearance.MaterialComponents.LabelSmall">
         <item name="android:textSize">11sp</item>
         <item name="android:textStyle">medium</item>
         <item name="android:letterSpacing">0.005</item>
         <item name="android:lineHeight">16sp</item>
     </style>
 
-    <!-- Custom component styles -->
-    <style name="Widget.Mochi.Card" parent="Widget.Material3.CardView.Elevated">
+    <!-- Custom component styles - inherit from MaterialComponents -->
+    <style name="Widget.Mochi.Card" parent="Widget.MaterialComponents.CardView.Elevated">
         <item name="shapeAppearance">@style/ShapeAppearance.Mochi.Card</item>
         <item name="cardElevation">2dp</item>
         <item name="cardMaxElevation">8dp</item>
@@ -241,45 +245,45 @@
         <item name="cardBackgroundColor">@color/mochi_surface_container_high</item>
     </style>
 
-    <style name="Widget.Mochi.Button" parent="Widget.Material3.Button.ElevatedButton">
+    <style name="Widget.Mochi.Button" parent="Widget.MaterialComponents.Button.ElevatedButton">
         <item name="shapeAppearance">@style/ShapeAppearance.Mochi.Button</item>
         <item name="android:minHeight">48dp</item>
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
     </style>
 
-    <style name="Widget.Mochi.Button.Filled" parent="Widget.Material3.Button.FilledButton">
+    <style name="Widget.Mochi.Button.Filled" parent="Widget.MaterialComponents.Button.FilledButton">
         <item name="shapeAppearance">@style/ShapeAppearance.Mochi.Button</item>
         <item name="android:minHeight">48dp</item>
     </style>
 
-    <style name="Widget.Mochi.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+    <style name="Widget.Mochi.Button.Outlined" parent="Widget.MaterialComponents.Button.OutlinedButton">
         <item name="shapeAppearance">@style/ShapeAppearance.Mochi.Button</item>
         <item name="android:minHeight">48dp</item>
         <item name="strokeWidth">1.5dp</item>
         <item name="strokeColor">@color/mochi_outline</item>
     </style>
 
-    <style name="Widget.Mochi.Button.Text" parent="Widget.Material3.Button.TextButton">
+    <style name="Widget.Mochi.Button.Text" parent="Widget.MaterialComponents.Button.TextButton">
         <item name="shapeAppearance">@style/ShapeAppearance.Mochi.Button</item>
         <item name="android:minHeight">48dp</item>
     </style>
 
-    <style name="Widget.Mochi.Button.Icon" parent="Widget.Material3.Button.IconButton">
+    <style name="Widget.Mochi.Button.Icon" parent="Widget.MaterialComponents.Button.IconButton">
         <item name="shapeAppearance">@style/ShapeAppearance.Mochi.Button</item>
     </style>
 
-    <style name="Widget.Mochi.Chip" parent="Widget.Material3.Chip.Filter">
+    <style name="Widget.Mochi.Chip" parent="Widget.MaterialComponents.Chip.Filter">
         <item name="shapeAppearance">@style/ShapeAppearance.Mochi.Chip</item>
         <item name="chipBackgroundColor">@color/mochi_surface_container_high</item>
         <item name="android:textAppearance">@style/TextAppearance.Mochi.LabelMedium</item>
     </style>
 
-    <style name="Widget.Mochi.Chip.Entry" parent="Widget.Material3.Chip.Entry">
+    <style name="Widget.Mochi.Chip.Entry" parent="Widget.MaterialComponents.Chip.Entry">
         <item name="shapeAppearance">@style/ShapeAppearance.Mochi.Chip</item>
     </style>
 
-    <style name="Widget.Mochi.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+    <style name="Widget.Mochi.TextInputLayout" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
         <item name="shapeAppearance">@style/ShapeAppearance.Mochi.Small</item>
         <item name="boxStrokeWidth">1dp</item>
         <item name="boxStrokeWidthFocused">2dp</item>
@@ -288,41 +292,41 @@
         <item name="boxBackgroundColor">@color/mochi_surface_container</item>
     </style>
 
-    <style name="Widget.Mochi.Switch" parent="Widget.Material3.CompoundButton.Switch">
+    <style name="Widget.Mochi.Switch" parent="Widget.MaterialComponents.CompoundButton.Switch">
         <item name="trackWidth">44dp</item>
         <item name="thumbSize">20dp</item>
         <item name="trackColor">@color/mochi_outline</item>
         <item name="thumbColor">@color/mochi_on_surface</item>
     </style>
 
-    <style name="Widget.Mochi.CheckBox" parent="Widget.Material3.CompoundButton.CheckBox">
+    <style name="Widget.Mochi.CheckBox" parent="Widget.MaterialComponents.CompoundButton.CheckBox">
         <item name="buttonTint">@color/mochi_primary</item>
     </style>
 
-    <style name="Widget.Mochi.RadioButton" parent="Widget.Material3.CompoundButton.RadioButton">
+    <style name="Widget.Mochi.RadioButton" parent="Widget.MaterialComponents.CompoundButton.RadioButton">
         <item name="buttonTint">@color/mochi_primary</item>
     </style>
 
-    <style name="Widget.Mochi.Slider" parent="Widget.Material3.Slider">
+    <style name="Widget.Mochi.Slider" parent="Widget.MaterialComponents.Slider">
         <item name="trackColor">@color/mochi_outline</item>
         <item name="trackColorActive">@color/mochi_primary</item>
         <item name="thumbColor">@color/mochi_primary</item>
         <item name="haloColor">@color/mochi_primary_container</item>
     </style>
 
-    <style name="Widget.Mochi.ProgressIndicator" parent="Widget.Material3.CircularProgressIndicator">
+    <style name="Widget.Mochi.ProgressIndicator" parent="Widget.MaterialComponents.CircularProgressIndicator">
         <item name="indicatorColor">@color/mochi_primary</item>
         <item name="trackColor">@color/mochi_surface_container_high</item>
     </style>
 
-    <style name="Widget.Mochi.NavigationBar" parent="Widget.Material3.BottomNavigationView">
+    <style name="Widget.Mochi.NavigationBar" parent="Widget.MaterialComponents.BottomNavigationView">
         <item name="itemIconSize">24dp</item>
         <item name="itemTextAppearanceActive">@style/TextAppearance.Mochi.LabelSmall</item>
         <item name="itemTextAppearanceInactive">@style/TextAppearance.Mochi.LabelSmall</item>
         <item name="labelVisibilityMode">labeled</item>
     </style>
 
-    <style name="Widget.Mochi.TabLayout" parent="Widget.Material3.TabLayout.Primary">
+    <style name="Widget.Mochi.TabLayout" parent="Widget.MaterialComponents.TabLayout.Primary">
         <item name="tabTextAppearance">@style/TextAppearance.Mochi.LabelMedium</item>
         <item name="tabIndicatorColor">@color/mochi_primary</item>
         <item name="tabSelectedTextColor">@color/mochi_primary</item>
@@ -330,30 +334,30 @@
     </style>
 
     <!-- Dialog theme -->
-    <style name="Theme.Mochi.Dialog" parent="Theme.Material3.DayNight.Dialog">
+    <style name="Theme.Mochi.Dialog" parent="Theme.MaterialComponents.DayNight.Dialog">
         <item name="shapeAppearanceMedium">@style/ShapeAppearance.Mochi.Dialog</item>
         <item name="colorSurface">@color/mochi_surface_container</item>
     </style>
 
-    <style name="Theme.Mochi.BottomSheetDialog" parent="Theme.Material3.DayNight.BottomSheetDialog">
+    <style name="Theme.Mochi.BottomSheetDialog" parent="Theme.MaterialComponents.DayNight.BottomSheetDialog">
         <item name="shapeAppearanceMedium">@style/ShapeAppearance.Mochi.BottomSheet</item>
         <item name="colorSurface">@color/mochi_surface_container</item>
     </style>
 
     <!-- Toolbar theme -->
-    <style name="Widget.Mochi.Toolbar" parent="Widget.Material3.Toolbar.Primary">
+    <style name="Widget.Mochi.Toolbar" parent="Widget.MaterialComponents.Toolbar.Primary">
         <item name="titleTextAppearance">@style/TextAppearance.Mochi.TitleLarge</item>
         <item name="subtitleTextAppearance">@style/TextAppearance.Mochi.BodyMedium</item>
         <item name="navigationIconTint">@color/mochi_on_surface</item>
     </style>
 
     <!-- Menu theme -->
-    <style name="Widget.Mochi.PopupMenu" parent="Widget.Material3.PopupMenu">
+    <style name="Widget.Mochi.PopupMenu" parent="Widget.MaterialComponents.PopupMenu">
         <item name="android:popupBackground">@color/mochi_surface_container</item>
         <item name="android:dropDownListViewStyle">@style/Widget.Mochi.ListView.DropDown</item>
     </style>
 
-    <style name="Widget.Mochi.ListView.DropDown" parent="Widget.Material3.ListView.DropDown">
+    <style name="Widget.Mochi.ListView.DropDown" parent="Widget.MaterialComponents.ListView.DropDown">
         <item name="android:background">@color/mochi_surface_container</item>
         <item name="android:divider">@color/mochi_divider</item>
         <item name="android:dividerHeight">1dp</item>

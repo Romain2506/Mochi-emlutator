@@ -25,6 +25,8 @@
     <color name="mochi_surface">#121212</color>
     <color name="mochi_surface_dim">#0A0A0A</color>
     <color name="mochi_surface_bright">#1E1E1E</color>
+    <color name="mochi_surface_container_low">#161616</color>
+    <color name="mochi_surface_container_lowest">#111111</color>
     <color name="mochi_surface_container">#1A1A1A</color>
     <color name="mochi_surface_container_high">#222222</color>
     <color name="mochi_surface_container_highest">#2A2A2A</color>

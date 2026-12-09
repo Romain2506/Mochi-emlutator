@@ -40,8 +40,10 @@ if(CMAKE_ANDROID_ARCH_ABI STREQUAL "arm64-v8a")
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -march=armv8-a+crc+crypto -mtune=cortex-a53")
     add_compile_definitions(ARM64=1)
 elseif(CMAKE_ANDROID_ARCH_ABI STREQUAL "armeabi-v7a")
-    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -march=armv7-a -mfloat-abi=hard -mfpu=neon -mtune=cortex-a9")
-    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -march=armv7-a -mfloat-abi=hard -mfpu=neon -mtune=cortex-a9")
+    # For Android NDK r21+ with clang, -mfloat-abi=hard and -mfpu=neon are not supported
+    # The target thumbv7-none-linux-android* uses hard-float ABI by default with NEON
+    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -march=armv7-a -mtune=cortex-a9")
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -march=armv7-a -mtune=cortex-a9")
     add_compile_definitions(ARM32=1)
 endif()
 
