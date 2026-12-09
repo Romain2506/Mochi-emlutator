@@ -170,6 +170,9 @@
         <item name="android:textStyle">normal</item>
     </style>
 
+    <!-- Alias for framework TextAppearance reference -->
+    <style name="TextAppearance" parent="TextAppearance.Mochi" />
+
     <style name="TextAppearance.Mochi.HeadlineLarge">
         <item name="android:textSize">57sp</item>
         <item name="android:textStyle">bold</item>

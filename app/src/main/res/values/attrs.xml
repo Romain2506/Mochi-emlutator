@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material3 theme attributes that don't exist in MaterialComponents -->
+    <!-- These are used by our custom text appearances and component styles -->
+    <attr name="colorBackground" format="color|reference" />
+    <attr name="colorOnBackground" format="color|reference" />
+    <attr name="colorSurfaceContainer" format="color|reference" />
+    <attr name="colorSurfaceContainerLow" format="color|reference" />
+    <attr name="colorSurfaceContainerLowest" format="color|reference" />
+    <attr name="colorSurfaceContainerHigh" format="color|reference" />
+    <attr name="colorSurfaceContainerHighest" format="color|reference" />
+    <attr name="colorSurfaceDim" format="color|reference" />
+    <attr name="colorSurfaceBright" format="color|reference" />
+    <attr name="colorOnSurface" format="color|reference" />
+    <attr name="colorOnSurfaceVariant" format="color|reference" />
+    <attr name="colorOutline" format="color|reference" />
+    <attr name="colorOutlineVariant" format="color|reference" />
+    <attr name="colorInverseSurface" format="color|reference" />
+    <attr name="colorOnInverseSurface" format="color|reference" />
+    <attr name="colorInversePrimary" format="color|reference" />
+    <attr name="colorScrim" format="color|reference" />
+    <attr name="colorShadow" format="color|reference" />
+    <attr name="colorSurfaceTint" format="color|reference" />
+    <attr name="colorPrimaryContainer" format="color|reference" />
+    <attr name="colorOnPrimaryContainer" format="color|reference" />
+    <attr name="colorSecondaryContainer" format="color|reference" />
+    <attr name="colorOnSecondaryContainer" format="color|reference" />
+    <attr name="colorTertiaryContainer" format="color|reference" />
+    <attr name="colorOnTertiaryContainer" format="color|reference" />
+    <attr name="colorErrorContainer" format="color|reference" />
+    <attr name="colorOnErrorContainer" format="color|reference" />
+
+    <!-- Shape appearance attributes -->
+    <attr name="shapeAppearanceCornerSmall" format="reference" />
+    <attr name="shapeAppearanceCornerMedium" format="reference" />
+    <attr name="shapeAppearanceCornerLarge" format="reference" />
+    <attr name="shapeAppearanceCornerExtraLarge" format="reference" />
+    <attr name="shapeAppearanceMedium" format="reference" />
+</resources>
