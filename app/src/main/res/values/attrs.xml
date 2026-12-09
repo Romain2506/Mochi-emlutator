@@ -36,4 +36,8 @@
     <attr name="shapeAppearanceCornerLarge" format="reference" />
     <attr name="shapeAppearanceCornerExtraLarge" format="reference" />
     <attr name="shapeAppearanceMedium" format="reference" />
+
+    <!-- Switch widget attributes (Material3 attributes not in MaterialComponents) -->
+    <attr name="trackWidth" format="dimension" />
+    <attr name="thumbSize" format="dimension" />
 </resources>

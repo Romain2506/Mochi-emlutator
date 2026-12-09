@@ -29,6 +29,8 @@ allprojects {
         // Don't fail build if NVD update fails (e.g., network issues, API limits)
         // The analysis will still run with cached data
         failOnError = false
+        // Disable auto-update to prevent NVD API failures in CI
+        autoUpdate = false
     }
 }
 
