@@ -95,8 +95,11 @@ file(GLOB GAMBATTE_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro/gambatte_log.c
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro/blipper.c
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro/cc_resampler.c
-    # libretro-common files needed by libretro.cpp (without config.h dependency)
+    # libretro-common files needed by libretro.cpp and file_path.c (without config.h dependency)
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro-common/file/file_path.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro-common/compat/compat_strl.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro-common/string/stdstring.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro-common/time/rtime.c
     # Stubs for libretro functions not available on Android
     ${CMAKE_CURRENT_SOURCE_DIR}/jni/libretro_stubs.c
 )
@@ -115,6 +118,9 @@ file(GLOB GAMBATTE_SOURCES_RECURSIVE
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro/cc_resampler.c
     # libretro-common
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro-common/file/file_path.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro-common/compat/compat_strl.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro-common/string/stdstring.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro-common/time/rtime.c
     # Stubs
     ${CMAKE_CURRENT_SOURCE_DIR}/jni/libretro_stubs.c
 )
