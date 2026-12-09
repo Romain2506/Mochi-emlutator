@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.material3.Typography
@@ -17,6 +18,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.material3.Shapes
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
 
 // Mochi Emulator Color Palette
 // Premium, modern, minimalist, elegant, gaming, fluid, cohesive
@@ -144,12 +146,16 @@ data class MochiColors(
     val ndsRed: Color = Color(0xFFC84A4A),
 )
 
-class ThemeViewModel : androidx.lifecycle.ViewModel() {
-    var themeMode by mutableStateOf(ThemeMode.SYSTEM)
-        private set
+class ThemeViewModel : ViewModel() {
+    private val _themeMode = mutableStateOf(ThemeMode.SYSTEM)
+    val themeMode: ThemeMode
+        get() = _themeMode.value
+        set(value) { _themeMode.value = value }
 
-    var accentColor by mutableStateOf<Int?>(null)
-        private set
+    private val _accentColor = mutableStateOf<Int?>(null)
+    var accentColor: Int?
+        get() = _accentColor.value
+        set(value) { _accentColor.value = value }
 
     fun setThemeMode(mode: ThemeMode) {
         themeMode = mode
