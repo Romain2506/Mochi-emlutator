@@ -444,10 +444,13 @@
         <item name="android:dropDownListViewStyle">@style/Widget.Mochi.ListView.DropDown</item>
     </style>
 
-    <style name="Widget.Mochi.ListView.DropDown">
+    <style name="Widget.Mochi.ListView">
         <item name="android:background">@color/mochi_surface_container</item>
         <item name="android:divider">@color/mochi_divider</item>
         <item name="android:dividerHeight">1dp</item>
         <item name="android:listSelector">?attr/selectableItemBackground</item>
+    </style>
+
+    <style name="Widget.Mochi.ListView.DropDown" parent="Widget.Mochi.ListView">
     </style>
 </resources>

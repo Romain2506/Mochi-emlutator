@@ -32,9 +32,7 @@ class SaveRepository @Inject constructor(
     suspend fun deleteSaveStateByGameAndSlot(gameId: Long, slot: Int): Int =
         saveStateDao.deleteByGameAndSlot(gameId, slot)
 
-    fun getSaveStateById(id: Long): Flow<SaveState?> = saveStateDao.getById(id)
-
-    suspend fun getSaveStateByIdSync(id: Long): SaveState? = saveStateDao.getById(id)
+    suspend fun getSaveStateById(id: Long): SaveState? = saveStateDao.getById(id)
 
     suspend fun getSaveStateByGameAndSlot(gameId: Long, slot: Int): SaveState? =
         saveStateDao.getByGameAndSlot(gameId, slot)

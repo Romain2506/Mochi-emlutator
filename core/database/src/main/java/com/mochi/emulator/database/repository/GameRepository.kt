@@ -7,6 +7,7 @@ import com.mochi.emulator.database.entity.Folder
 import com.mochi.emulator.database.entity.Game
 import com.mochi.emulator.database.entity.PlaySession
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -30,13 +31,9 @@ class GameRepository @Inject constructor(
 
     suspend fun deleteGamesByConsole(consoleType: String): Int = gameDao.deleteByConsoleType(consoleType)
 
-    fun getGameById(id: Long): Flow<Game?> = gameDao.getById(id)
+    suspend fun getGameById(id: Long): Game? = gameDao.getById(id)
 
-    suspend fun getGameByIdSync(id: Long): Game? = gameDao.getById(id)
-
-    fun getGameByPath(path: String): Flow<Game?> = gameDao.getByPath(path)
-
-    suspend fun getGameByPathSync(path: String): Game? = gameDao.getByPath(path)
+    suspend fun getGameByPath(path: String): Game? = gameDao.getByPath(path)
 
     fun getGamesByConsole(consoleType: String): Flow<List<Game>> = gameDao.getByConsoleType(consoleType)
 
