@@ -41,7 +41,6 @@ dependencies {
 
     implementation(composeBom)
     implementation(project(":core:common"))
-    implementation(project(":core:preferences"))
 
     // Compose
     implementation("androidx.compose.ui:ui")
