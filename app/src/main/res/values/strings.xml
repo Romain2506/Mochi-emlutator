@@ -238,7 +238,7 @@
     <string name="delete">Delete</string>
     <string name="edit">Edit</string>
     <string name="create">Create</string>
-    <string name="import">Import</string>
+    <string name="import_action">Import</string>
     <string name="export">Export</string>
     <string name="select">Select</string>
     <string name="select_all">Select All</string>
@@ -261,7 +261,7 @@
     <string name="done">Done</string>
     <string name="clear">Clear</string>
     <string name="reset">Reset</string>
-    <string name="default">Default</string>
+    <string name="default_value">Default</string>
     <string name="custom">Custom</string>
     <string name="none">None</string>
     <string name="enabled">Enabled</string>

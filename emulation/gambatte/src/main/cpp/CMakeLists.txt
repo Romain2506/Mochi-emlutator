@@ -64,12 +64,27 @@ include_directories(
 )
 
 # Gambatte source files - from libgambatte
+# Explicitly list subdirectories to ensure recursive glob works reliably
 file(GLOB GAMBATTE_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/src/*.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/src/*.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/src/mem/*.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/src/mem/*.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/src/sound/*.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/src/sound/*.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/src/video/*.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/src/video/*.c
+)
+
+# Also try recursive glob as fallback (CMake 3.22+)
+file(GLOB GAMBATTE_SOURCES_RECURSIVE
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/src/**/*.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/src/**/*.c
 )
+list(APPEND GAMBATTE_SOURCES ${GAMBATTE_SOURCES_RECURSIVE})
+
+# Remove duplicates
+list(REMOVE_DUPLICATES GAMBATTE_SOURCES)
 
 # Filter out test files and platform-specific files we don't need
 list(FILTER GAMBATTE_SOURCES EXCLUDE REGEX ".*test.*")
@@ -78,6 +93,13 @@ list(FILTER GAMBATTE_SOURCES EXCLUDE REGEX ".*libretro.*")
 # Exclude Qt-specific files
 list(FILTER GAMBATTE_SOURCES EXCLUDE REGEX ".*Qt.*")
 list(FILTER GAMBATTE_SOURCES EXCLUDE REGEX ".*qrc.*")
+
+# Verify sources were found
+if(NOT GAMBATTE_SOURCES)
+    message(FATAL_ERROR "No Gambatte source files found! Check that emulation/gambatte/src/main/cpp/gambatte/libgambatte/src/ exists and contains source files. Run ./download_cores.sh to fetch sources.")
+endif()
+
+message(STATUS "Found ${CMAKE_LIST_LENGTH} Gambatte source files")
 
 # Create static library
 add_library(gambatte_static STATIC ${GAMBATTE_SOURCES})
