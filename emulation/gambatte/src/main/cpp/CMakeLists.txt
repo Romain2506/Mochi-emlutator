@@ -61,6 +61,7 @@ include_directories(
     ${CMAKE_CURRENT_SOURCE_DIR}/../include
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/include
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro
 )
 
 # Gambatte source files - from libgambatte
