@@ -65,6 +65,18 @@ include_directories(
 
 # Gambatte source files - from libgambatte
 # Explicitly list subdirectories to ensure recursive glob works reliably
+message(STATUS "CMAKE_CURRENT_SOURCE_DIR = ${CMAKE_CURRENT_SOURCE_DIR}")
+message(STATUS "Looking for sources in: ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/src/")
+
+# Check if directory exists
+if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/src)
+    message(STATUS "Directory exists: ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/src")
+    file(GLOB CHILDREN ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/src/*)
+    message(STATUS "Directory contents: ${CHILDREN}")
+else()
+    message(WARNING "Directory does NOT exist: ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/src")
+endif()
+
 file(GLOB GAMBATTE_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/src/*.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/src/*.c
@@ -76,11 +88,14 @@ file(GLOB GAMBATTE_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/src/video/*.c
 )
 
+message(STATUS "Explicit GLOB found ${CMAKE_LIST_LENGTH} files: ${GAMBATTE_SOURCES}")
+
 # Also try recursive glob as fallback (CMake 3.22+)
 file(GLOB GAMBATTE_SOURCES_RECURSIVE
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/src/**/*.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/src/**/*.c
 )
+message(STATUS "Recursive GLOB found ${CMAKE_LIST_LENGTH} files: ${GAMBATTE_SOURCES_RECURSIVE}")
 list(APPEND GAMBATTE_SOURCES ${GAMBATTE_SOURCES_RECURSIVE})
 
 # Remove duplicates
@@ -99,7 +114,7 @@ if(NOT GAMBATTE_SOURCES)
     message(FATAL_ERROR "No Gambatte source files found! Check that emulation/gambatte/src/main/cpp/gambatte/libgambatte/src/ exists and contains source files. Run ./download_cores.sh to fetch sources.")
 endif()
 
-message(STATUS "Found ${CMAKE_LIST_LENGTH} Gambatte source files")
+message(STATUS "Found ${CMAKE_LIST_LENGTH} Gambatte source files after filtering")
 
 # Create static library
 add_library(gambatte_static STATIC ${GAMBATTE_SOURCES})
