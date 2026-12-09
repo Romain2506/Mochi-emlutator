@@ -95,8 +95,8 @@ file(GLOB GAMBATTE_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro/gambatte_log.c
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro/blipper.c
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro/cc_resampler.c
-    # libretro-common streams - needed for file_stream_vfs_init
-    ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro-common/streams/file_stream.c
+    # Stubs for libretro functions not available on Android
+    ${CMAKE_CURRENT_SOURCE_DIR}/jni/libretro_stubs.c
 )
 
 list(LENGTH GAMBATTE_SOURCES explicit_count)
@@ -111,8 +111,8 @@ file(GLOB GAMBATTE_SOURCES_RECURSIVE
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro/gambatte_log.c
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro/blipper.c
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro/cc_resampler.c
-    # libretro-common streams
-    ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro-common/streams/file_stream.c
+    # Stubs
+    ${CMAKE_CURRENT_SOURCE_DIR}/jni/libretro_stubs.c
 )
 list(LENGTH GAMBATTE_SOURCES_RECURSIVE recursive_count)
 message(STATUS "Recursive GLOB found ${recursive_count} files: ${GAMBATTE_SOURCES_RECURSIVE}")
