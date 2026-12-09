@@ -18,8 +18,8 @@ allprojects {
     // Apply dependency check to all projects
     apply(plugin = "org.owasp.dependencycheck")
 
-    // Dependency Check configuration - configure the task directly
-    tasks.withType<org.owasp.dependencycheck.gradle.tasks.Analyze>().configureEach {
+    // Dependency Check configuration - configure the extension (not the task)
+    configure<org.owasp.dependencycheck.gradle.extension.DependencyCheckExtension> {
         formats = listOf("HTML")
         // Set to 11.0 (max CVSS is 10.0) to disable failing on vulnerabilities in CI
         // Vulnerabilities will still be reported but won't fail the build
