@@ -225,7 +225,7 @@ public:
         const int pitch = width;
         std::vector<uint16_t> videoBuffer(width * height);
         unsigned samples = 0;
-        std::vector<uint32_t> soundBuffer(4096);
+        std::vector<gambatte::uint_least32_t> soundBuffer(4096);
 
         gb_->runFor(videoBuffer.data(), pitch, soundBuffer.data(), soundBuffer.size(), samples);
 
