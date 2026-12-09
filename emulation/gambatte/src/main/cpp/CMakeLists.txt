@@ -45,8 +45,8 @@ endif()
 
 # Android-specific flags
 if(ANDROID)
-    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -DANDROID -D__ANDROID__ -DGAMBATTE_ANDROID")
-    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -DANDROID -D__ANDROID__ -DGAMBATTE_ANDROID")
+    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -DANDROID -D__ANDROID__ -DGAMBATTE_ANDROID -D__LIBRETRO__")
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -DANDROID -D__ANDROID__ -DGAMBATTE_ANDROID -D__LIBRETRO__")
 
     # Link against Android libraries
     find_library(android-lib android)
