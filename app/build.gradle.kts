@@ -33,12 +33,12 @@ android {
             }
         }
 
-        // Room schema export
-        javaCompileOptions {
-            annotationProcessorOptions {
-                arguments += mapOf("room.schemaLocation" to "$projectDir/schemas")
-            }
-        }
+        // Room schema export disabled for CI compatibility
+        // javaCompileOptions {
+        //     annotationProcessorOptions {
+        //         arguments += mapOf("room.schemaLocation" to "$projectDir/schemas")
+        //     }
+        // }
     }
 
     signingConfigs {

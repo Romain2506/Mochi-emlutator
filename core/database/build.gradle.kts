@@ -13,12 +13,12 @@ android {
     defaultConfig {
         minSdk = 24
         targetSdk = 35
-        // Room needs this for schema export
-        javaCompileOptions {
-            annotationProcessorOptions {
-                arguments += mapOf("room.schemaLocation" to "$projectDir/schemas")
-            }
-        }
+        // Room schema export disabled for CI compatibility
+        // javaCompileOptions {
+        //     annotationProcessorOptions {
+        //         arguments += mapOf("room.schemaLocation" to "$projectDir/schemas")
+        //     }
+        // }
     }
 
     buildFeatures {
