@@ -157,14 +157,6 @@ class ThemeViewModel : ViewModel() {
     var accentColor: Int?
         get() = _accentColor.value
         set(value) { _accentColor.value = value }
-
-    fun setThemeMode(mode: ThemeMode) {
-        themeMode = mode
-    }
-
-    fun setAccentColor(color: Int?) {
-        accentColor = color
-    }
 }
 
 @Composable
