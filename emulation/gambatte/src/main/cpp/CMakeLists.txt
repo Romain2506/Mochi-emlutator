@@ -110,7 +110,8 @@ list(REMOVE_DUPLICATES GAMBATTE_SOURCES)
 # Use filename-only patterns to avoid matching directory paths like /src/main/cpp/
 list(FILTER GAMBATTE_SOURCES EXCLUDE REGEX ".*/test/.*")
 list(FILTER GAMBATTE_SOURCES EXCLUDE REGEX ".*/main\.cpp$")
-list(FILTER GAMBATTE_SOURCES EXCLUDE REGEX ".*libretro.*")
+# Note: libretro files are now INCLUDED (not excluded) because when __LIBRETRO__ is defined,
+# core code calls functions like gambatte_log, cartridge_set_rumble, LCD methods defined there
 # Exclude Qt-specific files
 list(FILTER GAMBATTE_SOURCES EXCLUDE REGEX ".*Qt.*")
 list(FILTER GAMBATTE_SOURCES EXCLUDE REGEX ".*qrc.*")
