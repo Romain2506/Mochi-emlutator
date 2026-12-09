@@ -2,8 +2,12 @@ package com.mochi.emulator.preferences
 
 import android.content.Context
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.PreferencesKeys
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.rxjava3.RxPreferenceDataStoreBuilder
 import androidx.datastore.rxjava3.RxDataStore
 import com.mochi.emulator.designsystem.theme.ThemeMode
@@ -24,45 +28,45 @@ class PreferencesManager @Inject constructor(
     private val dataStore: RxDataStore<Preferences> = RxPreferenceDataStoreBuilder(context, "mochi_preferences").build()
 
     // Keys
-    private val KEY_THEME_MODE = PreferencesKeys.stringKey("theme_mode")
-    private val KEY_ACCENT_COLOR = PreferencesKeys.intKey("accent_color")
-    private val KEY_LANGUAGE = PreferencesKeys.stringKey("language")
-    private val KEY_AUTO_SAVE = PreferencesKeys.booleanKey("auto_save")
-    private val KEY_AUTO_SAVE_INTERVAL = PreferencesKeys.longKey("auto_save_interval")
-    private val KEY_FAST_FORWARD_SPEED = PreferencesKeys.floatKey("fast_forward_speed")
-    private val KEY_REWIND_ENABLED = PreferencesKeys.booleanKey("rewind_enabled")
-    private val KEY_REWIND_BUFFER_SIZE = PreferencesKeys.intKey("rewind_buffer_size")
-    private val KEY_HAPTIC_FEEDBACK = PreferencesKeys.booleanKey("haptic_feedback")
-    private val KEY_SCREEN_ORIENTATION = PreferencesKeys.stringKey("screen_orientation")
-    private val KEY_KEEP_SCREEN_ON = PreferencesKeys.booleanKey("keep_screen_on")
-    private val KEY_VOLUME = PreferencesKeys.floatKey("volume")
-    private val KEY_AUDIO_LATENCY = PreferencesKeys.intKey("audio_latency")
-    private val KEY_SHOW_FPS = PreferencesKeys.booleanKey("show_fps")
-    private val KEY_SHOW_BATTERY = PreferencesKeys.booleanKey("show_battery")
-    private val KEY_CONFIRM_EXIT = PreferencesKeys.booleanKey("confirm_exit")
-    private val KEY_AUTO_HIDE_CONTROLS = PreferencesKeys.booleanKey("auto_hide_controls")
-    private val KEY_CONTROLS_HIDE_DELAY = PreferencesKeys.intKey("controls_hide_delay")
-    private val KEY_GAME_BOY_FILTER = PreferencesKeys.stringKey("gameboy_filter")
-    private val KEY_GBA_FILTER = PreferencesKeys.stringKey("gba_filter")
-    private val KEY_DS_FILTER = PreferencesKeys.stringKey("ds_filter")
-    private val KEY_DS_SCREEN_LAYOUT = PreferencesKeys.stringKey("ds_screen_layout")
-    private val KEY_DS_SWAP_SCREENS = PreferencesKeys.booleanKey("ds_swap_screens")
-    private val KEY_DS_GAP_SIZE = PreferencesKeys.intKey("ds_gap_size")
-    private val KEY_CONTROLLER_PROFILE_GB = PreferencesKeys.stringKey("controller_profile_gb")
-    private val KEY_CONTROLLER_PROFILE_GBC = PreferencesKeys.stringKey("controller_profile_gbc")
-    private val KEY_CONTROLLER_PROFILE_GBA = PreferencesKeys.stringKey("controller_profile_gba")
-    private val KEY_CONTROLLER_PROFILE_NDS = PreferencesKeys.stringKey("controller_profile_nds")
-    private val KEY_LAST_OPENED_FOLDER = PreferencesKeys.stringKey("last_opened_folder")
-    private val KEY_GRID_VIEW = PreferencesKeys.booleanKey("grid_view")
-    private val KEY_SORT_ORDER = PreferencesKeys.stringKey("sort_order")
-    private val KEY_SHOW_CLOCK = PreferencesKeys.booleanKey("show_clock")
-    private val KEY_ANIMATIONS_ENABLED = PreferencesKeys.booleanKey("animations_enabled")
-    private val KEY_REDUCE_MOTION = PreferencesKeys.booleanKey("reduce_motion")
-    private val KEY_BIOMETRIC_LOCK = PreferencesKeys.booleanKey("biometric_lock")
-    private val KEY_CLOUD_SYNC_ENABLED = PreferencesKeys.booleanKey("cloud_sync_enabled")
-    private val KEY_CLOUD_PROVIDER = PreferencesKeys.stringKey("cloud_provider")
-    private val KEY_MULTIPLAYER_PORT = PreferencesKeys.intKey("multiplayer_port")
-    private val KEY_MULTIPLAYER_DISCOVERY = PreferencesKeys.booleanKey("multiplayer_discovery")
+    private val KEY_THEME_MODE = stringPreferencesKey("theme_mode")
+    private val KEY_ACCENT_COLOR = intPreferencesKey("accent_color")
+    private val KEY_LANGUAGE = stringPreferencesKey("language")
+    private val KEY_AUTO_SAVE = booleanPreferencesKey("auto_save")
+    private val KEY_AUTO_SAVE_INTERVAL = longPreferencesKey("auto_save_interval")
+    private val KEY_FAST_FORWARD_SPEED = floatPreferencesKey("fast_forward_speed")
+    private val KEY_REWIND_ENABLED = booleanPreferencesKey("rewind_enabled")
+    private val KEY_REWIND_BUFFER_SIZE = intPreferencesKey("rewind_buffer_size")
+    private val KEY_HAPTIC_FEEDBACK = booleanPreferencesKey("haptic_feedback")
+    private val KEY_SCREEN_ORIENTATION = stringPreferencesKey("screen_orientation")
+    private val KEY_KEEP_SCREEN_ON = booleanPreferencesKey("keep_screen_on")
+    private val KEY_VOLUME = floatPreferencesKey("volume")
+    private val KEY_AUDIO_LATENCY = intPreferencesKey("audio_latency")
+    private val KEY_SHOW_FPS = booleanPreferencesKey("show_fps")
+    private val KEY_SHOW_BATTERY = booleanPreferencesKey("show_battery")
+    private val KEY_CONFIRM_EXIT = booleanPreferencesKey("confirm_exit")
+    private val KEY_AUTO_HIDE_CONTROLS = booleanPreferencesKey("auto_hide_controls")
+    private val KEY_CONTROLS_HIDE_DELAY = intPreferencesKey("controls_hide_delay")
+    private val KEY_GAME_BOY_FILTER = stringPreferencesKey("gameboy_filter")
+    private val KEY_GBA_FILTER = stringPreferencesKey("gba_filter")
+    private val KEY_DS_FILTER = stringPreferencesKey("ds_filter")
+    private val KEY_DS_SCREEN_LAYOUT = stringPreferencesKey("ds_screen_layout")
+    private val KEY_DS_SWAP_SCREENS = booleanPreferencesKey("ds_swap_screens")
+    private val KEY_DS_GAP_SIZE = intPreferencesKey("ds_gap_size")
+    private val KEY_CONTROLLER_PROFILE_GB = stringPreferencesKey("controller_profile_gb")
+    private val KEY_CONTROLLER_PROFILE_GBC = stringPreferencesKey("controller_profile_gbc")
+    private val KEY_CONTROLLER_PROFILE_GBA = stringPreferencesKey("controller_profile_gba")
+    private val KEY_CONTROLLER_PROFILE_NDS = stringPreferencesKey("controller_profile_nds")
+    private val KEY_LAST_OPENED_FOLDER = stringPreferencesKey("last_opened_folder")
+    private val KEY_GRID_VIEW = booleanPreferencesKey("grid_view")
+    private val KEY_SORT_ORDER = stringPreferencesKey("sort_order")
+    private val KEY_SHOW_CLOCK = booleanPreferencesKey("show_clock")
+    private val KEY_ANIMATIONS_ENABLED = booleanPreferencesKey("animations_enabled")
+    private val KEY_REDUCE_MOTION = booleanPreferencesKey("reduce_motion")
+    private val KEY_BIOMETRIC_LOCK = booleanPreferencesKey("biometric_lock")
+    private val KEY_CLOUD_SYNC_ENABLED = booleanPreferencesKey("cloud_sync_enabled")
+    private val KEY_CLOUD_PROVIDER = stringPreferencesKey("cloud_provider")
+    private val KEY_MULTIPLAYER_PORT = intPreferencesKey("multiplayer_port")
+    private val KEY_MULTIPLAYER_DISCOVERY = booleanPreferencesKey("multiplayer_discovery")
 
     // Theme
     val themeMode: Flow<ThemeMode> = dataStore.data

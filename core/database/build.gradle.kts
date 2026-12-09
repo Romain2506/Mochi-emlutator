@@ -1,7 +1,6 @@
 plugins {
     id("com.android.library")
     id("org.jetbrains.kotlin.android")
-    id("org.jetbrains.kotlin.plugin.compose")
     id("org.jetbrains.kotlin.plugin.serialization")
     id("com.google.devtools.ksp")
 }
@@ -19,10 +18,6 @@ android {
         //         arguments += mapOf("room.schemaLocation" to "$projectDir/schemas")
         //     }
         // }
-    }
-
-    buildFeatures {
-        compose = true
     }
 
     compileOptions {
@@ -44,9 +39,6 @@ android {
 }
 
 dependencies {
-    val composeBom = platform("androidx.compose:compose-bom:2024.09.00")
-
-    implementation(composeBom)
     implementation(project(":core:common"))
 
     // Room (2.7.0+ required for Kotlin 2.0 compatibility)
