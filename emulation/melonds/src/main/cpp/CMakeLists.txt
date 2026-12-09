@@ -80,12 +80,10 @@ include_directories(
     ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/xxhash
 )
 
-# melonDS source files
-file(GLOB MELONDS_SOURCES
+# melonDS source files (use GLOB_RECURSE for recursive directory traversal)
+file(GLOB_RECURSE MELONDS_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/*.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/*.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/**/*.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/**/*.c
 )
 
 # Filter out test files and platform-specific files

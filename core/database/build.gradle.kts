@@ -61,6 +61,15 @@ dependencies {
     // Serialization
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
 
+    // Gson for TypeConverters
+    implementation("com.google.code.gson:gson:2.10.1")
+
+    // javax.inject for Hilt/Dagger annotations
+    implementation("javax.inject:javax.inject:1")
+
+    // Lifecycle for LiveData extensions
+    implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.4")
+
     // Testing
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.1")

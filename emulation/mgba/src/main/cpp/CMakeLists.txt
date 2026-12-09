@@ -85,68 +85,52 @@ include_directories(
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/script
 )
 
-# mGBA source files - core
-file(GLOB MGBA_CORE_SOURCES
+# mGBA source files - core (use GLOB_RECURSE for recursive directory traversal)
+file(GLOB_RECURSE MGBA_CORE_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/core/*.c
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/core/*.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/core/**/*.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/core/**/*.cpp
 )
 
 # mGBA source files - GBA
-file(GLOB MGBA_GBA_SOURCES
+file(GLOB_RECURSE MGBA_GBA_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/gba/*.c
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/gba/*.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/gba/**/*.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/gba/**/*.cpp
 )
 
 # mGBA source files - GB/GBC
-file(GLOB MGBA_GB_SOURCES
+file(GLOB_RECURSE MGBA_GB_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/gb/*.c
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/gb/*.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/gb/**/*.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/gb/**/*.cpp
 )
 
 # mGBA source files - util
-file(GLOB MGBA_UTIL_SOURCES
+file(GLOB_RECURSE MGBA_UTIL_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/util/*.c
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/util/*.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/util/**/*.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/util/**/*.cpp
 )
 
 # mGBA source files - arm
-file(GLOB MGBA_ARM_SOURCES
+file(GLOB_RECURSE MGBA_ARM_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/arm/*.c
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/arm/*.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/arm/**/*.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/arm/**/*.cpp
 )
 
 # mGBA source files - feature
-file(GLOB MGBA_FEATURE_SOURCES
+file(GLOB_RECURSE MGBA_FEATURE_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/feature/*.c
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/feature/*.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/feature/**/*.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/feature/**/*.cpp
 )
 
 # mGBA source files - third-party
-file(GLOB MGBA_THIRD_PARTY_SOURCES
+file(GLOB_RECURSE MGBA_THIRD_PARTY_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/third-party/*.c
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/third-party/*.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/third-party/**/*.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/third-party/**/*.cpp
 )
 
 # mGBA source files - script
-file(GLOB MGBA_SCRIPT_SOURCES
+file(GLOB_RECURSE MGBA_SCRIPT_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/script/*.c
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/script/*.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/script/**/*.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/script/**/*.cpp
 )
 
 # Combine all sources

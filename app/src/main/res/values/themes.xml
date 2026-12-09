@@ -270,6 +270,12 @@
     </style>
 
     <!-- Custom component styles - fully defined without MaterialComponents inheritance (widget styles don't exist in 1.13.0-alpha01) -->
+    <!-- Base Widget style (required parent for all Widget.Mochi.* styles) -->
+    <style name="Widget.Mochi" parent="Widget.MaterialComponents.Button">
+        <item name="android:background">?attr/colorSurfaceContainer</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
     <!-- Base Card style -->
     <style name="Widget.Mochi.Card">
         <item name="shapeAppearance">@style/ShapeAppearance.Mochi.Card</item>
@@ -364,8 +370,7 @@
         <item name="shapeAppearance">@style/ShapeAppearance.Mochi.Small</item>
         <item name="boxStrokeWidth">1dp</item>
         <item name="boxStrokeWidthFocused">2dp</item>
-        <item name="boxStrokeColor">@color/mochi_outline</item>
-        <item name="boxStrokeColorFocused">@color/mochi_primary</item>
+        <item name="boxStrokeColor">@color/mochi_text_input_stroke_color</item>
         <item name="boxBackgroundColor">@color/mochi_surface_container</item>
         <item name="hintTextAppearance">@style/TextAppearance.Mochi.BodyMedium</item>
     </style>
