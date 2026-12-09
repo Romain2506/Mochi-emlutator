@@ -60,6 +60,9 @@ dependencies {
     // Accompanist for system UI controller
     implementation("com.google.accompanist:accompanist-systemuicontroller:0.32.0")
 
+    // Lifecycle ViewModel
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.7.0")
+
     // Serialization
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
 

@@ -4,7 +4,6 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import androidx.room.TypeConverters
 import com.mochi.emulator.database.dao.ControllerProfileDao
 import com.mochi.emulator.database.dao.GameDao
 import com.mochi.emulator.database.dao.SaveRamDao
@@ -18,7 +17,6 @@ import com.mochi.emulator.database.entity.PlaySession
 import com.mochi.emulator.database.entity.SaveRam
 import com.mochi.emulator.database.entity.SaveState
 import com.mochi.emulator.database.entity.ThemeEntity
-import com.mochi.emulator.database.converter.Converters
 import kotlinx.coroutines.flow.Flow
 
 @Database(
@@ -35,7 +33,6 @@ import kotlinx.coroutines.flow.Flow
     version = 1,
     exportSchema = false
 )
-@TypeConverters(Converters::class)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun gameDao(): GameDao
     abstract fun saveStateDao(): SaveStateDao
