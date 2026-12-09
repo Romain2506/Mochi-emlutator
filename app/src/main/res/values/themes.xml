@@ -165,7 +165,7 @@
 
     <style name="TextAppearance.Mochi.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
         <item name="android:textSize">16sp</item>
-        <item name="android:textStyle">medium</item>
+        <item name="android:textStyle">normal</item>
         <item name="android:letterSpacing">0.015</item>
         <item name="android:lineHeight">24sp</item>
     </style>

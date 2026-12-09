@@ -150,7 +150,7 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.9.0")
     implementation("androidx.window:window-java:1.3.0")
     // Material Components for Android (Views) - provides ShapeAppearance.Material3.* styles
-    implementation("com.google.android.material:material:1.12.0")
+    implementation("com.google.android.material:material:1.13.0-alpha01")
 
     // Navigation
     implementation("androidx.navigation:navigation-compose:2.7.7")

@@ -100,6 +100,7 @@ file(GLOB GAMBATTE_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro-common/compat/compat_strl.c
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro-common/string/stdstring.c
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro-common/time/rtime.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro-common/encodings/encoding_utf.c
     # Stubs for libretro functions not available on Android
     ${CMAKE_CURRENT_SOURCE_DIR}/jni/libretro_stubs.c
 )
@@ -121,6 +122,7 @@ file(GLOB GAMBATTE_SOURCES_RECURSIVE
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro-common/compat/compat_strl.c
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro-common/string/stdstring.c
     ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro-common/time/rtime.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/gambatte/libgambatte/libretro-common/encodings/encoding_utf.c
     # Stubs
     ${CMAKE_CURRENT_SOURCE_DIR}/jni/libretro_stubs.c
 )
