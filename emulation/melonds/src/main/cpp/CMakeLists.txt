@@ -115,11 +115,6 @@ file(GLOB MELONDS_SHA1_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/sha1/*.c
 )
 
-file(GLOB MELONDS_TEAKRA_SOURCES
-    ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/teakra/*.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/teakra/*.c
-)
-
 file(GLOB MELONDS_TINY_AES_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/tiny-AES-c/*.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/tiny-AES-c/*.c
@@ -131,11 +126,12 @@ file(GLOB MELONDS_XXHASH_SOURCES
 )
 
 # Combine all sources (explicit subdirectories only - no recursive glob to avoid re-adding excluded files)
+# Exclude teakra entirely (DSi audio DSP - not needed for basic NDS emulation)
+# Exclude ARMJIT sources by not including them in root glob (handled by filter)
 set(MELONDS_ALL_SOURCES
     ${MELONDS_SRC_SOURCES}
     ${MELONDS_FATFS_SOURCES}
     ${MELONDS_SHA1_SOURCES}
-    ${MELONDS_TEAKRA_SOURCES}
     ${MELONDS_TINY_AES_SOURCES}
     ${MELONDS_XXHASH_SOURCES}
     ${MELONDS_ANDROID_PLATFORM_SOURCES}
@@ -163,15 +159,18 @@ list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/OpenGLSupport.*")
 # Match both relative paths (melonds/src/ARMJIT.cpp) and absolute paths
 # Use filename-only patterns to ensure matching regardless of path depth
 # Also match files in ARMJIT/ subdirectory
+# Match ARMJIT anywhere in path (for absolute CI paths)
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "ARMJIT_A64/.*")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "ARMJIT_x64/.*")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "ARMJIT/.*")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/ARMJIT\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/ARMJIT_.*\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/ARMJIT_Compiler\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/ARMJIT_Memory\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/ARMJIT_RegisterCache\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/ARMJIT_Internal\.(cpp|c|h)$")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "ARMJIT\.(cpp|c|h)$")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "ARMJIT_.*\.(cpp|c|h)$")
-list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "ARMJIT_Compiler\.(cpp|c|h)$")
-list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "ARMJIT_Memory\.(cpp|c|h)$")
-list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "ARMJIT_RegisterCache\.(cpp|c|h)$")
-list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "ARMJIT_Internal\.(cpp|c|h)$")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "PlatformOGL\.(cpp|c|h)$")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "frontend/glad/.*")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "glad.*")
@@ -192,6 +191,16 @@ list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "Platform\.(cpp|c|h)$")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "Platform/.*")
 # Exclude teakra directory - it's a separate audio DSP library not needed for basic emulation
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "teakra/.*")
+# Exclude DSi-specific files that depend on teakra/ARMJIT (not needed for basic NDS emulation)
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "DSi_DSP\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "DSi_SD\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "DSi_NAND\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "DSi_I2C\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "DSi_AES\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "DSi_NDMA\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "DSi_SPI_TSC\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "DSi_Camera\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "DSi\.(cpp|c|h)$")
 
 # Remove duplicates
 list(REMOVE_DUPLICATES MELONDS_ALL_SOURCES)
