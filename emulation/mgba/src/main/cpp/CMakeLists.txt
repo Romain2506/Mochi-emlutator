@@ -85,52 +85,64 @@ include_directories(
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/script
 )
 
-# mGBA source files - core (use GLOB_RECURSE for recursive directory traversal)
-file(GLOB_RECURSE MGBA_CORE_SOURCES
+# Debug: Check if source directory exists
+message(STATUS "CMAKE_CURRENT_SOURCE_DIR = ${CMAKE_CURRENT_SOURCE_DIR}")
+message(STATUS "Looking for sources in: ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/")
+
+# Check if directory exists
+if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src)
+    message(STATUS "Directory exists: ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src")
+    file(GLOB CHILDREN ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/*)
+    message(STATUS "Directory contents: ${CHILDREN}")
+else()
+    message(WARNING "Directory does NOT exist: ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src")
+endif()
+
+# mGBA source files - explicit subdirectory patterns (more reliable than GLOB_RECURSE)
+file(GLOB MGBA_CORE_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/core/*.c
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/core/*.cpp
 )
 
-# mGBA source files - GBA
-file(GLOB_RECURSE MGBA_GBA_SOURCES
+file(GLOB MGBA_GBA_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/gba/*.c
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/gba/*.cpp
 )
 
-# mGBA source files - GB/GBC
-file(GLOB_RECURSE MGBA_GB_SOURCES
+file(GLOB MGBA_GB_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/gb/*.c
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/gb/*.cpp
 )
 
-# mGBA source files - util
-file(GLOB_RECURSE MGBA_UTIL_SOURCES
+file(GLOB MGBA_UTIL_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/util/*.c
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/util/*.cpp
 )
 
-# mGBA source files - arm
-file(GLOB_RECURSE MGBA_ARM_SOURCES
+file(GLOB MGBA_ARM_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/arm/*.c
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/arm/*.cpp
 )
 
-# mGBA source files - feature
-file(GLOB_RECURSE MGBA_FEATURE_SOURCES
+file(GLOB MGBA_FEATURE_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/feature/*.c
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/feature/*.cpp
 )
 
-# mGBA source files - third-party
-file(GLOB_RECURSE MGBA_THIRD_PARTY_SOURCES
+file(GLOB MGBA_THIRD_PARTY_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/third-party/*.c
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/third-party/*.cpp
 )
 
-# mGBA source files - script
-file(GLOB_RECURSE MGBA_SCRIPT_SOURCES
+file(GLOB MGBA_SCRIPT_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/script/*.c
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/script/*.cpp
+)
+
+# Also try recursive glob as fallback for any missed subdirectories
+file(GLOB MGBA_RECURSIVE_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/**/*.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/**/*.cpp
 )
 
 # Combine all sources
@@ -143,7 +155,11 @@ set(MGBA_ALL_SOURCES
     ${MGBA_FEATURE_SOURCES}
     ${MGBA_THIRD_PARTY_SOURCES}
     ${MGBA_SCRIPT_SOURCES}
+    ${MGBA_RECURSIVE_SOURCES}
 )
+
+list(LENGTH MGBA_ALL_SOURCES total_count)
+message(STATUS "Found ${total_count} mGBA source files before filtering")
 
 # Filter out test files and platform-specific files we don't need
 list(FILTER MGBA_ALL_SOURCES EXCLUDE REGEX ".*test.*")
@@ -155,6 +171,17 @@ list(FILTER MGBA_ALL_SOURCES EXCLUDE REGEX ".*gl.*")
 list(FILTER MGBA_ALL_SOURCES EXCLUDE REGEX ".*vulkan.*")
 list(FILTER MGBA_ALL_SOURCES EXCLUDE REGEX ".*cli.*")
 list(FILTER MGBA_ALL_SOURCES EXCLUDE REGEX ".*debugger.*")
+
+# Remove duplicates
+list(REMOVE_DUPLICATES MGBA_ALL_SOURCES)
+
+list(LENGTH MGBA_ALL_SOURCES final_count)
+message(STATUS "Found ${final_count} mGBA source files after filtering")
+
+# Verify sources were found
+if(NOT MGBA_ALL_SOURCES)
+    message(FATAL_ERROR "No mGBA source files found! Check that emulation/mgba/src/main/cpp/mgba/src/ exists and contains source files. Run ./download_cores.sh to fetch sources.")
+endif()
 
 # Create static library
 add_library(mgba_static STATIC ${MGBA_ALL_SOURCES})
