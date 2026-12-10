@@ -1,16 +1,10 @@
 /*
  * Minimal DSi and ARMJIT stub implementations for melonDS Android build
  * Provides empty implementations for functions referenced by core files
+ * Header files for excluded DSi peripherals are not available, so we forward declare
  */
 
 #include "DSi.h"
-#include "DSi_I2C.h"
-#include "DSi_CamModule.h"
-#include "DSi_AES.h"
-#include "DSi_DSP.h"
-#include "DSi_NDMA.h"
-#include "DSi_SDHost.h"
-#include "DSi_SPI_TSC.h"
 #include "ARMJIT.h"
 #include "ARMJIT_Memory.h"
 #include "types.h"
@@ -19,6 +13,18 @@
 #define LOG_TAG "MelonDS_Stubs"
 #define LOGW(...) __android_log_print(ANDROID_LOG_WARN, LOG_TAG, __VA_ARGS__)
 
+// Forward declarations for excluded DSi peripheral classes
+namespace DSi {
+    class I2C;
+    class CamModule;
+    class AES;
+    class DSP;
+    class NDMA;
+    class SDHost;
+    class SPI_TSC;
+}
+
+// DSi core memory functions (from DSi.cpp - kept in build)
 namespace DSi {
 
 // I2C stubs
