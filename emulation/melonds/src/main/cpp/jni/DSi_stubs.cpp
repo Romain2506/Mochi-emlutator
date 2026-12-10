@@ -173,7 +173,12 @@ void DSi_NDMA::Run7() { LOGW("DSi_NDMA::Run7 stub"); }
 
 // ARMJIT stubs (for JIT_ENABLED=0 builds where these are still referenced)
 namespace ARMJIT {
+void Init() { LOGW("ARMJIT::Init stub"); }
+void DeInit() { LOGW("ARMJIT::DeInit stub"); }
+void Reset() { LOGW("ARMJIT::Reset stub"); }
 void CheckAndInvalidateWVRAM(int param) { (void)param; LOGW("ARMJIT::CheckAndInvalidateWVRAM stub"); }
+void CheckAndInvalidateITCM() { LOGW("ARMJIT::CheckAndInvalidateITCM stub"); }
+void InvalidateByAddr(u32 addr) { (void)addr; LOGW("ARMJIT::InvalidateByAddr stub"); }
 
 template<u32 num, int region>
 void CheckAndInvalidate(u32 addr) {
@@ -183,9 +188,13 @@ void CheckAndInvalidate(u32 addr) {
 
 // Explicit template instantiations for the ones referenced
 template void CheckAndInvalidate<0u, 1>(u32 addr);
+template void CheckAndInvalidate<1u, 4>(u32 addr);
 } // namespace ARMJIT
 
 namespace ARMJIT_Memory {
+void Init() { LOGW("ARMJIT_Memory::Init stub"); }
+void DeInit() { LOGW("ARMJIT_Memory::DeInit stub"); }
+void Reset() { LOGW("ARMJIT_Memory::Reset stub"); }
 void RemapDTCM(u32 oldBase, u32 newBase) {
     (void)oldBase; (void)newBase;
     LOGW("ARMJIT_Memory::RemapDTCM stub");
