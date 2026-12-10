@@ -16,8 +16,9 @@
 #include <cstring>
 
 // melonDS core includes - C++ headers outside extern "C" (they have templates and C++ functions)
-// NDS.h includes Savestate.h and SPU.h which have C++ templates
+// NDS.h includes Savestate.h, SPU.h is separate (has C++ templates)
 #include "NDS.h"
+#include "SPU.h"
 #include "GPU.h"
 
 // Note: We don't use extern "C" for melonDS headers because they are C++ headers
