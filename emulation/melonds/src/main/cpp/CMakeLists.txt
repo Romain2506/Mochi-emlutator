@@ -147,6 +147,7 @@ message(STATUS "Found ${total_count} melonDS source files before filtering")
 
 # Filter out test files and platform-specific files
 # Use path-based patterns to match both relative and absolute paths
+# CI uses absolute paths like /home/runner/work/Mochi-emlutator/Mochi-emlutator/emulation/melonds/src/main/cpp/melonds/src/Platform.cpp
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/test/.*")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/main\.(c|cpp)$")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/platform/.*")
