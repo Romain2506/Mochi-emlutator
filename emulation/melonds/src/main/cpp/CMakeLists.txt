@@ -100,9 +100,9 @@ file(GLOB MELONDS_SRC_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/*.c
 )
 
-# Android platform implementation
+# Android platform implementation (in jni directory - tracked by git)
 set(MELONDS_ANDROID_PLATFORM_SOURCES
-    ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/Platform_android.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/jni/Platform_android.cpp
 )
 
 file(GLOB MELONDS_FATFS_SOURCES
