@@ -15,13 +15,23 @@
 #include <cstdio>
 #include <cstring>
 
-// melonDS core includes
+// melonDS core includes - C headers in extern "C", C++ headers outside
+// Note: NDS.h has conflicting ScheduleEvent declarations, so we forward declare needed symbols
 extern "C" {
-#include "NDS.h"
 #include "Savestate.h"
-#include "GPU.h"
 #include "SPU.h"
 #include "types.h"
+}
+#include "GPU.h"
+
+// Forward declare NDS namespace variables (avoid NDS.h ScheduleEvent conflict)
+namespace NDS {
+    extern u32 KeyInput;
+    extern u16 VCount;
+    extern u32* Framebuffer[2][2];
+    extern int FrontBuffer;
+    extern int Renderer;
+    extern GPU::RenderSettings RenderSettings;
 }
 
 #define LOG_TAG "MelonDSJNI"
@@ -57,16 +67,6 @@ enum ScreenLayout {
     LAYOUT_SINGLE_TOP = 6,
     LAYOUT_SINGLE_BOTTOM = 7,
 };
-
-// Global state for melonDS
-namespace NDS {
-    extern u32 KeyInput;
-    extern u16 VCount;
-    extern u32* Framebuffer[2][2];
-    extern int FrontBuffer;
-    extern int Renderer;
-    extern GPU::RenderSettings RenderSettings;
-}
 
 // Savestate wrapper for memory operations
 class MemorySavestate : public Savestate {
