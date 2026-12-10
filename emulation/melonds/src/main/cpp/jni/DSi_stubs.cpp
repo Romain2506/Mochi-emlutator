@@ -193,17 +193,18 @@ void Reset() { LOGW("ARMJIT::Reset stub"); }
 void CheckAndInvalidateWVRAM(int param) { (void)param; LOGW("ARMJIT::CheckAndInvalidateWVRAM stub"); }
 void CheckAndInvalidateITCM() { LOGW("ARMJIT::CheckAndInvalidateITCM stub"); }
 void InvalidateByAddr(u32 addr) { (void)addr; LOGW("ARMJIT::InvalidateByAddr stub"); }
-void SetupExecutableRegion(u32 num, u32 blockAddr, u64*& entry, u32& start, u32& size) {
+bool SetupExecutableRegion(u32 num, u32 blockAddr, u64*& entry, u32& start, u32& size) {
     (void)num; (void)blockAddr; (void)entry; (void)start; (void)size;
     LOGW("ARMJIT::SetupExecutableRegion stub");
+    return false;
 }
 JitBlockEntry LookUpBlock(u32 num, u64* entries, u32 offset, u32 addr) {
     (void)num; (void)entries; (void)offset; (void)addr;
     LOGW("ARMJIT::LookUpBlock stub");
     return nullptr;
 }
-bool JitEnableWrite() { LOGW("ARMJIT::JitEnableWrite stub"); return false; }
-bool JitEnableExecute() { LOGW("ARMJIT::JitEnableExecute stub"); return false; }
+void JitEnableWrite() { LOGW("ARMJIT::JitEnableWrite stub"); }
+void JitEnableExecute() { LOGW("ARMJIT::JitEnableExecute stub"); }
 void CompileBlock(ARM* cpu) { (void)cpu; LOGW("ARMJIT::CompileBlock stub"); }
 void ResetBlockCache() { LOGW("ARMJIT::ResetBlockCache stub"); }
 
