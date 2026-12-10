@@ -60,7 +60,7 @@ struct AndroidVFile {
     size_t memoryPos;
 };
 
-// Match mgba's VFile function signatures: ssize_t read/write, no tell, bool close
+// Match mgba's VFile function signatures exactly: off_t seek, ssize_t read/write/size, bool close
 static ssize_t androidVFileRead(struct VFile* vf, void* buffer, size_t size) {
     AndroidVFile* avf = (AndroidVFile*)vf;
     if (avf->isMemory) {
@@ -82,17 +82,17 @@ static ssize_t androidVFileWrite(struct VFile* vf, const void* buffer, size_t si
     return 0; // Read-only
 }
 
-static int64_t androidVFileSeek(struct VFile* vf, int64_t offset, int whence) {
+static off_t androidVFileSeek(struct VFile* vf, off_t offset, int whence) {
     AndroidVFile* avf = (AndroidVFile*)vf;
     if (avf->isMemory) {
-        int64_t newPos = 0;
+        off_t newPos = 0;
         switch (whence) {
             case SEEK_SET: newPos = offset; break;
-            case SEEK_CUR: newPos = (int64_t)avf->memoryPos + offset; break;
-            case SEEK_END: newPos = (int64_t)avf->memorySize + offset; break;
+            case SEEK_CUR: newPos = (off_t)avf->memoryPos + offset; break;
+            case SEEK_END: newPos = (off_t)avf->memorySize + offset; break;
         }
         if (newPos < 0) newPos = 0;
-        if (newPos > (int64_t)avf->memorySize) newPos = (int64_t)avf->memorySize;
+        if (newPos > (off_t)avf->memorySize) newPos = (off_t)avf->memorySize;
         avf->memoryPos = (size_t)newPos;
         return newPos;
     } else if (avf->asset) {
@@ -101,12 +101,12 @@ static int64_t androidVFileSeek(struct VFile* vf, int64_t offset, int whence) {
     return -1;
 }
 
-static int64_t androidVFileSize(struct VFile* vf) {
+static ssize_t androidVFileSize(struct VFile* vf) {
     AndroidVFile* avf = (AndroidVFile*)vf;
     if (avf->isMemory) {
-        return (int64_t)avf->memorySize;
+        return (ssize_t)avf->memorySize;
     } else if (avf->asset) {
-        return AAsset_getLength64(avf->asset);
+        return (ssize_t)AAsset_getLength64(avf->asset);
     }
     return -1;
 }

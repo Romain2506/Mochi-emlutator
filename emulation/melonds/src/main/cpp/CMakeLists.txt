@@ -100,6 +100,11 @@ file(GLOB MELONDS_SRC_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/*.c
 )
 
+# Android platform implementation
+set(MELONDS_ANDROID_PLATFORM_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/Platform_android.cpp
+)
+
 file(GLOB MELONDS_FATFS_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/fatfs/*.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/fatfs/*.c
@@ -133,6 +138,7 @@ set(MELONDS_ALL_SOURCES
     ${MELONDS_TEAKRA_SOURCES}
     ${MELONDS_TINY_AES_SOURCES}
     ${MELONDS_XXHASH_SOURCES}
+    ${MELONDS_ANDROID_PLATFORM_SOURCES}
 )
 
 list(LENGTH MELONDS_ALL_SOURCES total_count)
