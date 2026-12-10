@@ -16,10 +16,10 @@ set(GIT_BRANCH "unknown")
 set(GIT_REV 0)
 
 # Generate version.c from version.c.in
+# Don't use @ONLY - template uses ${VAR} syntax which needs standard substitution
 configure_file(
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/core/version.c.in
     ${CMAKE_CURRENT_BINARY_DIR}/version.c
-    @ONLY
 )
 
 # Add generated version.c to sources

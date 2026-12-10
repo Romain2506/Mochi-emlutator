@@ -125,13 +125,7 @@ file(GLOB MELONDS_XXHASH_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/xxhash/*.c
 )
 
-# Also try recursive glob as fallback for any missed subdirectories
-file(GLOB MELONDS_RECURSIVE_SOURCES
-    ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/**/*.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/**/*.c
-)
-
-# Combine all sources
+# Combine all sources (explicit subdirectories only - no recursive glob to avoid re-adding excluded files)
 set(MELONDS_ALL_SOURCES
     ${MELONDS_SRC_SOURCES}
     ${MELONDS_FATFS_SOURCES}
@@ -139,7 +133,6 @@ set(MELONDS_ALL_SOURCES
     ${MELONDS_TEAKRA_SOURCES}
     ${MELONDS_TINY_AES_SOURCES}
     ${MELONDS_XXHASH_SOURCES}
-    ${MELONDS_RECURSIVE_SOURCES}
 )
 
 list(LENGTH MELONDS_ALL_SOURCES total_count)
@@ -163,8 +156,10 @@ list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/OpenGLSupport.*")
 # Exclude ARMJIT directories and files (JIT not supported on Android)
 # Match both relative paths (melonds/src/ARMJIT.cpp) and absolute paths
 # Use filename-only patterns to ensure matching regardless of path depth
+# Also match files in ARMJIT/ subdirectory
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "ARMJIT_A64/.*")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "ARMJIT_x64/.*")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "ARMJIT/.*")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "ARMJIT\.(cpp|c|h)$")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "ARMJIT_.*\.(cpp|c|h)$")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "ARMJIT_Compiler\.(cpp|c|h)$")
@@ -186,8 +181,9 @@ list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "JIT_x86.*")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "Wifi\.(cpp|c|h)$")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "WifiAP\.(cpp|c|h)$")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "DSi_NWifi\.(cpp|c|h)$")
-# Exclude platform file I/O and threading code
+# Exclude platform file I/O and threading code - match both root and subdirectories
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "Platform\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "Platform/.*")
 # Exclude teakra directory - it's a separate audio DSP library not needed for basic emulation
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "teakra/.*")
 
