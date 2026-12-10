@@ -147,10 +147,10 @@ namespace ARMJIT {
 
 void CheckAndInvalidateWVRAM(int param) { (void)param; LOGW("ARMJIT::CheckAndInvalidateWVRAM stub"); }
 
-template<u32 mode, u32 type>
+template<u32 num, int region>
 void CheckAndInvalidate(u32 addr) {
     (void)addr;
-    LOGW("ARMJIT::CheckAndInvalidate<%u,%u> stub", mode, type);
+    LOGW("ARMJIT::CheckAndInvalidate<%u,%d> stub", num, region);
 }
 
 // Explicit template instantiations for the ones referenced
