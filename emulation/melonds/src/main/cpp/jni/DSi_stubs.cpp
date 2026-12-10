@@ -1,7 +1,7 @@
 /*
  * Minimal DSi and ARMJIT stub implementations for melonDS Android build
  * Provides empty implementations for functions referenced by core files
- * Header files for excluded DSi peripherals are not available, so we forward declare
+ * Header files for excluded DSi peripherals are not available, so we define them here
  */
 
 #include "DSi.h"
@@ -13,16 +13,77 @@
 #define LOG_TAG "MelonDS_Stubs"
 #define LOGW(...) __android_log_print(ANDROID_LOG_WARN, LOG_TAG, __VA_ARGS__)
 
-// Forward declarations for excluded DSi peripheral classes
+// Define DSi peripheral classes that are excluded from build
+// These need to match the class definitions in the original headers
 namespace DSi {
-    class I2C;
-    class CamModule;
-    class AES;
-    class DSP;
-    class NDMA;
-    class SDHost;
-    class SPI_TSC;
-}
+
+class I2C {
+public:
+    static void Init();
+    static void DeInit();
+    static void Reset();
+    static u8 Read(u32 addr);
+    static void Write(u32 addr, u8 val);
+};
+
+class CamModule {
+public:
+    static void Init();
+    static void DeInit();
+    static void Reset();
+    static void CaptureFrame(int num, u32* frame, int width, int height, bool yuv);
+};
+
+class AES {
+public:
+    static void Init();
+    static void DeInit();
+    static void Reset();
+    static void Encrypt(u8* out, const u8* in);
+    static void Decrypt(u8* out, const u8* in);
+};
+
+class DSP {
+public:
+    static void Init();
+    static void DeInit();
+    static void Reset();
+    static void Run(u32 cycles);
+};
+
+class NDMA {
+public:
+    u32 base;
+    u32 id;
+    NDMA(u32 base, u32 id);
+    ~NDMA();
+    void Reset();
+    void Start(u32 src, u32 dst, u32 len, u32 cnt);
+    bool IsActive();
+};
+
+class SDHost {
+public:
+    u32 slot;
+    SDHost(u32 slot);
+    ~SDHost();
+    void Reset();
+    u8 Read(u32 addr);
+    void Write(u32 addr, u8 val);
+};
+
+class SPI_TSC {
+public:
+    static void Init();
+    static void DeInit();
+    static void Reset();
+    static void DoSavestate(Savestate* state);
+    static u32 DataPos;
+    static u8 Read();
+    static void Write(u8 cmd, u32 data);
+};
+
+} // namespace DSi
 
 // DSi core memory functions (from DSi.cpp - kept in build)
 namespace DSi {
