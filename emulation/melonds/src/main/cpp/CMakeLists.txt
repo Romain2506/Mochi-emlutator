@@ -194,14 +194,15 @@ list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "Platform/.*")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "teakra/.*")
 # Exclude DSi-specific files that depend on teakra/ARMJIT (not needed for basic NDS emulation)
 # Keep DSi.cpp as it provides core memory functions used by SPU, DMA, SPI, NDSCart, ARM, AREngine
-list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "DSi_DSP\.(cpp|c|h)$")
-list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "DSi_SD\.(cpp|c|h)$")
-list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "DSi_NAND\.(cpp|c|h)$")
-list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "DSi_I2C\.(cpp|c|h)$")
-list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "DSi_AES\.(cpp|c|h)$")
-list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "DSi_NDMA\.(cpp|c|h)$")
-list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "DSi_SPI_TSC\.(cpp|c|h)$")
-list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "DSi_Camera\.(cpp|c|h)$")
+# Use path-based patterns to match both relative and absolute paths in CI
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/DSi_DSP\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/DSi_SD\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/DSi_NAND\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/DSi_I2C\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/DSi_AES\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/DSi_NDMA\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/DSi_SPI_TSC\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/DSi_Camera\.(cpp|c|h)$")
 
 # Remove duplicates
 list(REMOVE_DUPLICATES MELONDS_ALL_SOURCES)

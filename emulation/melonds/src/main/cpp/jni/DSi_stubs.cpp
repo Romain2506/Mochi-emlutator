@@ -1,7 +1,8 @@
 /*
  * Minimal DSi and ARMJIT stub implementations for melonDS Android build
  * Provides empty implementations for functions referenced by core files
- * Header files for excluded DSi peripherals are not available, so we define them here
+ * Header files for excluded DSi peripherals are still available via include path,
+ * but their .cpp implementations are excluded from build. We provide stub implementations here.
  */
 
 #include "DSi.h"
@@ -13,12 +14,12 @@
 #define LOG_TAG "MelonDS_Stubs"
 #define LOGW(...) __android_log_print(ANDROID_LOG_WARN, LOG_TAG, __VA_ARGS__)
 
-// Forward declare Savestate for DSi_SDHost and DSi_NDMA
+// Forward declare Savestate for DSi_SDHost and DSi_NDMA method signatures
 class Savestate;
 
-// DSi_I2C namespace (from DSi_I2C.h)
+// DSi_I2C namespace (from DSi_I2C.h) - all functions are in header, no .cpp to exclude
 namespace DSi_I2C {
-extern u8 Cnt;
+extern u8 Cnt = 0;
 bool Init() { LOGW("DSi_I2C::Init stub"); return true; }
 void DeInit() { LOGW("DSi_I2C::DeInit stub"); }
 void Reset() { LOGW("DSi_I2C::Reset stub"); }
@@ -28,11 +29,10 @@ u8 ReadData() { LOGW("DSi_I2C::ReadData stub"); return 0; }
 void WriteData(u8 val) { (void)val; LOGW("DSi_I2C::WriteData stub"); }
 }
 
-// DSi_CamModule namespace (from DSi_Camera.h)
+// DSi_CamModule namespace (from DSi_Camera.h) - Camera class defined in header
 namespace DSi_CamModule {
-class Camera; // Forward declare
-Camera* Camera0 = nullptr;
-Camera* Camera1 = nullptr;
+extern Camera* Camera0 = nullptr;
+extern Camera* Camera1 = nullptr;
 
 bool Init() { LOGW("DSi_CamModule::Init stub"); return true; }
 void DeInit() { LOGW("DSi_CamModule::DeInit stub"); }
@@ -48,49 +48,25 @@ void Write8(u32 addr, u8 val) { (void)addr; (void)val; LOGW("DSi_CamModule::Writ
 void Write16(u32 addr, u16 val) { (void)addr; (void)val; LOGW("DSi_CamModule::Write16 stub"); }
 void Write32(u32 addr, u32 val) { (void)addr; (void)val; LOGW("DSi_CamModule::Write32 stub"); }
 
-// Camera class stub
-class Camera {
-public:
-    Camera(u32 num) : Num(num) { LOGW("DSi_CamModule::Camera constructor stub"); }
-    ~Camera() { LOGW("DSi_CamModule::Camera destructor stub"); }
-    void DoSavestate(Savestate* file) { (void)file; LOGW("DSi_CamModule::Camera::DoSavestate stub"); }
-    void Reset() { LOGW("DSi_CamModule::Camera::Reset stub"); }
-    void Stop() { LOGW("DSi_CamModule::Camera::Stop stub"); }
-    bool IsActivated() { LOGW("DSi_CamModule::Camera::IsActivated stub"); return false; }
-    void StartTransfer() { LOGW("DSi_CamModule::Camera::StartTransfer stub"); }
-    bool TransferDone() { LOGW("DSi_CamModule::Camera::TransferDone stub"); return false; }
-    int TransferScanline(u32* buffer, int maxlen) { (void)buffer; (void)maxlen; LOGW("DSi_CamModule::Camera::TransferScanline stub"); return 0; }
-    void I2C_Start() { LOGW("DSi_CamModule::Camera::I2C_Start stub"); }
-    u8 I2C_Read(bool last) { (void)last; LOGW("DSi_CamModule::Camera::I2C_Read stub"); return 0; }
-    void I2C_Write(u8 val, bool last) { (void)val; (void)last; LOGW("DSi_CamModule::Camera::I2C_Write stub"); }
-    void InputFrame(u32* data, int width, int height, bool rgb) { (void)data; (void)width; (void)height; (void)rgb; LOGW("DSi_CamModule::Camera::InputFrame stub"); }
-    u32 Num;
-private:
-    u32 DataPos = 0;
-    u32 RegAddr = 0;
-    u16 RegData = 0;
-    u16 PLLDiv = 0;
-    u16 PLLPDiv = 0;
-    u16 PLLCnt = 0;
-    u16 ClocksCnt = 0;
-    u16 StandbyCnt = 0;
-    u16 MiscCnt = 0;
-    u16 MCUAddr = 0;
-    u8 MCURegs[0x8000] = {};
-    u8 MCU_Read(u16 addr) { (void)addr; LOGW("DSi_CamModule::Camera::MCU_Read stub"); return 0; }
-    void MCU_Write(u16 addr, u8 val) { (void)addr; (void)val; LOGW("DSi_CamModule::Camera::MCU_Write stub"); }
-    u16 FrameWidth = 0;
-    u16 FrameHeight = 0;
-    u16 FrameReadMode = 0;
-    u16 FrameFormat = 0;
-    int TransferY = 0;
-    u32 FrameBuffer[640*480/2] = {};
-};
-}
+// Camera class methods (class defined in DSi_Camera.h)
+Camera::Camera(u32 num) : Num(num) { LOGW("DSi_CamModule::Camera constructor stub"); }
+Camera::~Camera() { LOGW("DSi_CamModule::Camera destructor stub"); }
+void Camera::DoSavestate(Savestate* file) { (void)file; LOGW("DSi_CamModule::Camera::DoSavestate stub"); }
+void Camera::Reset() { LOGW("DSi_CamModule::Camera::Reset stub"); }
+void Camera::Stop() { LOGW("DSi_CamModule::Camera::Stop stub"); }
+bool Camera::IsActivated() { LOGW("DSi_CamModule::Camera::IsActivated stub"); return false; }
+void Camera::StartTransfer() { LOGW("DSi_CamModule::Camera::StartTransfer stub"); }
+bool Camera::TransferDone() { LOGW("DSi_CamModule::Camera::TransferDone stub"); return false; }
+int Camera::TransferScanline(u32* buffer, int maxlen) { (void)buffer; (void)maxlen; LOGW("DSi_CamModule::Camera::TransferScanline stub"); return 0; }
+void Camera::I2C_Start() { LOGW("DSi_CamModule::Camera::I2C_Start stub"); }
+u8 Camera::I2C_Read(bool last) { (void)last; LOGW("DSi_CamModule::Camera::I2C_Read stub"); return 0; }
+void Camera::I2C_Write(u8 val, bool last) { (void)val; (void)last; LOGW("DSi_CamModule::Camera::I2C_Write stub"); }
+void Camera::InputFrame(u32* data, int width, int height, bool rgb) { (void)data; (void)width; (void)height; (void)rgb; LOGW("DSi_CamModule::Camera::InputFrame stub"); }
+} // namespace DSi_CamModule
 
-// DSi_AES namespace (from DSi_AES.h)
+// DSi_AES namespace (from DSi_AES.h) - all functions in header
 namespace DSi_AES {
-extern u32 Cnt;
+extern u32 Cnt = 0;
 bool Init() { LOGW("DSi_AES::Init stub"); return true; }
 void DeInit() { LOGW("DSi_AES::DeInit stub"); }
 void Reset() { LOGW("DSi_AES::Reset stub"); }
@@ -112,19 +88,19 @@ void Swap16(u8* dst, u8* src) { (void)dst; (void)src; LOGW("DSi_AES::Swap16 stub
 void DeriveNormalKey(u8* keyX, u8* keyY, u8* normalkey) { (void)keyX; (void)keyY; (void)normalkey; LOGW("DSi_AES::DeriveNormalKey stub"); }
 }
 
-// DSi_DSP namespace (from DSi_DSP.h)
+// DSi_DSP namespace (from DSi_DSP.h) - all functions in header
 namespace DSi_DSP {
-extern u16 SNDExCnt;
-extern u16 DSP_PDATA;
-extern u16 DSP_PADR;
-extern u16 DSP_PCFG;
-extern u16 DSP_PSTS;
-extern u16 DSP_PSEM;
-extern u16 DSP_PMASK;
-extern u16 DSP_PCLEAR;
-extern u16 DSP_SEM;
-extern u16 DSP_CMD[3];
-extern u16 DSP_REP[3];
+extern u16 SNDExCnt = 0;
+extern u16 DSP_PDATA = 0;
+extern u16 DSP_PADR = 0;
+extern u16 DSP_PCFG = 0;
+extern u16 DSP_PSTS = 0;
+extern u16 DSP_PSEM = 0;
+extern u16 DSP_PMASK = 0;
+extern u16 DSP_PCLEAR = 0;
+extern u16 DSP_SEM = 0;
+extern u16 DSP_CMD[3] = {0, 0, 0};
+extern u16 DSP_REP[3] = {0, 0, 0};
 
 bool Init() { LOGW("DSi_DSP::Init stub"); return true; }
 void DeInit() { LOGW("DSi_DSP::DeInit stub"); }
@@ -143,7 +119,7 @@ void WriteSNDExCnt(u16 val) { (void)val; LOGW("DSi_DSP::WriteSNDExCnt stub"); }
 void Run(u32 cycles) { (void)cycles; LOGW("DSi_DSP::Run stub"); }
 }
 
-// DSi_SPI_TSC namespace (from DSi_SPI_TSC.h)
+// DSi_SPI_TSC namespace (from DSi_SPI_TSC.h) - all functions in header
 namespace DSi_SPI_TSC {
 extern u32 DataPos = 0;
 bool Init() { LOGW("DSi_SPI_TSC::Init stub"); return true; }
@@ -157,96 +133,45 @@ u8 Read() { LOGW("DSi_SPI_TSC::Read stub"); return 0; }
 void Write(u8 val, u32 hold) { (void)val; (void)hold; LOGW("DSi_SPI_TSC::Write stub"); }
 }
 
-// DSi_SDHost class (from DSi_SD.h)
-class DSi_SDHost {
-public:
-    DSi_SDHost(u32 num) : Num(num) { LOGW("DSi_SDHost constructor stub"); }
-    ~DSi_SDHost() { LOGW("DSi_SDHost destructor stub"); }
-    void CloseHandles() { LOGW("DSi_SDHost::CloseHandles stub"); }
-    void Reset() { LOGW("DSi_SDHost::Reset stub"); }
-    void DoSavestate(Savestate* file) { (void)file; LOGW("DSi_SDHost::DoSavestate stub"); }
-    static void FinishRX(u32 param) { (void)param; LOGW("DSi_SDHost::FinishRX stub"); }
-    static void FinishTX(u32 param) { (void)param; LOGW("DSi_SDHost::FinishTX stub"); }
-    void SendResponse(u32 val, bool last) { (void)val; (void)last; LOGW("DSi_SDHost::SendResponse stub"); }
-    u32 DataRX(u8* data, u32 len) { (void)data; (void)len; LOGW("DSi_SDHost::DataRX stub"); return 0; }
-    u32 DataTX(u8* data, u32 len) { (void)data; (void)len; LOGW("DSi_SDHost::DataTX stub"); return 0; }
-    u32 GetTransferrableLen(u32 len) { (void)len; LOGW("DSi_SDHost::GetTransferrableLen stub"); return 0; }
-    void CheckRX() { LOGW("DSi_SDHost::CheckRX stub"); }
-    void CheckTX() { LOGW("DSi_SDHost::CheckTX stub"); }
-    void SetCardIRQ() { LOGW("DSi_SDHost::SetCardIRQ stub"); }
-    u16 Read(u32 addr) { (void)addr; LOGW("DSi_SDHost::Read stub"); return 0; }
-    void Write(u32 addr, u16 val) { (void)addr; (void)val; LOGW("DSi_SDHost::Write stub"); }
-    u16 ReadFIFO16() { LOGW("DSi_SDHost::ReadFIFO16 stub"); return 0; }
-    void WriteFIFO16(u16 val) { (void)val; LOGW("DSi_SDHost::WriteFIFO16 stub"); }
-    u32 ReadFIFO32() { LOGW("DSi_SDHost::ReadFIFO32 stub"); return 0; }
-    void WriteFIFO32(u32 val) { (void)val; LOGW("DSi_SDHost::WriteFIFO32 stub"); }
-    void UpdateFIFO32() { LOGW("DSi_SDHost::UpdateFIFO32 stub"); }
-    void CheckSwapFIFO() { LOGW("DSi_SDHost::CheckSwapFIFO stub"); }
-private:
-    u32 Num;
-    u16 PortSelect = 0;
-    u16 SoftReset = 0;
-    u16 SDClock = 0;
-    u16 SDOption = 0;
-    u32 IRQStatus = 0;
-    u32 IRQMask = 0;
-    u16 CardIRQStatus = 0;
-    u16 CardIRQMask = 0;
-    u16 CardIRQCtl = 0;
-    u16 DataCtl = 0;
-    u16 Data32IRQ = 0;
-    u32 DataMode = 0;
-    u16 BlockCount16 = 0, BlockCount32 = 0, BlockCountInternal = 0;
-    u16 BlockLen16 = 0, BlockLen32 = 0;
-    u16 StopAction = 0;
-    u16 Command = 0;
-    u32 Param = 0;
-    u16 ResponseBuffer[8] = {};
-    void* Ports[2] = {nullptr, nullptr};
-    u32 CurFIFO = 0;
-};
+// DSi_SDHost class methods (class defined in DSi_SD.h, .cpp excluded from build)
+DSi_SDHost::DSi_SDHost(u32 num) : Num(num) { LOGW("DSi_SDHost constructor stub"); }
+DSi_SDHost::~DSi_SDHost() { LOGW("DSi_SDHost destructor stub"); }
+void DSi_SDHost::CloseHandles() { LOGW("DSi_SDHost::CloseHandles stub"); }
+void DSi_SDHost::Reset() { LOGW("DSi_SDHost::Reset stub"); }
+void DSi_SDHost::DoSavestate(Savestate* file) { (void)file; LOGW("DSi_SDHost::DoSavestate stub"); }
+void DSi_SDHost::FinishRX(u32 param) { (void)param; LOGW("DSi_SDHost::FinishRX stub"); }
+void DSi_SDHost::FinishTX(u32 param) { (void)param; LOGW("DSi_SDHost::FinishTX stub"); }
+void DSi_SDHost::SendResponse(u32 val, bool last) { (void)val; (void)last; LOGW("DSi_SDHost::SendResponse stub"); }
+u32 DSi_SDHost::DataRX(u8* data, u32 len) { (void)data; (void)len; LOGW("DSi_SDHost::DataRX stub"); return 0; }
+u32 DSi_SDHost::DataTX(u8* data, u32 len) { (void)data; (void)len; LOGW("DSi_SDHost::DataTX stub"); return 0; }
+u32 DSi_SDHost::GetTransferrableLen(u32 len) { (void)len; LOGW("DSi_SDHost::GetTransferrableLen stub"); return 0; }
+void DSi_SDHost::CheckRX() { LOGW("DSi_SDHost::CheckRX stub"); }
+void DSi_SDHost::CheckTX() { LOGW("DSi_SDHost::CheckTX stub"); }
+void DSi_SDHost::SetCardIRQ() { LOGW("DSi_SDHost::SetCardIRQ stub"); }
+u16 DSi_SDHost::Read(u32 addr) { (void)addr; LOGW("DSi_SDHost::Read stub"); return 0; }
+void DSi_SDHost::Write(u32 addr, u16 val) { (void)addr; (void)val; LOGW("DSi_SDHost::Write stub"); }
+u16 DSi_SDHost::ReadFIFO16() { LOGW("DSi_SDHost::ReadFIFO16 stub"); return 0; }
+void DSi_SDHost::WriteFIFO16(u16 val) { (void)val; LOGW("DSi_SDHost::WriteFIFO16 stub"); }
+u32 DSi_SDHost::ReadFIFO32() { LOGW("DSi_SDHost::ReadFIFO32 stub"); return 0; }
+void DSi_SDHost::WriteFIFO32(u32 val) { (void)val; LOGW("DSi_SDHost::WriteFIFO32 stub"); }
+void DSi_SDHost::UpdateFIFO32() { LOGW("DSi_SDHost::UpdateFIFO32 stub"); }
+void DSi_SDHost::CheckSwapFIFO() { LOGW("DSi_SDHost::CheckSwapFIFO stub"); }
 
-// DSi_NDMA class (from DSi_NDMA.h)
-class DSi_NDMA {
-public:
-    DSi_NDMA(u32 cpu, u32 num) : CPU(cpu), Num(num) { LOGW("DSi_NDMA constructor stub"); }
-    ~DSi_NDMA() { LOGW("DSi_NDMA destructor stub"); }
-    void Reset() { LOGW("DSi_NDMA::Reset stub"); }
-    void DoSavestate(Savestate* file) { (void)file; LOGW("DSi_NDMA::DoSavestate stub"); }
-    void WriteCnt(u32 val) { (void)val; LOGW("DSi_NDMA::WriteCnt stub"); }
-    void Start() { LOGW("DSi_NDMA::Start stub"); }
-    void Run() { LOGW("DSi_NDMA::Run stub"); }
-    void Run9() { LOGW("DSi_NDMA::Run9 stub"); }
-    void Run7() { LOGW("DSi_NDMA::Run7 stub"); }
-    bool IsInMode(u32 mode) { (void)mode; LOGW("DSi_NDMA::IsInMode stub"); return false; }
-    bool IsRunning() { LOGW("DSi_NDMA::IsRunning stub"); return false; }
-    void StartIfNeeded(u32 mode) { (void)mode; LOGW("DSi_NDMA::StartIfNeeded stub"); }
-    void StopIfNeeded(u32 mode) { (void)mode; LOGW("DSi_NDMA::StopIfNeeded stub"); }
-    void StallIfRunning() { LOGW("DSi_NDMA::StallIfRunning stub"); }
-    u32 SrcAddr = 0;
-    u32 DstAddr = 0;
-    u32 TotalLength = 0;
-    u32 BlockLength = 0;
-    u32 SubblockTimer = 0;
-    u32 FillData = 0;
-    u32 Cnt = 0;
-private:
-    u32 CPU, Num;
-    u32 StartMode = 0;
-    u32 CurSrcAddr = 0;
-    u32 CurDstAddr = 0;
-    u32 SubblockLength = 0;
-    u32 RemCount = 0;
-    u32 IterCount = 0;
-    u32 TotalRemCount = 0;
-    u32 SrcAddrInc = 0;
-    u32 DstAddrInc = 0;
-    u32 Running = 0;
-    bool InProgress = false;
-    bool Executing = false;
-    bool Stall = false;
-    bool IsGXFIFODMA = false;
-};
+// DSi_NDMA class methods (class defined in DSi_NDMA.h, .cpp excluded from build)
+DSi_NDMA::DSi_NDMA(u32 cpu, u32 num) : CPU(cpu), Num(num) { LOGW("DSi_NDMA constructor stub"); }
+DSi_NDMA::~DSi_NDMA() { LOGW("DSi_NDMA destructor stub"); }
+void DSi_NDMA::Reset() { LOGW("DSi_NDMA::Reset stub"); }
+void DSi_NDMA::DoSavestate(Savestate* file) { (void)file; LOGW("DSi_NDMA::DoSavestate stub"); }
+void DSi_NDMA::WriteCnt(u32 val) { (void)val; LOGW("DSi_NDMA::WriteCnt stub"); }
+void DSi_NDMA::Start() { LOGW("DSi_NDMA::Start stub"); }
+void DSi_NDMA::Run() { LOGW("DSi_NDMA::Run stub"); }
+void DSi_NDMA::Run9() { LOGW("DSi_NDMA::Run9 stub"); }
+void DSi_NDMA::Run7() { LOGW("DSi_NDMA::Run7 stub"); }
+bool DSi_NDMA::IsInMode(u32 mode) { (void)mode; LOGW("DSi_NDMA::IsInMode stub"); return false; }
+bool DSi_NDMA::IsRunning() { LOGW("DSi_NDMA::IsRunning stub"); return false; }
+void DSi_NDMA::StartIfNeeded(u32 mode) { (void)mode; LOGW("DSi_NDMA::StartIfNeeded stub"); }
+void DSi_NDMA::StopIfNeeded(u32 mode) { (void)mode; LOGW("DSi_NDMA::StopIfNeeded stub"); }
+void DSi_NDMA::StallIfRunning() { LOGW("DSi_NDMA::StallIfRunning stub"); }
 
 // ARMJIT stubs (for JIT_ENABLED=0 builds where these are still referenced)
 namespace ARMJIT {
