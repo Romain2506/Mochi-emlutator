@@ -160,6 +160,7 @@ void DSi_SDHost::UpdateFIFO32() { LOGW("DSi_SDHost::UpdateFIFO32 stub"); }
 void DSi_SDHost::CheckSwapFIFO() { LOGW("DSi_SDHost::CheckSwapFIFO stub"); }
 
 // DSi_NDMA class methods (class defined in DSi_NDMA.h, .cpp excluded from build)
+// Note: IsInMode, IsRunning, StartIfNeeded, StopIfNeeded, StallIfRunning are defined inline in DSi_NDMA.h
 DSi_NDMA::DSi_NDMA(u32 cpu, u32 num) : CPU(cpu), Num(num) { LOGW("DSi_NDMA constructor stub"); }
 DSi_NDMA::~DSi_NDMA() { LOGW("DSi_NDMA destructor stub"); }
 void DSi_NDMA::Reset() { LOGW("DSi_NDMA::Reset stub"); }
@@ -169,11 +170,6 @@ void DSi_NDMA::Start() { LOGW("DSi_NDMA::Start stub"); }
 void DSi_NDMA::Run() { LOGW("DSi_NDMA::Run stub"); }
 void DSi_NDMA::Run9() { LOGW("DSi_NDMA::Run9 stub"); }
 void DSi_NDMA::Run7() { LOGW("DSi_NDMA::Run7 stub"); }
-bool DSi_NDMA::IsInMode(u32 mode) { (void)mode; LOGW("DSi_NDMA::IsInMode stub"); return false; }
-bool DSi_NDMA::IsRunning() { LOGW("DSi_NDMA::IsRunning stub"); return false; }
-void DSi_NDMA::StartIfNeeded(u32 mode) { (void)mode; LOGW("DSi_NDMA::StartIfNeeded stub"); }
-void DSi_NDMA::StopIfNeeded(u32 mode) { (void)mode; LOGW("DSi_NDMA::StopIfNeeded stub"); }
-void DSi_NDMA::StallIfRunning() { LOGW("DSi_NDMA::StallIfRunning stub"); }
 
 // ARMJIT stubs (for JIT_ENABLED=0 builds where these are still referenced)
 namespace ARMJIT {
