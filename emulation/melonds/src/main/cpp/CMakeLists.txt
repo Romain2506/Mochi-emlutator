@@ -192,6 +192,7 @@ list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "Platform/.*")
 # Exclude teakra directory - it's a separate audio DSP library not needed for basic emulation
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "teakra/.*")
 # Exclude DSi-specific files that depend on teakra/ARMJIT (not needed for basic NDS emulation)
+# Keep DSi.cpp as it provides core memory functions used by SPU, DMA, SPI, NDSCart, ARM, AREngine
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "DSi_DSP\.(cpp|c|h)$")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "DSi_SD\.(cpp|c|h)$")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "DSi_NAND\.(cpp|c|h)$")
@@ -200,7 +201,6 @@ list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "DSi_AES\.(cpp|c|h)$")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "DSi_NDMA\.(cpp|c|h)$")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "DSi_SPI_TSC\.(cpp|c|h)$")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "DSi_Camera\.(cpp|c|h)$")
-list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX "DSi\.(cpp|c|h)$")
 
 # Remove duplicates
 list(REMOVE_DUPLICATES MELONDS_ALL_SOURCES)
