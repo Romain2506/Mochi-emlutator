@@ -103,6 +103,7 @@ file(GLOB MELONDS_SRC_SOURCES
 # Android platform implementation (in jni directory - tracked by git)
 set(MELONDS_ANDROID_PLATFORM_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/jni/Platform_android.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/jni/DSi_stubs.cpp
 )
 
 file(GLOB MELONDS_FATFS_SOURCES
