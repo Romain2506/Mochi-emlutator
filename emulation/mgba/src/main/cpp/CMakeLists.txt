@@ -119,6 +119,16 @@ file(GLOB MGBA_UTIL_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/util/*.cpp
 )
 
+file(GLOB MGBA_UTIL_VFS_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/util/vfs/*.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/util/vfs/*.cpp
+)
+
+file(GLOB MGBA_UTIL_GUI_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/util/gui/*.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/util/gui/*.cpp
+)
+
 file(GLOB MGBA_ARM_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/arm/*.c
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/arm/*.cpp
@@ -139,6 +149,11 @@ file(GLOB MGBA_SCRIPT_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/script/*.cpp
 )
 
+file(GLOB MGBA_SM83_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/sm83/*.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/sm83/*.cpp
+)
+
 # Also try recursive glob as fallback for any missed subdirectories
 file(GLOB MGBA_RECURSIVE_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/**/*.c
@@ -151,10 +166,13 @@ set(MGBA_ALL_SOURCES
     ${MGBA_GBA_SOURCES}
     ${MGBA_GB_SOURCES}
     ${MGBA_UTIL_SOURCES}
+    ${MGBA_UTIL_VFS_SOURCES}
+    ${MGBA_UTIL_GUI_SOURCES}
     ${MGBA_ARM_SOURCES}
     ${MGBA_FEATURE_SOURCES}
     ${MGBA_THIRD_PARTY_SOURCES}
     ${MGBA_SCRIPT_SOURCES}
+    ${MGBA_SM83_SOURCES}
     ${MGBA_RECURSIVE_SOURCES}
 )
 

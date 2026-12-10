@@ -15,25 +15,13 @@
 #include <cstdio>
 #include <cstring>
 
-// melonDS core includes - C headers in extern "C", C++ headers outside
-// Note: NDS.h has conflicting ScheduleEvent declarations, so we forward declare needed symbols
-// Note: Savestate.h includes SPU.h which has C++ templates, so SPU.h must be outside extern "C"
-extern "C" {
-#include "Savestate.h"
-#include "types.h"
-}
-#include "SPU.h"
+// melonDS core includes - C++ headers outside extern "C" (they have templates and C++ functions)
+// NDS.h includes Savestate.h and SPU.h which have C++ templates
+#include "NDS.h"
 #include "GPU.h"
 
-// Forward declare NDS namespace variables (avoid NDS.h ScheduleEvent conflict)
-namespace NDS {
-    extern u32 KeyInput;
-    extern u16 VCount;
-    extern u32* Framebuffer[2][2];
-    extern int FrontBuffer;
-    extern int Renderer;
-    extern GPU::RenderSettings RenderSettings;
-}
+// Note: We don't use extern "C" for melonDS headers because they are C++ headers
+// with templates (NonStupidBitField, VRAMTrackingSet in SPU.h) and C++ functions
 
 #define LOG_TAG "MelonDSJNI"
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
@@ -77,7 +65,7 @@ public:
         Error = false;
     }
 
-    ~MemorySavestate() override = default;
+    ~MemorySavestate() = default;
 
     // Override file operations
     bool read(void* buffer, size_t size) {
