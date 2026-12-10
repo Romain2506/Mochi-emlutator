@@ -22,7 +22,7 @@ extern "C" {
 #include <mgba/core/config.h>
 #include <mgba/core/serialize.h>
 #include <mgba-util/vfs.h>
-#include <mgba/gba/gba.h>
+#include <gba/gba.h>
 }
 
 #define LOG_TAG "MgbaJNI"
