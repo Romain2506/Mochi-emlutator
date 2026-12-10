@@ -63,7 +63,12 @@ endif()
 
 # melonDS requires these libraries
 find_library(zlib-lib z)
+# libpng is not available in Android NDK by default, make it optional
 find_library(png-lib png)
+if(NOT png-lib)
+    message(WARNING "libpng not found, disabling PNG support in melonDS")
+    add_compile_definitions(MELONDS_NO_PNG)
+endif()
 
 # Include directories
 include_directories(
@@ -80,28 +85,115 @@ include_directories(
     ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/xxhash
 )
 
-# melonDS source files (use GLOB_RECURSE for recursive directory traversal)
-file(GLOB_RECURSE MELONDS_SOURCES
+# Debug: Check if source directory exists
+message(STATUS "CMAKE_CURRENT_SOURCE_DIR = ${CMAKE_CURRENT_SOURCE_DIR}")
+message(STATUS "Looking for sources in: ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/")
+
+# Check if directory exists
+if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src)
+    message(STATUS "Directory exists: ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src")
+    file(GLOB CHILDREN ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/*)
+    message(STATUS "Directory contents: ${CHILDREN}")
+else()
+    message(WARNING "Directory does NOT exist: ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src")
+endif()
+
+# melonDS source files - explicit subdirectory patterns (more reliable than GLOB_RECURSE)
+file(GLOB MELONDS_SRC_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/*.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/*.c
 )
 
+file(GLOB MELONDS_ARMJIT_A64_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/ARMJIT_A64/*.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/ARMJIT_A64/*.c
+)
+
+file(GLOB MELONDS_ARMJIT_X64_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/ARMJIT_x64/*.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/ARMJIT_x64/*.c
+)
+
+file(GLOB MELONDS_DOLPHIN_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/dolphin/*.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/dolphin/*.c
+)
+
+file(GLOB MELONDS_FATFS_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/fatfs/*.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/fatfs/*.c
+)
+
+file(GLOB MELONDS_SHA1_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/sha1/*.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/sha1/*.c
+)
+
+file(GLOB MELONDS_TEAKRA_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/teakra/*.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/teakra/*.c
+)
+
+file(GLOB MELONDS_TINY_AES_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/tiny-AES-c/*.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/tiny-AES-c/*.c
+)
+
+file(GLOB MELONDS_XXHASH_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/xxhash/*.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/xxhash/*.c
+)
+
+# Also try recursive glob as fallback for any missed subdirectories
+file(GLOB MELONDS_RECURSIVE_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/**/*.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/**/*.c
+)
+
+# Combine all sources
+set(MELONDS_ALL_SOURCES
+    ${MELONDS_SRC_SOURCES}
+    ${MELONDS_ARMJIT_A64_SOURCES}
+    ${MELONDS_ARMJIT_X64_SOURCES}
+    ${MELONDS_DOLPHIN_SOURCES}
+    ${MELONDS_FATFS_SOURCES}
+    ${MELONDS_SHA1_SOURCES}
+    ${MELONDS_TEAKRA_SOURCES}
+    ${MELONDS_TINY_AES_SOURCES}
+    ${MELONDS_XXHASH_SOURCES}
+    ${MELONDS_RECURSIVE_SOURCES}
+)
+
+list(LENGTH MELONDS_ALL_SOURCES total_count)
+message(STATUS "Found ${total_count} melonDS source files before filtering")
+
 # Filter out test files and platform-specific files
-list(FILTER MELONDS_SOURCES EXCLUDE REGEX ".*test.*")
-list(FILTER MELONDS_SOURCES EXCLUDE REGEX ".*main.*")
-list(FILTER MELONDS_SOURCES EXCLUDE REGEX ".*platform/.*")
-list(FILTER MELONDS_SOURCES EXCLUDE REGEX ".*SDL.*")
-list(FILTER MELONDS_SOURCES EXCLUDE REGEX ".*Qt.*")
-list(FILTER MELONDS_SOURCES EXCLUDE REGEX ".*gl.*")
-list(FILTER MELONDS_SOURCES EXCLUDE REGEX ".*vulkan.*")
-list(FILTER MELONDS_SOURCES EXCLUDE REGEX ".*d3d.*")
-list(FILTER MELONDS_SOURCES EXCLUDE REGEX ".*OpenGL.*")
-list(FILTER MELONDS_SOURCES EXCLUDE REGEX ".*GPU3D_OpenGL.*")
-list(FILTER MELONDS_SOURCES EXCLUDE REGEX ".*GPU_OpenGL.*")
-list(FILTER MELONDS_SOURCES EXCLUDE REGEX ".*ARMJIT.*")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*test.*")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*main.*")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*platform/.*")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*SDL.*")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*Qt.*")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*gl.*")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*vulkan.*")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*d3d.*")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*OpenGL.*")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*GPU3D_OpenGL.*")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*GPU_OpenGL.*")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*ARMJIT.*")
+
+# Remove duplicates
+list(REMOVE_DUPLICATES MELONDS_ALL_SOURCES)
+
+list(LENGTH MELONDS_ALL_SOURCES final_count)
+message(STATUS "Found ${final_count} melonDS source files after filtering")
+
+# Verify sources were found
+if(NOT MELONDS_ALL_SOURCES)
+    message(FATAL_ERROR "No melonDS source files found! Check that emulation/melonds/src/main/cpp/melonds/src/ exists and contains source files. Run ./download_cores.sh to fetch sources.")
+endif()
 
 # Create static library
-add_library(melonds_static STATIC ${MELONDS_SOURCES})
+add_library(melonds_static STATIC ${MELONDS_ALL_SOURCES})
 
 # Target properties
 set_target_properties(melonds_static PROPERTIES
@@ -121,8 +213,10 @@ target_include_directories(melonds_static PUBLIC
 # Link libraries
 target_link_libraries(melonds_static
     ${zlib-lib}
-    ${png-lib}
 )
+if(png-lib)
+    target_link_libraries(melonds_static ${png-lib})
+endif()
 
 # JNI wrapper library
 add_library(melonds_jni SHARED
