@@ -6,6 +6,8 @@
  */
 
 #include "DSi.h"
+#include "DSi_Camera.h"
+#include "DSi_NDMA.h"
 #include "ARMJIT.h"
 #include "ARMJIT_Memory.h"
 #include "types.h"
