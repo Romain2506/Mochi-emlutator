@@ -77,7 +77,6 @@ include_directories(
     ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src
     ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/fatfs
     ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/sha1
-    ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/teakra
     ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/tiny-AES-c
     ${CMAKE_CURRENT_SOURCE_DIR}/melonds/src/xxhash
 )
@@ -161,15 +160,16 @@ list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/GPU3D_OpenGL.*")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/GPU_OpenGL.*")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/OpenGLSupport.*")
 # Exclude ARMJIT directories and files (JIT not supported on Android)
+# Files are in melonds/src/ root, so match on filename only
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/ARMJIT_A64/.*")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/ARMJIT_x64/.*")
-list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/ARMJIT\.(cpp|c|h)$")
-list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/ARMJIT_.*\.(cpp|c|h)$")
-list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/ARMJIT_Compiler\.(cpp|c|h)$")
-list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/ARMJIT_Memory\.(cpp|c|h)$")
-list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/ARMJIT_RegisterCache\.(cpp|c|h)$")
-list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/ARMJIT_Internal\.(cpp|c|h)$")
-list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/PlatformOGL.*")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*ARMJIT\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*ARMJIT_.*\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*ARMJIT_Compiler\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*ARMJIT_Memory\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*ARMJIT_RegisterCache\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*ARMJIT_Internal\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*PlatformOGL\.(cpp|c|h)$")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/frontend/glad/.*")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/glad.*")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/video/ogl.*")
@@ -181,12 +181,13 @@ list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/x64.*")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/x86.*")
 list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/JIT_x86.*")
 # Exclude platform networking code (LAN, MP - not available on Android)
-list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/Wifi\.(cpp|c|h)$")
-list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/WifiAP\.(cpp|c|h)$")
-list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/DSi_NWifi\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*Wifi\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*WifiAP\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*DSi_NWifi\.(cpp|c|h)$")
 # Exclude platform file I/O and threading code
-list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/Platform\.(cpp|c|h)$")
-list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/PlatformOGL\.(cpp|c|h)$")
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*Platform\.(cpp|c|h)$")
+# Exclude teakra directory - it's a separate audio DSP library not needed for basic emulation
+list(FILTER MELONDS_ALL_SOURCES EXCLUDE REGEX ".*/teakra/.*")
 
 # Remove duplicates
 list(REMOVE_DUPLICATES MELONDS_ALL_SOURCES)

@@ -6,6 +6,25 @@ project(mgba_core LANGUAGES C CXX)
 set(MGBA_VERSION "0.10.3")
 set(MGBA_SO_VERSION "1")
 
+# Version info for version.c generation
+set(PROJECT_NAME "mgba")
+set(BINARY_NAME "mgba")
+set(VERSION_STRING ${MGBA_VERSION})
+set(GIT_COMMIT "unknown")
+set(GIT_COMMIT_SHORT "unknown")
+set(GIT_BRANCH "unknown")
+set(GIT_REV 0)
+
+# Generate version.c from version.c.in
+configure_file(
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/core/version.c.in
+    ${CMAKE_CURRENT_BINARY_DIR}/version.c
+    @ONLY
+)
+
+# Add generated version.c to sources
+set(MGBA_VERSION_C ${CMAKE_CURRENT_BINARY_DIR}/version.c)
+
 # Build type
 if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Release)
@@ -144,6 +163,11 @@ file(GLOB MGBA_THIRD_PARTY_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/third-party/*.cpp
 )
 
+file(GLOB MGBA_THIRD_PARTY_INIH_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/third-party/inih/*.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/third-party/inih/*.cpp
+)
+
 file(GLOB MGBA_SCRIPT_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/script/*.c
     ${CMAKE_CURRENT_SOURCE_DIR}/mgba/src/script/*.cpp
@@ -171,9 +195,11 @@ set(MGBA_ALL_SOURCES
     ${MGBA_ARM_SOURCES}
     ${MGBA_FEATURE_SOURCES}
     ${MGBA_THIRD_PARTY_SOURCES}
+    ${MGBA_THIRD_PARTY_INIH_SOURCES}
     ${MGBA_SCRIPT_SOURCES}
     ${MGBA_SM83_SOURCES}
     ${MGBA_RECURSIVE_SOURCES}
+    ${MGBA_VERSION_C}
 )
 
 list(LENGTH MGBA_ALL_SOURCES total_count)
@@ -194,7 +220,7 @@ list(FILTER MGBA_ALL_SOURCES EXCLUDE REGEX ".*/debugger/.*")
 list(FILTER MGBA_ALL_SOURCES EXCLUDE REGEX ".*/elf-.*")
 list(FILTER MGBA_ALL_SOURCES EXCLUDE REGEX ".*elf-read.*")
 list(FILTER MGBA_ALL_SOURCES EXCLUDE REGEX ".*/elf_read.*")
-list(FILTER MGBA_ALL_SOURCES EXCLUDE REGEX ".*/formatting.*")
+# Keep formatting.c - it has ftostr_u and strtof_u needed by configuration.c
 # Exclude GLSL shader files
 list(FILTER MGBA_ALL_SOURCES EXCLUDE REGEX ".*/shader.*")
 list(FILTER MGBA_ALL_SOURCES EXCLUDE REGEX ".*/opengl.*")
