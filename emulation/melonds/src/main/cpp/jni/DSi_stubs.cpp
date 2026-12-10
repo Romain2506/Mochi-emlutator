@@ -8,10 +8,13 @@
 #include "DSi.h"
 #include "DSi_Camera.h"
 #include "DSi_NDMA.h"
+#include "DSi_NAND.h"
 #include "ARMJIT.h"
 #include "ARMJIT_Memory.h"
+#include "ARM.h"
 #include "types.h"
 #include <android/log.h>
+#include <cstdio>
 
 #define LOG_TAG "MelonDS_Stubs"
 #define LOGW(...) __android_log_print(ANDROID_LOG_WARN, LOG_TAG, __VA_ARGS__)
@@ -135,6 +138,17 @@ u8 Read() { LOGW("DSi_SPI_TSC::Read stub"); return 0; }
 void Write(u8 val, u32 hold) { (void)val; (void)hold; LOGW("DSi_SPI_TSC::Write stub"); }
 }
 
+// DSi_NAND namespace (from DSi_NAND.h) - all functions in namespace, .cpp excluded from build
+namespace DSi_NAND {
+bool Init(u8* es_keyY) { (void)es_keyY; LOGW("DSi_NAND::Init stub"); return false; }
+void DeInit() { LOGW("DSi_NAND::DeInit stub"); }
+FILE* GetFile() { LOGW("DSi_NAND::GetFile stub"); return nullptr; }
+void GetIDs(u8* emmc_cid, u64& consoleid) { (void)emmc_cid; (void)consoleid; LOGW("DSi_NAND::GetIDs stub"); }
+void ReadHardwareInfo(u8* dataS, u8* dataN) { (void)dataS; (void)dataN; LOGW("DSi_NAND::ReadHardwareInfo stub"); }
+void ReadUserData(u8* data) { (void)data; LOGW("DSi_NAND::ReadUserData stub"); }
+void PatchUserData() { LOGW("DSi_NAND::PatchUserData stub"); }
+}
+
 // DSi_SDHost class methods (class defined in DSi_SD.h, .cpp excluded from build)
 DSi_SDHost::DSi_SDHost(u32 num) : Num(num) { LOGW("DSi_SDHost constructor stub"); }
 DSi_SDHost::~DSi_SDHost() { LOGW("DSi_SDHost destructor stub"); }
@@ -179,6 +193,19 @@ void Reset() { LOGW("ARMJIT::Reset stub"); }
 void CheckAndInvalidateWVRAM(int param) { (void)param; LOGW("ARMJIT::CheckAndInvalidateWVRAM stub"); }
 void CheckAndInvalidateITCM() { LOGW("ARMJIT::CheckAndInvalidateITCM stub"); }
 void InvalidateByAddr(u32 addr) { (void)addr; LOGW("ARMJIT::InvalidateByAddr stub"); }
+void SetupExecutableRegion(u32 num, u32 blockAddr, u64*& entry, u32& start, u32& size) {
+    (void)num; (void)blockAddr; (void)entry; (void)start; (void)size;
+    LOGW("ARMJIT::SetupExecutableRegion stub");
+}
+JitBlockEntry LookUpBlock(u32 num, u64* entries, u32 offset, u32 addr) {
+    (void)num; (void)entries; (void)offset; (void)addr;
+    LOGW("ARMJIT::LookUpBlock stub");
+    return nullptr;
+}
+bool JitEnableWrite() { LOGW("ARMJIT::JitEnableWrite stub"); return false; }
+bool JitEnableExecute() { LOGW("ARMJIT::JitEnableExecute stub"); return false; }
+void CompileBlock(ARM* cpu) { (void)cpu; LOGW("ARMJIT::CompileBlock stub"); }
+void ResetBlockCache() { LOGW("ARMJIT::ResetBlockCache stub"); }
 
 template<u32 num, int region>
 void CheckAndInvalidate(u32 addr) {
@@ -186,10 +213,23 @@ void CheckAndInvalidate(u32 addr) {
     LOGW("ARMJIT::CheckAndInvalidate<%u,%d> stub", num, region);
 }
 
-// Explicit template instantiations for the ones referenced
+// Explicit template instantiations for the ones referenced by DSi.cpp and NDS.cpp
 template void CheckAndInvalidate<0u, 1>(u32 addr);
 template void CheckAndInvalidate<1u, 4>(u32 addr);
+template void CheckAndInvalidate<0u, 15>(u32 addr);
+template void CheckAndInvalidate<0u, 16>(u32 addr);
+template void CheckAndInvalidate<0u, 17>(u32 addr);
+template void CheckAndInvalidate<1u, 15>(u32 addr);
+template void CheckAndInvalidate<1u, 16>(u32 addr);
+template void CheckAndInvalidate<1u, 17>(u32 addr);
+template void CheckAndInvalidate<0u, 7>(u32 addr);
 } // namespace ARMJIT
+
+// ARM_Dispatch is an extern "C" function, not in ARMJIT namespace
+extern "C" void ARM_Dispatch(ARM* cpu, ARMJIT::JitBlockEntry entry) {
+    (void)cpu; (void)entry;
+    LOGW("ARM_Dispatch stub");
+}
 
 namespace ARMJIT_Memory {
 void Init() { LOGW("ARMJIT_Memory::Init stub"); }
@@ -198,5 +238,22 @@ void Reset() { LOGW("ARMJIT_Memory::Reset stub"); }
 void RemapDTCM(u32 oldBase, u32 newBase) {
     (void)oldBase; (void)newBase;
     LOGW("ARMJIT_Memory::RemapDTCM stub");
+}
+void RemapSWRAM() { LOGW("ARMJIT_Memory::RemapSWRAM stub"); }
+void RemapNWRAM(int num) { (void)num; LOGW("ARMJIT_Memory::RemapNWRAM stub"); }
+int ClassifyAddress9(u32 addr) { (void)addr; LOGW("ARMJIT_Memory::ClassifyAddress9 stub"); return 0; }
+int ClassifyAddress7(u32 addr) { (void)addr; LOGW("ARMJIT_Memory::ClassifyAddress7 stub"); return 0; }
+bool GetMirrorLocation(int region, u32 num, u32 addr, u32& memoryOffset, u32& mirrorStart, u32& mirrorSize) {
+    (void)region; (void)num; (void)addr; (void)memoryOffset; (void)mirrorStart; (void)mirrorSize;
+    LOGW("ARMJIT_Memory::GetMirrorLocation stub");
+    return false;
+}
+u32 LocaliseAddress(int region, u32 num, u32 addr) { (void)region; (void)num; (void)addr; LOGW("ARMJIT_Memory::LocaliseAddress stub"); return 0; }
+bool IsFastmemCompatible(int region) { (void)region; LOGW("ARMJIT_Memory::IsFastmemCompatible stub"); return false; }
+void SetCodeProtection(int region, u32 offset, bool protect) { (void)region; (void)offset; (void)protect; LOGW("ARMJIT_Memory::SetCodeProtection stub"); }
+void* GetFuncForAddr(ARM* cpu, u32 addr, bool store, int size) {
+    (void)cpu; (void)addr; (void)store; (void)size;
+    LOGW("ARMJIT_Memory::GetFuncForAddr stub");
+    return nullptr;
 }
 } // namespace ARMJIT_Memory
