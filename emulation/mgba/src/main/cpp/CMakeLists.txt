@@ -199,6 +199,9 @@ list(FILTER MGBA_ALL_SOURCES EXCLUDE REGEX ".*/formatting.*")
 list(FILTER MGBA_ALL_SOURCES EXCLUDE REGEX ".*/shader.*")
 list(FILTER MGBA_ALL_SOURCES EXCLUDE REGEX ".*/opengl.*")
 
+# Exclude platform-specific vfs files that need sys/iosupport.h (not available on Android)
+list(FILTER MGBA_ALL_SOURCES EXCLUDE REGEX ".*/vfs-devlist\.")
+
 # Remove duplicates
 list(REMOVE_DUPLICATES MGBA_ALL_SOURCES)
 

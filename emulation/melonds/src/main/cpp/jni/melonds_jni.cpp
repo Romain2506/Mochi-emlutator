@@ -143,10 +143,10 @@ public:
         }
 
         // Set up software renderer
-        NDS::Renderer = 0; // Software renderer
+        GPU::Renderer = 0; // Software renderer
         GPU::RenderSettings settings;
         settings.Soft_Threaded = false;
-        GPU::SetRenderSettings(NDS::Renderer, settings);
+        GPU::SetRenderSettings(GPU::Renderer, settings);
 
         // Initialize SPU
         SPU::Init();
@@ -156,11 +156,11 @@ public:
         bottomFramebuffer_.resize(256 * 192);
 
         // Point melonDS framebuffers to our buffers
-        NDS::Framebuffer[0][0] = topFramebuffer_.data();
-        NDS::Framebuffer[0][1] = topFramebuffer_.data();
-        NDS::Framebuffer[1][0] = bottomFramebuffer_.data();
-        NDS::Framebuffer[1][1] = bottomFramebuffer_.data();
-        NDS::FrontBuffer = 0;
+        GPU::Framebuffer[0][0] = topFramebuffer_.data();
+        GPU::Framebuffer[0][1] = topFramebuffer_.data();
+        GPU::Framebuffer[1][0] = bottomFramebuffer_.data();
+        GPU::Framebuffer[1][1] = bottomFramebuffer_.data();
+        GPU::FrontBuffer = 0;
 
         initialized_ = true;
         LOGI("melonDS initialized successfully");
@@ -308,10 +308,10 @@ public:
         } else if (key == "gap_size") {
             gapSize_ = std::stoi(value);
         } else if (key == "renderer") {
-            NDS::Renderer = std::stoi(value);
+            GPU::Renderer = std::stoi(value);
             GPU::RenderSettings settings;
             settings.Soft_Threaded = false;
-            GPU::SetRenderSettings(NDS::Renderer, settings);
+            GPU::SetRenderSettings(GPU::Renderer, settings);
         } else if (key == "jit_enabled") {
             // JIT not supported on Android in this build
         }
@@ -321,7 +321,7 @@ public:
         if (key == "screen_layout") return std::to_string(screenLayout_);
         if (key == "swap_screens") return swapScreens_ ? "true" : "false";
         if (key == "gap_size") return std::to_string(gapSize_);
-        if (key == "renderer") return std::to_string(NDS::Renderer);
+        if (key == "renderer") return std::to_string(GPU::Renderer);
         return "";
     }
 
@@ -374,7 +374,7 @@ public:
         int dstHeight = height > 0 ? height : srcHeight;
 
         // Top screen
-        u32* topSrc = NDS::Framebuffer[0][NDS::FrontBuffer];
+        u32* topSrc = GPU::Framebuffer[0][GPU::FrontBuffer];
         if (topSrc) {
             for (int y = 0; y < dstHeight && y < srcHeight; ++y) {
                 for (int x = 0; x < dstWidth && x < srcWidth; ++x) {
@@ -390,7 +390,7 @@ public:
         }
 
         // Bottom screen
-        u32* bottomSrc = NDS::Framebuffer[1][NDS::FrontBuffer];
+        u32* bottomSrc = GPU::Framebuffer[1][GPU::FrontBuffer];
         if (bottomSrc) {
             for (int y = 0; y < dstHeight && y < srcHeight; ++y) {
                 for (int x = 0; x < dstWidth && x < srcWidth; ++x) {
@@ -465,7 +465,7 @@ private:
         // Apply screen layout settings to renderer
         GPU::RenderSettings settings;
         settings.Soft_Threaded = false;
-        GPU::SetRenderSettings(NDS::Renderer, settings);
+        GPU::SetRenderSettings(GPU::Renderer, settings);
     }
 
     AAssetManager* assetManager_ = nullptr;
