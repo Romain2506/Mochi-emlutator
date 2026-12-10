@@ -21,7 +21,7 @@ extern "C" {
 #include <mgba/core/cheats.h>
 #include <mgba/core/config.h>
 #include <mgba/core/serialize.h>
-#include <mgba/util/vfile.h>
+#include <mgba-util/vfile.h>
 #include <mgba/gba/gba.h>
 }
 
