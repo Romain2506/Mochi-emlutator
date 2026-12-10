@@ -29,6 +29,11 @@ extern "C" {
 #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, __VA_ARGS__)
 #define LOGW(...) __android_log_print(ANDROID_LOG_WARN, LOG_TAG, __VA_ARGS__)
 
+// Cheat action types (match mgba's cheat.h)
+#ifndef CHEAT_ACTION_REPLAY
+#define CHEAT_ACTION_REPLAY 0
+#endif
+
 // Input mapping for GBA buttons (matches mGBA's mCoreKey enum)
 enum GBAButtons {
     BTN_A = 0x0001,
@@ -43,7 +48,7 @@ enum GBAButtons {
     BTN_L = 0x0200,
 };
 
-// VFile wrapper for Android assets
+// VFile wrapper for Android assets - match mgba's VFile struct exactly
 struct AndroidVFile {
     struct VFile d;
     AAssetManager* assetManager;
@@ -55,7 +60,8 @@ struct AndroidVFile {
     size_t memoryPos;
 };
 
-static size_t androidVFileRead(struct VFile* vf, void* buffer, size_t size) {
+// Match mgba's VFile function signatures: ssize_t read/write, no tell, bool close
+static ssize_t androidVFileRead(struct VFile* vf, void* buffer, size_t size) {
     AndroidVFile* avf = (AndroidVFile*)vf;
     if (avf->isMemory) {
         size_t remaining = avf->memorySize - avf->memoryPos;
@@ -64,14 +70,15 @@ static size_t androidVFileRead(struct VFile* vf, void* buffer, size_t size) {
             memcpy(buffer, avf->memoryData + avf->memoryPos, toRead);
             avf->memoryPos += toRead;
         }
-        return toRead;
+        return (ssize_t)toRead;
     } else if (avf->asset) {
-        return AAsset_read(avf->asset, buffer, size);
+        return (ssize_t)AAsset_read(avf->asset, buffer, size);
     }
     return 0;
 }
 
-static size_t androidVFileWrite(struct VFile* vf, const void* buffer, size_t size) {
+static ssize_t androidVFileWrite(struct VFile* vf, const void* buffer, size_t size) {
+    (void)vf; (void)buffer; (void)size;
     return 0; // Read-only
 }
 
@@ -81,11 +88,11 @@ static int64_t androidVFileSeek(struct VFile* vf, int64_t offset, int whence) {
         int64_t newPos = 0;
         switch (whence) {
             case SEEK_SET: newPos = offset; break;
-            case SEEK_CUR: newPos = avf->memoryPos + offset; break;
-            case SEEK_END: newPos = avf->memorySize + offset; break;
+            case SEEK_CUR: newPos = (int64_t)avf->memoryPos + offset; break;
+            case SEEK_END: newPos = (int64_t)avf->memorySize + offset; break;
         }
         if (newPos < 0) newPos = 0;
-        if (newPos > (int64_t)avf->memorySize) newPos = avf->memorySize;
+        if (newPos > (int64_t)avf->memorySize) newPos = (int64_t)avf->memorySize;
         avf->memoryPos = (size_t)newPos;
         return newPos;
     } else if (avf->asset) {
@@ -94,33 +101,24 @@ static int64_t androidVFileSeek(struct VFile* vf, int64_t offset, int whence) {
     return -1;
 }
 
-static int64_t androidVFileTell(struct VFile* vf) {
-    AndroidVFile* avf = (AndroidVFile*)vf;
-    if (avf->isMemory) {
-        return avf->memoryPos;
-    } else if (avf->asset) {
-        return AAsset_seek64(avf->asset, 0, SEEK_CUR);
-    }
-    return -1;
-}
-
 static int64_t androidVFileSize(struct VFile* vf) {
     AndroidVFile* avf = (AndroidVFile*)vf;
     if (avf->isMemory) {
-        return avf->memorySize;
+        return (int64_t)avf->memorySize;
     } else if (avf->asset) {
         return AAsset_getLength64(avf->asset);
     }
     return -1;
 }
 
-static void androidVFileClose(struct VFile* vf) {
+static bool androidVFileClose(struct VFile* vf) {
     AndroidVFile* avf = (AndroidVFile*)vf;
     if (avf->asset) {
         AAsset_close(avf->asset);
         avf->asset = nullptr;
     }
     delete avf;
+    return true;
 }
 
 static struct VFile* androidVFileOpen(AAssetManager* assetManager, const char* path) {
@@ -139,7 +137,6 @@ static struct VFile* androidVFileOpen(AAssetManager* assetManager, const char* p
     avf->d.read = androidVFileRead;
     avf->d.write = androidVFileWrite;
     avf->d.seek = androidVFileSeek;
-    avf->d.tell = androidVFileTell;
     avf->d.size = androidVFileSize;
     avf->d.close = androidVFileClose;
 
@@ -157,7 +154,6 @@ static struct VFile* androidVFileOpenMemory(const uint8_t* data, size_t size) {
     avf->d.read = androidVFileRead;
     avf->d.write = androidVFileWrite;
     avf->d.seek = androidVFileSeek;
-    avf->d.tell = androidVFileTell;
     avf->d.size = androidVFileSize;
     avf->d.close = androidVFileClose;
 

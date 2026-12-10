@@ -17,11 +17,12 @@
 
 // melonDS core includes - C headers in extern "C", C++ headers outside
 // Note: NDS.h has conflicting ScheduleEvent declarations, so we forward declare needed symbols
+// Note: Savestate.h includes SPU.h which has C++ templates, so SPU.h must be outside extern "C"
 extern "C" {
 #include "Savestate.h"
-#include "SPU.h"
 #include "types.h"
 }
+#include "SPU.h"
 #include "GPU.h"
 
 // Forward declare NDS namespace variables (avoid NDS.h ScheduleEvent conflict)
